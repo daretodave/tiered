@@ -1216,17 +1216,6 @@ or similar makes the sign-up trust signal real.
 **Conflicts:** depends on S1 (custom domain) for a credible
 sender identity; can ship before but trust signal will be weak.
 
-### [ ] [score 6.0] Spoiler-free framing stays a real competitive gap in weekly reality-TV coverage
-- proposed: 2026-11-21 (research)
-- source signals: field (2026-11-21): Weekly viewing-guide posts without outcome language are the one recurring format on recap-heavy entertainment sites that reliably avoids spoiler headlines, while ordinary recap and news posts in the…
-- rationale: Reinforces that a strict no-spoiler guarantee stays differentiated rather than catching up to an existing norm; competitor coverage in this genre defaults to spoiler-forward headlines even in otherwise light weekly roundups.
-- proposed scope: No action item; a positioning confirmation worth keeping in mind for homepage and marketing copy, not a feature to spec.
-- estimated chunks: unknown until specced
-- conflicts: none known.
-- generator: research · filed 2026-11-21
-- re-evidence:
-  - 2026-11-27 · field · +0 · Entertainment sites covering weekly episodic competition formats default to outcome-revealing headlines and recap framing even in otherwise light roundups, relying on inline spoiler tags rather than…
-
 ## Considered (awaiting promotion)
 
 <!-- Format:
@@ -2596,6 +2585,22 @@ ship; rejecting rather than promoting a spec with no real scope. Re-propose
 once an internal signal (a season whose early vote swing visibly anchors its
 final tally) makes the bias concrete.
 **Rejected at:** march 2026-11-24 (Step 0 depth promotion).
+
+### Spoiler-free framing stays a real competitive gap in weekly reality-TV coverage
+**Reason:** Reality-checked during the 2026-11-29 march Step 0 depth
+promotion (`promote.mjs due` picked it at score 6.0, proposed 2026-11-21 via
+the `research` generator) before writing it as a spec. The candidate's own
+`proposed scope` line says it plainly: "No action item; a positioning
+confirmation worth keeping in mind for homepage and marketing copy, not a
+feature to spec." It cites field-research signals about competitor framing
+in general, with no proposed code change and no internal gap the product
+needs to close — the rationale itself calls it a reinforcement of existing
+differentiation, not a new requirement. Writing a spec now would mean
+inventing a Design and Acceptance for work the candidate itself says isn't
+a feature. Nothing to ship; rejecting rather than promoting a spec with no
+real scope. Re-propose if a concrete homepage/marketing copy gap is ever
+identified.
+**Rejected at:** march 2026-11-29 (Step 0 depth promotion).
 
 ### Wagering markets on unaired competition outcomes are a new spoiler-leak channel
 **Reason:** Reality-checked during the 2026-11-25 march Step 0 depth
