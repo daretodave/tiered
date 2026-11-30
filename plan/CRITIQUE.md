@@ -1,10 +1,20 @@
 # CRITIQUE
 
-> Last pass: 2026-11-20 at commit 8ff153c2
-> Pass count: 209
+> Last pass: 2026-11-30 at commit e36c6caa
+> Pass count: 210
 > Gated: NO — shipping-mode gate remains lifted (Phase 36 `[x]`).
 
 ## Pending
+
+### [LOW] [anon] /themes — the page's own nav, breadcrumb, and H1 all call this surface "Lists," never "Themes," while the URL and route are `/themes`
+
+- pass: 210 (commit e36c6caa)
+- viewport: desktop
+- category: navigation
+- observation: The header nav item reads "Lists," the breadcrumb reads "TIERED.TV / LISTS," and the H1 reads "Themed lists. / Cross-canon and single-show." — none of the page's own visible language uses the word "themes," even though the route is `/themes`.
+- evidence: `.nexus/walk/2026-11-30T17-08-13-086Z/url--desktop--themes.png`.
+- suggested fix: Align the route with the visible vocabulary (rename the route to `/lists` to match what every on-page label already calls it), rather than leaving the URL as the one place that disagrees with the UI.
+- source: walk
 
 ### [LOW] [anon] /shows/survivor/season/heroes-vs-villains — the episode-heat strip has no visible legend for what the color shading means
 
@@ -26,13 +36,13 @@
 - suggested fix: Expand to "same beach as Season 19" to match the page's otherwise fully-spelled-out register.
 - source: walk
 
-### [LOW] [anon] /shows/survivor/season/heroes-vs-villains — the eyebrow line leaves "Samoa" orphaned on its own line at mobile width
+### [MED] [anon] /shows/survivor/season/heroes-vs-villains — the eyebrow line leaves "Samoa" orphaned on its own line at mobile width (bumped LOW → MED at pass 210: independently reconfirmed byte-for-byte unaddressed since pass 206, 4 passes later)
 
-- pass: 206 (commit e8336a42)
+- pass: 206 (commit e8336a42); reconfirmed pass 210 (commit e36c6caa)
 - viewport: mobile
 - category: mobile
 - observation: The eyebrow line wraps to leave a single orphaned word, "Samoa," alone on its own line at 390px width: "AIRED WINTER–SPRING 2010 · FILMED IN" / "SAMOA".
-- evidence: `content/shows/survivor/seasons/20-heroes-vs-villains.md:11` — `eyebrow: "Aired winter–spring 2010 · Filmed in Samoa"`.
+- evidence: `content/shows/survivor/seasons/20-heroes-vs-villains.md:11` — `eyebrow: "Aired winter–spring 2010 · Filmed in Samoa"`; pass 210's scripted walk independently re-surfaced the identical orphan in `url--mobile--shows-survivor-season-heroes-vs-villains.png`.
 - suggested fix: Add a non-breaking space between "in" and "Samoa" in the eyebrow string so the location doesn't orphan onto its own line at narrow viewports.
 - source: walk
 
@@ -76,13 +86,13 @@
 - suggested fix: Drop the "EP 1 · THE NASHVILLE CONSOLIDATION" what-to-watch entry (already fully covered by THE TAKE and THE SHAPE above it) and replace it with a moment not already stated elsewhere on the page — e.g. the Luke Bryan/Lionel Richie/Carrie Underwood panel-chemistry beat currently only summarized in the canon-slot paragraph.
 - source: walk
 
-### [MED] [anon] /shows/survivor — the hero tagline narrates in first person while the canon/community explainer directly below it narrates in third person
+### [HIGH] [anon] /shows/survivor — the hero tagline narrates in first person while the canon/community explainer directly below it narrates in third person (bumped MED → HIGH at pass 210: independently reconfirmed byte-for-byte unaddressed since pass 197, 13 passes later, still above the fold on the flagship show)
 
-- pass: 197 (commit 3101859c)
+- pass: 197 (commit 3101859c); reconfirmed pass 210 (commit e36c6caa)
 - viewport: desktop
 - category: voice
 - observation: The show hero reads "...has spent twenty-six years rediscovering what it is. I've ranked every single one." (`tagline` in `content/shows/survivor.md`) in first person. Scrolling to the canon/community explainer immediately below it, the same page switches to third person: "One editor's ranking, written by an editor who has rewatched every season at least twice. The community argues back in the next tab." (`src/components/canon/ShowRanking.tsx`). The narrator identity flips from "I" to "an editor" within the same above-the-fold view, on the site's flagship show.
-- evidence: `.nexus/walk/2026-11-06T18-35-30-888Z/url--desktop--shows-survivor.png` (hero: "I've ranked every single one"); `src/components/canon/ShowRanking.tsx:101` ("written by an editor who has rewatched").
+- evidence: `.nexus/walk/2026-11-06T18-35-30-888Z/url--desktop--shows-survivor.png` (hero: "I've ranked every single one"); `src/components/canon/ShowRanking.tsx:101` ("written by an editor who has rewatched"); pass 210's scripted walk independently re-surfaced the identical split in `url--desktop--shows-survivor.png`.
 - suggested fix: Pick one narrator voice for the show-page template — either rewrite the per-show `tagline` fields to drop first person (matching the shared third-person "editor" framing), or rewrite `ShowRanking.tsx`'s explainer copy to first person so it doesn't contradict the hero it sits directly beneath.
 - source: walk
 
@@ -96,13 +106,13 @@
 - suggested fix: Relabel the stat tile key from "Filmed" to "Location" (it already renders `season.location`), which removes the echo on every season page without touching the smaller set of eyebrows that happen to mention filming.
 - source: walk
 
-### [MED] [anon] /shows/survivor?view=community (mobile) — the community/canon tab state renders byte-identical to the canon view, so a mobile reader can't tell the switch worked
+### [HIGH] [anon] /shows/survivor?view=community (mobile) — the community/canon tab state renders byte-identical to the canon view, so a mobile reader can't tell the switch worked (bumped MED → HIGH at pass 210: independently reconfirmed byte-for-byte identical since pass 196, 14 passes later)
 
-- pass: 196 (commit 2051a05b)
+- pass: 196 (commit 2051a05b); reconfirmed pass 210 (commit e36c6caa)
 - viewport: mobile
 - category: navigation
 - observation: On desktop (1280x800), `/shows/survivor` and `/shows/survivor?view=community` render visibly distinct above-the-fold copy at the same scroll position (canon: "One editor's ranking... The community argues back in the next tab."; community: "Each season carries a yes/no vote... Updated every Thursday at 9pm ET."). At 390x844 the two URLs produce a byte-for-byte identical screenshot — the tab switch that's legible on desktop is invisible on mobile until the reader scrolls past the fold. Server-fetched HTML for both URLs already contains both panels' copy in the raw response (the switch is a client-side/CSS toggle, not a different SSR payload), so the defect is specifically in how the mobile layout surfaces which panel is active, not a missing route.
-- evidence: `md5sum .nexus/walk/2026-11-05T18-36-42-666Z/url--mobile--shows-survivor.png .nexus/walk/2026-11-05T18-36-42-666Z/url--mobile--shows-survivor-view-community.png` → both `6e31fb54465cc363318f99db41d61224`; desktop equivalents differ in visible body copy at the same scroll position.
+- evidence: `md5sum .nexus/walk/2026-11-05T18-36-42-666Z/url--mobile--shows-survivor.png .nexus/walk/2026-11-05T18-36-42-666Z/url--mobile--shows-survivor-view-community.png` → both `6e31fb54465cc363318f99db41d61224`; desktop equivalents differ in visible body copy at the same scroll position; pass 210's scripted walk independently re-confirmed the identical mobile hash (`6e31fb54465cc363318f99db41d61224`) again, with desktop still differing (`a1b8bbb0...` vs `eae8600c...`).
 - suggested fix: Surface a visible tab/active-state indicator (e.g. a "Canon | Community" pill) near the top of the mobile layout so the view switch is confirmed without scrolling, matching the desktop experience.
 - source: walk
 
