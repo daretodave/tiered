@@ -180,4 +180,71 @@ of problem; not this spec.
 
 Measure: 8 open · 0 closed · next A9
 
-Not chunked yet.
+- [ ] **54.1** `src/lib/ipHash.ts` + colocated tests · S · closes A1 · needs —
+
+  Pure module, no DB/network dependency: `extractClientIp(headers:
+  Headers): string | null` (first comma-separated entry of
+  `x-forwarded-for`, trimmed; `null` when the header is absent),
+  `monthlySalt(secret: string, now: Date = new Date()): string`
+  (``${secret}:${now.getUTCFullYear()}-${String(now.getUTCMonth()
+  + 1).padStart(2, '0')}``), `hashIp(ip: string, secret: string,
+  now: Date = new Date()): string` (`sha256(ip + monthlySalt(...))`
+  hex digest). Tests cover: multi-entry `x-forwarded-for` (first
+  wins), missing header (`null`), and the salt rotating across a
+  UTC month boundary with an injected clock (two dates either side
+  of midnight UTC on the 1st produce different salts; same month
+  produces the same salt).
+
+- [ ] **54.2** `cast_vote()` IP-brigade migration · M · partial A2, A3, A4 · needs —
+
+  New additive migration: `p_ip_hash text default null` parameter
+  on `cast_vote()`; the session upsert (existing step) also sets
+  `sessions.ip_hash = coalesce(p_ip_hash, sessions.ip_hash)` and
+  `last_seen_at = now()` on conflict; a new check between the
+  existing per-session brigade check and the upsert — for anon
+  sessions only (`v_sub is null`) with a non-null `p_ip_hash`,
+  count votes in the last 24 hours from any session sharing that
+  `ip_hash` and raise the existing `brigade-limit-exceeded` shape
+  at `>= 100`; `create index if not exists sessions_ip_hash_idx on
+  public.sessions (ip_hash) where ip_hash is not null`. Authed
+  sessions (`v_sub` set) are never subject to the new check — only
+  the existing 1000/24h per-session cap applies to them.
+
+  Reality-check (Step 5): A2/A3/A4 name a "migration-level test,
+  this repo's existing pattern for RPC behavior" — no such
+  harness exists (no pgTAP, no direct-`supabase-js`-RPC test
+  anywhere in the repo). The only established pattern for
+  `cast_vote` behavior is e2e through `/api/vote`
+  (`apps/e2e/tests/vote-backend.spec.ts`), which needs this
+  chunk's route counterpart (54.3) to drive `p_ip_hash` at all.
+  So this chunk ships the migration (plan-check green, existing
+  e2e suite green — purely additive, `p_ip_hash` unused while
+  nothing passes it yet) and marks A2-A4 `partial`; 54.3 is the
+  chunk that actually proves and closes them.
+
+- [ ] **54.3** Route + wrapper wiring, e2e brigade tests, `.env.example`, posture-doc note · S · closes A2, A3, A4, A5, A6, A7, A8 · needs 54.1, 54.2
+
+  `src/lib/supabase/server.ts`: `CastVoteArgs` gains an optional
+  `ipHash` field, threaded through `castVote()` as `p_ip_hash`.
+  `src/app/api/vote/route.ts`'s `POST`: calls `extractClientIp(request.headers)`,
+  then (when an IP was found) `hashIp(ip, process.env['IP_HASH_SECRET']
+  ?? '')`, passing the result to `castVote()`; no resolvable IP →
+  `ipHash: undefined`, RPC call unchanged, request still succeeds
+  (never a hard failure on a missing IP or secret). `GET` is
+  untouched. `.env.example` documents `IP_HASH_SECRET` (server-only,
+  never exposed to the client).
+
+  With the route wired, extend `apps/e2e/tests/vote-backend.spec.ts`
+  (or a sibling file) using Playwright's `page.evaluate(fetch)`
+  pattern, setting a fixed `x-forwarded-for` header per request
+  (not blocked client-side — it isn't a forbidden header name) and
+  clearing cookies between calls to mint fresh anon sessions: >100
+  anon votes across multiple sessions sharing one forwarded-for
+  value is rejected (A2); the same volume split across distinct
+  forwarded-for values with no single one over 100 is not rejected
+  (A3); an authed session (seed via the existing auth-cookie e2e
+  helper) voting past 100 from one shared forwarded-for value is
+  not rejected by the new check (A4). Commit body notes that
+  `plan/bearings.md`'s Anti-abuse posture section now reads true
+  rather than aspirational (A8) — no wording change needed there,
+  per the spec's Design.
