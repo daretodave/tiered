@@ -391,6 +391,29 @@ and the most direct demonstration yet that the fix sketch's item (2)
 (a pay-per-token fallback) or a cadence/ceiling change are the only
 two levers that change this pattern — the quota governor itself is
 working as designed and cannot fix a funding-source problem.
+**Update (digest 2026-11-30):** three more cycles followed the last
+update's eleven (#865 opened 2026-11-27T19:39Z through #870 closed
+2026-11-30T16:17Z) — the pattern held for three more days, including
+one stretch (#868, 2026-11-28T11:36Z to 2026-11-29T08:01Z) back in
+the familiar near-24h band. But the window broke differently this
+time: once #870 closed, `scripts/cloud/quota.mjs show` read `seven_day
+utilization: 0.01` — the healthiest reading this candidate's update
+history has recorded — and the loop used the reclaimed budget
+immediately, landing 16 commits in the hours after (spec 54 chunked,
+both ready chunks built end-to-end including a migration, and a
+critique pass) with no re-exhaustion through this digest. `pulse.mjs
+--motion` confirms the floor cleared too: this week reads 8 shipped
+against a 14.5 baseline (floor 7.25), `ok` — the first non-stalled
+reading after three straight stalled weeks. One data point, not a
+structural fix (the same three-pauses-in-four-days shape that opened
+this window could recur next week), but it's the first time in five
+updates the quota governor's own output has read healthy rather than
+mid-cycle — worth recording alongside the pattern rather than only
+ever logging the pauses. No score change — the fix sketch's two
+levers (pay-per-token fallback, or a cadence/ceiling change) remain
+the only ones that would make a healthy reading the norm instead of
+a lucky week; this is the sixth update (2026-09-21, 2026-10-24,
+2026-11-13, 2026-11-16, 2026-11-27).
 
 ### [ ] [score 5.5] content-gaps gate (Step 3b.5) needs a bug-priority carve-out
 - kind: guard

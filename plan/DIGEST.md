@@ -1,189 +1,181 @@
-# DIGEST — 2026-11-27
+# DIGEST — 2026-11-30
 
 > Overwritten whole each night by `/digest`. History lives in git,
 > not in this file.
 
 ## Headline
 
-**Eleven straight days of a daily weekly-quota pause-and-reset cycle —
-#853 through #864 — silenced the night shift itself: every scheduled
-`/digest` run from 2026-11-17 through 2026-11-26 hit the quota gate's
-pre-flight skip before Claude Code even started, so this is the first
-edition in eleven days and the first time this file's own reporting
-mechanism has been taken out by the exact pattern it exists to track.**
-Recovery windows between a pause issue closing and the next one opening
-stayed mostly in the 11–50 minute band the whole stretch (shortest:
-~11min between #862 and #863; longest: ~49min between #863 and #864) —
-the 2026-11-16 digest's "healthiest post-reset stretch yet" (10h23m) did
-not turn into a trend; no day since has broken meaningfully past
-sub-hour. `pulse.mjs --motion` confirms the throughput cost directly:
-**stalled** for a third straight week (6 shipped against a 19.5 baseline,
-floor 9.75). Despite the throttling, the loop still landed 38 commits in
-the gaps: **spec 53** (archive aged `CRITIQUE.md`/`AUDIT.md` rows out of
-the live ledger) was chunked, built across three chunks, and fully closed
-tonight — **the plan tree now reads 0 specs, 0 chunks, 0 held**, empty
-for the first time in this digest's run. Spec 52 also finished the night
-right after the last digest. Content kept draining the season-fill gap
-table (4 backfills: shark-tank, southern-charm, dragrace-uk, the-circle;
-gap now 34) and filed 2 finale-shift notes (survivor S50, dragrace S17).
-Three critique passes ran (207: 1 LOW; 208: clean; 209: a MED finding
-reconfirmed into a **HIGH** — the near-zero-vote community block, now
-three flagship instances). The nightly breadth check (`e2e-full`) stayed
-green every run this window; HEAD deploys clean. One housekeeping item:
-the candidates queue just tripped its cap (16 pending vs. 15) for the
-first time — the next `/march` Step 0 cap sweep should cut the stale
-score-3.0 Newsletter-subscribe candidate (proposed 197 days ago).
+**The quota pause-and-reset cycle ran three more days past the last
+digest (#865, #868, #870 — closing 2026-11-27 through 2026-11-30
+16:17) before finally clearing: `quota.mjs show` now reads `seven_day
+utilization: 0.01`, the healthiest reading this window has produced,
+and `pulse.mjs --motion` confirms the floor broke with it — 8 shipped
+against a 14.5 baseline (floor 7.25), `ok` after three straight
+`stalled` weeks.** The loop used the reclaimed budget immediately:
+inside the short pre-#865 window it landed a genuine root-cause fix
+(`scripts/finale-gate.mjs` now also reads `plan/AUDIT_ARCHIVE.md`
+before filing, after 14 already-shipped finale-shift rows got
+re-filed as fresh work when the 2026-11-01 nexus trim deleted their
+closed text instead of archiving it — all 14 restored to `[x]` with
+their original shipping commits cited). Then, once #870 cleared,
+**spec 54** (IP-level rate-limit backstop for guest votes) auto-
+promoted on 11-28 and released from its veto window went from
+chunked to both ready chunks built end-to-end in one tick: 54.1
+(`ipHash` module — salted SHA-256 over `x-forwarded-for`, monthly
+salt rotation) and 54.2 (the additive `cast_vote` migration adding
+the IP-brigade backstop check for anon sessions), both closed and
+settled, with critique pass 210 run in between (1 new LOW finding,
+3 reconfirmed MED→HIGH / LOW→MED bumps). 54.3 (route wiring + e2e
+brigade tests) is the one chunk left. The nightly breadth check
+(`e2e-full`) stayed green on its latest run (2026-11-30, headSha
+395570bd); HEAD's deploy reads ready. The candidates queue remains
+the standing oversight item: 14 pending (12 over 21 days old, oldest
+now 201d), still under its 15-row cap, still with nothing promoted
+this window.
 
 ## While you were out
 
 | when (UTC) | verb | outcome |
 |---|---|---|
-| 11-16 20:36–21:00 | march | spec 52.2 closed + settled; content-curator documented the sentence-initial-position guardrail — then quota exhausted, issue #853 opened (paused until 11-17 08:00) |
-| 11-17 ~08:00–20:46 | — | #853 open; `night` 11-17 run skipped (quota gate) |
-| 11-17 12:34–13:12 (~38min window) | march | critique pass 207 (1 LOW); motion refill; 2 field research candidates filed; finale-shift note — survivor S50 — then re-exhausted, #854 opened (paused until 11-18 08:00) |
-| 11-18 ~13:12–12:21 | — | #854 open; `night` 11-18 run skipped (quota gate) |
-| 11-18 12:21–12:52 (~31min window) | march | weekly season sweep (+1, gap 37); critique pass 208 (clean) — then re-exhausted, #855 opened (paused until 11-19 08:00) |
-| 11-19 ~12:52–10:49 | — | #855 open; `night` 11-19 run skipped (quota gate) |
-| 11-19 10:49–11:06 (~17min window) | march | season backfill — shark-tank — then re-exhausted, #856 opened (paused until 11-20 08:00) |
-| 11-20 ~11:06–09:15 | — | #856 open; `night` 11-20 run skipped (quota gate) |
-| 11-20 09:15–09:31 (~16min window) | march | critique pass 209 — 1 finding reconfirmed, bumped MED→HIGH (near-zero-vote block, 3rd flagship instance) — then re-exhausted, #857 opened (paused until 11-21 08:00) |
-| 11-21 ~09:31–15:20 | — | #857 open; `night` 11-21 run skipped (quota gate) |
-| 11-21 15:20–16:07 (~47min window) | march | 2 field research candidates filed; season backfills — southern-charm, dragrace-uk — then re-exhausted, #859 opened (paused until 11-22 08:00) |
-| 11-22 ~16:07–08:55 | — | #859 open; `night` 11-22 run skipped (quota gate) |
-| 11-22 08:55–09:11 (~16min window) | march | finale-shift note — RuPaul's Drag Race S17 — then re-exhausted, #860 opened (paused until 11-23 08:00) |
-| 11-23 ~09:11–13:45 | — | #860 open; `night` 11-23 run skipped (quota gate) |
-| 11-23 13:45–14:07 (~22min window) | march | season backfill — the-circle — then re-exhausted, #861 opened (paused until 11-24 08:00) |
-| 11-24 ~14:07–11:42 | — | #861 open; `night` 11-24 run skipped (quota gate) |
-| 11-24 11:42–12:05 (~23min window) | march | spec 53 chunked (archive drain); one depth-promotion candidate reality-checked and rejected (no real scope) — then re-exhausted, #862 opened (paused until 11-25 08:00) |
-| 11-25 ~12:05–15:03 | — | #862 open; `night` 11-25 run skipped (quota gate) |
-| 11-25 15:03–15:14 (~11min window) | march | second depth-promotion candidate rejected (no real scope) — then re-exhausted, #863 opened (paused until 11-26 08:00) |
-| 11-26 ~15:14–15:53 | — | #863 open; `night` 11-26 run skipped (quota gate) |
-| 11-26 15:53–16:42 (~49min window) | march | weekly season sweep (+1, gap 34); spec 53.1 built end-to-end (`ledger-archive.mjs` + archive files + tests), closed, settled — then re-exhausted, #864 opened (paused until 11-27 08:00) |
-| 11-27 09:11–19:24 (10h+, no re-exhaustion) | march | spec 53.2 and 53.3 built, closed, settled (ledger-archive wired into critique close-out; aged rows drained into `CRITIQUE_ARCHIVE.md`/`AUDIT_ARCHIVE.md`) — **spec 53 fully closed, plan tree now empty**; 2 field research candidates filed |
-| 11-27 19:33 | night | this digest — first edition in 11 days |
+| 11-27 19:36–19:40 | march | season backfill — rhoslc Season 7 (the-circle/rhoslc season-fill drain row closes out, gap table 31/33) |
+| 11-27 19:41 | night | last digest (2026-11-27) |
+| 11-27 ~19:39–11-28 10:57 | — | #865 open (paused until 11-28 08:00); recovery ran ~1h11m past the stated reset |
+| 11-28 11:08–11:34 | march | spec 54 auto-promoted (veto until 11-29); root-cause fix — `finale-gate.mjs` restored 14 wrongly-re-filed finale-shift rows to `[x]`, now reads `plan/AUDIT_ARCHIVE.md` too; finale-shift note — Love Is Blind season 11 "Boston" — then re-exhausted, #868 opened (paused until 11-29 08:00) |
+| 11-28 ~11:36–11-29 08:01 | — | #868 open; `night` 11-28 run completed (18:20, outside the pause window) |
+| 11-29 08:03–08:21 | march | depth-promotion reality-check rejected (no real scope); themed-list review batch (5 lists past the 90-day floor) — then re-exhausted, #870 opened (paused until 11-30 08:00) |
+| 11-29 ~08:23–11-30 16:17 | — | #870 open; `night` 11-29 run completed (18:48, outside the pause window) |
+| 11-30 16:17 | — | #870 closes; `quota.mjs show` next reads `seven_day utilization: 0.01` — no further pause this window |
+| 11-30 16:25–17:56 | march | veto sweep released spec 54; chunked; 54.1 (`ipHash` module) built, closed, settled; critique pass 210 (1 new LOW, 3 reconfirmed bumps); 54.2 (`cast_vote` IP-brigade migration) built, closed, settled |
+| 11-30 23:30 | night | this digest |
 
 ## Shipped
 
-- **Spec 53** (archive closed `CRITIQUE.md`/`AUDIT.md` rows out of the
-  live ledger) — chunked 11-24, built across three chunks (53.1
-  `ledger-archive.mjs` + archive files + colocated tests; 53.2 wired into
-  critique close-out; 53.3 drained the actually-aged rows into
-  `CRITIQUE_ARCHIVE.md`/`AUDIT_ARCHIVE.md`), all three closed and settled.
-  **The plan tree now reads 0 specs, 0 chunks left, 0 held** — empty for
-  the first time since this digest started tracking it.
-- **Spec 52** (prose sentence-capitalization invariant) — chunk 52.2
-  ("Curator brief guardrail") closed and settled the night of the last
-  digest; spec fully done.
-- **Season-fill drain** — 4 backfills (shark-tank S18, southern-charm
-  S12, dragrace-uk S8, the-circle S8), gap table down to 34 shows / ~36
-  gap-slots (was 37→34 across the window, net of 2 sweeps finding new
-  aired seasons). 2 finale-shift notes filed (survivor S50, dragrace
-  S17) — standing AUDIT content-gaps row stays Pending; see Queues now
-  for the remaining count.
-- **Critique passes 207–209** — 207: 1 new LOW finding; 208: clean; 209:
-  0 new findings but reconfirmed/escalated an existing MED to **HIGH**
-  — the near-zero-vote community block on
-  `/shows/top-chef/season/carolinas`, `/shows/bachelor/season/grant-ellis`,
-  and now `/shows/survivor/season/heroes-vs-villains` (the site's own
-  most-promoted season, "1 VOTE SO FAR" sixteen years after air date).
-  Third flagship instance, worsening not improving — flagged for
-  editorial judgment on the empty-state copy, not a prescribed fix.
-- **2 weekly season sweeps** — one new aired season each tick (gap
-  37→34 net of backfills).
-- **2 depth-promotion candidates reality-checked and rejected** (the
-  wagering-markets-as-spoiler-leak-channel candidate, twice flagged) —
-  both had no real scope once written out ("not a reason to change any
-  gate today"), correctly rejected rather than forced into a spec.
-- **2 field-research passes** filed/re-evidenced candidates (vote-spam
-  validation layer, spoiler-free competitive positioning) — both still
-  below the promotion floor (score 6.0, not yet 7 days old or
-  twice-re-evidenced).
-- **`plan-rows.mjs`** gained `sliceRows`, the row-slicing counterpart to
-  `countRows`, in support of the ledger-archive mechanism.
+- **Root-cause fix — finale-gate duplicate re-filing.** `plan/AUDIT.md`
+  carried 14 finale-shift rows (survivor:48, amazing-race:38,
+  top-chef:22, love-island-uk:13, the-ultimatum:4, project-runway:22,
+  rhoa:17, married-at-first-sight:20, below-deck-mediterranean:11,
+  alone:13, masterchef-australia:18, 90-day-fiance:12,
+  americas-got-talent:21, masterchef:16) that had already shipped and
+  closed months ago; the 2026-11-01 nexus-adoption trim deleted their
+  closed text outright instead of archiving it, so a later sweep's
+  idempotency check (which only reads the live file) treated them as
+  brand-new unresolved work. Verified all 14 against the live catalog
+  and their original shipping commits, restored to `[x]`, and fixed
+  `scripts/finale-gate.mjs` to also check `plan/AUDIT_ARCHIVE.md`
+  before filing — can't recur. Two genuinely new rows (love-is-blind
+  s11, dancing-with-the-stars s35) were left as real pending work;
+  love-is-blind s11 shipped the same tick (see below).
+- **Finale-shift note — Love Is Blind season 11 "Boston."** Spoiler-
+  safe ranking-shift note filed and closed.
+- **Season backfill — rhoslc Season 7.** Premiered 2026-09-16, still
+  airing, premise/format-only per spoiler discipline P0; filed as a
+  new tail canon entry, no existing ranks shifted. Season-fill drain
+  gap table now 31 shows / 33 gap-slots.
+- **Themed-list review batch** — 5 lists past the 90-day review floor
+  reviewed; `plan/LISTS.md` `last_reviewed` bumped across all 5.
+- **Spec 54 (IP-level rate-limit backstop for guest votes)** —
+  auto-promoted 11-28, veto window cleared, chunked and built two of
+  three chunks in one tick: **54.1** `ipHash` module (salted
+  SHA-256 over the client IP, monthly salt rotation, colocated
+  tests covering multi-entry `x-forwarded-for`, a missing header,
+  and the salt rotating across a UTC month boundary); **54.2** the
+  additive `cast_vote()` migration (`p_ip_hash` parameter, a new
+  anon-session-only 24h brigade check keyed on shared `ip_hash`,
+  a partial index on `sessions.ip_hash`) — purely additive, unused
+  until 54.3 wires a caller. Both closed and settled. **54.3**
+  (route + wrapper wiring, e2e brigade tests, `.env.example`,
+  posture-doc note) is the one chunk left.
+- **Critique pass 210** — 1 new LOW finding (`/themes`'s own nav,
+  breadcrumb, and H1 all say "Lists," never "Themes," while the
+  route is `/themes`) and 3 reconfirmed bumps: the Survivor hero-
+  tagline person-mismatch and the mobile community/canon-tab
+  no-visible-change bug both bumped MED→HIGH (both independently
+  reconfirmed byte-for-byte unaddressed for 13-14 passes running),
+  plus the Survivor/Heroes vs. Villains eyebrow-line mobile orphan
+  bumped LOW→MED (4 passes unaddressed).
+- **1 depth-promotion candidate reality-checked and rejected** (no
+  real scope once written out).
 
 ## Queues now
 
-- **plan:** 0 specs, 0 chunks left, 0 held — empty.
-- **plan/AUDIT.md:** 8 pending reported. The known undercount bug
-  (candidate score 5.6, still unfixed) means the true count is
-  materially higher — a direct hand-count under `## Pending` found 24
-  real open rows: 16 finale-shift content-gap notes (dancing-with-the-
-  stars:35 freshest, survivor:48 oldest) plus the standing season-fill-
-  drain row — all of which route through `/ship-content`'s own lane, not
-  `/iterate`'s AUDIT-score path, per the existing undercount candidate's
-  note — and 2 open score-4.0 rows tied for the top of `/iterate`'s
-  actual dispatch path (see Today's intent).
-- **plan/CRITIQUE.md:** 86 pending (1 HIGH, 49 MED, 36 LOW), last pass
-  209, 8d ago (2026-11-20). The 1 HIGH is the near-zero-vote block
-  finding above.
-- **candidates:** 16 pending (12 >21d), oldest 198d. `promote.mjs cap`:
-  **16 pending vs. cap 15 — 1 over due** (would cut the score-3.0
-  Newsletter-subscribe candidate, proposed 197d ago) — first time this
-  window has tripped the cap; no actual cut has run yet (`cuts --since
-  2026-11-16`: none). `sweep`: clean, 0 held lines. `pick`/`due`: both
-  `none` tonight — no Pending candidate scores 6+ and is 7d old or
-  re-evidenced twice (the two freshest score-6.0 research candidates
-  were only first re-evidenced today, 11-27).
+- **plan:** 1 spec (54), 1 chunk left (54.3), 0 held.
+- **plan/AUDIT.md:** 8 pending reported (matches a direct hand-count
+  under `## Pending`: 7 real rows + the file's own `Format:` template
+  example). Of the 7 real rows: 1 MED bug (`settle.mjs` chunk-removal,
+  score 4.0 — top of `/iterate`'s dispatch path), 1 MED standing
+  season-fill-drain row (score 4.5, stays Pending by design until the
+  gap table reads zero), 1 MED finale-shift note still owed
+  (dancing-with-the-stars s35, score 4.5), and 4 LOW rows (Naked and
+  Afraid tenure-claim verify, themed-list description length,
+  `YEAR_TENURE_RE` teen-number gap, heartbeat false-positive). The
+  known undercount candidate (score 5.6, still unfixed) found no
+  material gap tonight — the 14 duplicate finale-shift rows that
+  drove the prior digest's 24-vs-8 discrepancy are now genuinely
+  closed, not merely hidden.
+- **plan/CRITIQUE.md:** 87 pending (3 HIGH, 48 MED, 36 LOW), last pass
+  210, same-day (2026-11-30). The 3 HIGH: the Survivor tagline
+  person-mismatch, the mobile community/canon-tab no-visible-change
+  bug (both bumped tonight), and the near-zero-vote community block
+  across 3 flagship seasons (bumped at pass 209, unchanged tonight).
+- **candidates:** 14 pending (12 >21d), oldest 201d. `promote.mjs
+  cap`: clean, 14 vs. cap 15. `sweep`: clean, 0 held lines. `cuts
+  --since 2026-11-27`: none. `pick`/`due`: both `none` tonight — no
+  Pending candidate scores 6+ and is 7d old or re-evidenced twice.
 - **support:** 0 open user issues, no activity to report this tick.
 
 ## Needs you
 
-- **oversight needed: candidate queue silting (12 pending >21d, oldest
-  198d).** Same 12-over-21d count as the 2026-11-16 digest, but the
-  oldest-pending age climbed the full 11 days (187d → 198d) with
-  nothing promoted in between (`pick`/`due` both `none` throughout).
-  Now also over the Pending cap (16 vs. 15) for the first time — the
-  next `/march` Step 0 cap sweep should resolve that mechanically, but
-  the age-silting itself still needs a human look.
-- **motion stalled: shipped 6 / baseline 19.5 (2026-W47 against
-  2026-W43..2026-W46), floor 9.75.** Third straight stalled week, same
-  documented cause as the prior two (the quota pause-and-reset cycle —
-  see Tuning proposals). `stall_action: promote` (bold posture) should
-  have `/march` react on its own next tick.
-- Promote: aged — `sweep` reads clean (0 held), `pick`/`due` both `none`
-  → **auto-promoted none, 0 awaiting.**
-- No `cut` lines this window (`cuts --since 2026-11-16`: none) — but
-  the cap is now tripped (see Queues now); expect one next digest once
-  `/march` Step 0 runs its cap sweep.
-- No `rotate` lines — `secrets.mjs audit` read 0 events.
-- No blocked rows, no open `[needs-user-call]` rows, no
-  `triage:needs-user` / `loop:do` issues open, nothing else to
-  escalate.
+- **oversight needed: candidate queue silting (12 pending >21d,
+  oldest 201d).** Same 12-over-21d count as the 2026-11-27 digest;
+  the oldest-pending age climbed another 3 days (198d → 201d) with
+  nothing promoted in between (`pick`/`due` both `none` again
+  tonight). The queue sits comfortably under its 15-row cap, so no
+  mechanical cut is coming to force a look — this is purely an age
+  problem now.
+- Promote: aged — `sweep` reads clean (0 held), `pick`/`due` both
+  `none` → **auto-promoted none, 0 awaiting.**
+- No `cut` lines this window (`cuts --since 2026-11-27`: none).
+- No `rotate` lines — `secrets.mjs audit`'s log is local; this is a
+  cloud run, so the check is skipped per the standing note.
+- No blocked rows (plan's Held lane reads `(none)`), no open
+  `[needs-user-call]` rows, no `triage:needs-user` / `loop:do` issues
+  open, nothing else to escalate.
 
 ## Today's intent
 
-Plan tree is empty — no ready chunk to name. The strongest Pending
-candidates (two score-6.0 rows, re-evidenced today) are both still below
-the promotion floor's age/re-evidence bar, so the next `/march` tick's
-likely path is either a fresh `/expand` pass to refill the plan, or
-picking up `/iterate`'s top AUDIT-score row. That top row is a tie at
-score 4.0 between two open bugs: the `scripts/plan/settle.mjs`
-chunk-removal defect (filed 11-15, still unfixed — ironically the same
-class of defect spec 53's own archive mechanism now depends on getting
-right) and the `[loop]` motion-stalled-in-2026-W46 row (filed 11-17,
-still unfixed, now joined by this week's fresh W47 stall reading above).
+Spec 54's last chunk, **54.3** (route + wrapper wiring, e2e brigade
+tests, `.env.example`, posture-doc note), is the next ready pick —
+threading `ipHash` through `src/app/api/vote/route.ts` and
+`castVote()`, then extending `apps/e2e/tests/vote-backend.spec.ts`
+to prove the anon-session brigade check (A2/A3) and confirm authed
+sessions stay exempt (A4). Once 54 closes, the plan tree goes empty
+again, same as after spec 53 — the next `/march` tick's likely path
+is either `/iterate`'s top AUDIT row (the `settle.mjs` chunk-removal
+bug, score 4.0) or a fresh `/expand` pass. The top open critique
+finding worth editorial attention: the near-zero-vote community
+block, now a HIGH across 3 flagship seasons with no prescribed fix —
+still an editorial-judgment call on the empty-state copy, not a
+mechanical one.
 
 ## Tuning proposals
 
-One tonight, evidence appended to an existing `plan/CANDIDATES.md` row —
-no gate, cadence, or ceiling edited directly:
+One tonight, evidence appended to an existing `plan/CANDIDATES.md`
+row — no gate, cadence, or ceiling edited directly:
 
 1. **Cloud workflows need a fallback for org-level Claude access
-   outages** (`[score 5.4]`, pending since 2026-08-20, now carrying four
-   prior update notes). Appended an `Update (digest 2026-11-27)` citing
-   eleven more weekly-quota cycles (#853 through #864) in the eleven
-   days since the last digest — essentially one pause-and-reset cycle
-   every single day, recovery windows staying in the 11–50 minute band
-   throughout, no day breaking past sub-hour the way 2026-11-16's
-   10h23m stretch briefly suggested might be starting. Noted the new
-   wrinkle: this is the first time the pattern silenced `/digest`
-   itself — all 10 scheduled `night` runs between 2026-11-17 and
-   2026-11-26 hit the quota gate's pre-flight skip before Claude Code
-   started, which is why this edition is 11 days late. `pulse.mjs
-   --motion` confirms a third straight `stalled` week. No score
-   change — this is the most direct evidence yet that the quota
-   governor (which fixed the crash-vs-clean-pause symptom) cannot fix
-   the underlying funding-source constraint; the candidate's own fix
-   sketch items — a pay-per-token fallback, or a cadence/ceiling
-   change — remain the only two levers that would change this pattern,
-   and both need a human call at the next `/oversight` session.
+   outages** (`[score 5.4]`, pending since 2026-08-20, now carrying
+   six update notes). Appended an `Update (digest 2026-11-30)` citing
+   three more pause-and-reset cycles (#865, #868, #870) in the days
+   since the last digest, including one back in the familiar
+   near-24h band (#868) — then a break in the pattern: once #870
+   closed, `quota.mjs show` read `seven_day utilization: 0.01`, the
+   healthiest reading this candidate's update history has recorded,
+   and the loop used the reclaimed budget for 16 commits with no
+   re-exhaustion through this digest. `pulse.mjs --motion` confirms
+   the throughput effect broke too — `ok` after three straight
+   `stalled` weeks. Noted this as one data point, not a structural
+   fix (the same pattern could resume next week) — the fix sketch's
+   two levers (a pay-per-token fallback, or a cadence/ceiling change)
+   remain the only ones that would make a healthy reading the norm
+   rather than a lucky week, and both still need a human call at the
+   next `/oversight` session. No score change.
