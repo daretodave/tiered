@@ -135,11 +135,6 @@ of problem; not this spec.
 
 ## Acceptance
 
-- **A1** `src/lib/ipHash.ts` exports `extractClientIp`,
-  `monthlySalt`, and `hashIp`, each pure and unit-tested
-  (including: multi-entry `x-forwarded-for`, missing header,
-  salt rotating across a UTC month boundary with an injected
-  clock).
 - **A2** A new migration adds `p_ip_hash` to `cast_vote()`,
   upserts `sessions.ip_hash` on every call, adds the
   `sessions_ip_hash_idx` index, and raises the existing
@@ -178,9 +173,8 @@ of problem; not this spec.
 
 ## Chunks
 
-Measure: 8 open · 0 closed · next A9
+Measure: 7 open · 1 closed · next A9
 
-- [ ] **54.1** `src/lib/ipHash.ts` + colocated tests · S · closes A1 · needs —
 
   Pure module, no DB/network dependency: `extractClientIp(headers:
   Headers): string | null` (first comma-separated entry of
@@ -222,7 +216,7 @@ Measure: 8 open · 0 closed · next A9
   nothing passes it yet) and marks A2-A4 `partial`; 54.3 is the
   chunk that actually proves and closes them.
 
-- [ ] **54.3** Route + wrapper wiring, e2e brigade tests, `.env.example`, posture-doc note · S · closes A2, A3, A4, A5, A6, A7, A8 · needs 54.1, 54.2
+- [ ] **54.3** Route + wrapper wiring, e2e brigade tests, `.env.example`, posture-doc note · S · closes A2, A3, A4, A5, A6, A7, A8 · needs 54.2
 
   `src/lib/supabase/server.ts`: `CastVoteArgs` gains an optional
   `ipHash` field, threaded through `castVote()` as `p_ip_hash`.
