@@ -87,3 +87,4 @@
 - 2026-11-27 · 53.3 · Backlog drained — 56 aged closed rows moved into the two archive files · 2e340cf3..2e340cf3
 - 2026-11-27 · 53 · spec complete: Archive closed CRITIQUE.md / AUDIT.md rows out of the live ledger (ledger-archive.mjs + CRITIQUE_ARCHIVE.md / AUDIT_ARCHIVE.md, wired into critique's close-out, documented in skills/critique.md and skills/iterate.md, 56-row backlog drained) · 2e340cf3
 - 2026-11-30 · 54.1 · ipHash module (extractClientIp, monthlySalt, hashIp) now exists, tested · c31320e9..c31320e9
+- 2026-11-30 · 54.2 · cast_vote now has an anon IP-brigade cap, unused until 54.3 · 9a47bd3b..9a47bd3b

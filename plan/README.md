@@ -44,4 +44,4 @@ condition> · max_age: 14d`, an optional `· fallback: release`):
 
 | # | Initiative | Spec | Status | Progress |
 |---|---|---|---|---|
-| 54 | IP-level rate-limit backstop for guest votes | [54-vote-ip-rate-limit.md](54-vote-ip-rate-limit.md) | Ready | 2 left |
+| 54 | IP-level rate-limit backstop for guest votes | [54-vote-ip-rate-limit.md](54-vote-ip-rate-limit.md) | Ready | 1 left |

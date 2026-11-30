@@ -189,7 +189,6 @@ Measure: 7 open · 1 closed · next A9
   of midnight UTC on the 1st produce different salts; same month
   produces the same salt).
 
-- [ ] **54.2** `cast_vote()` IP-brigade migration · M · partial A2, A3, A4 · needs —
 
   New additive migration: `p_ip_hash text default null` parameter
   on `cast_vote()`; the session upsert (existing step) also sets
@@ -216,7 +215,7 @@ Measure: 7 open · 1 closed · next A9
   nothing passes it yet) and marks A2-A4 `partial`; 54.3 is the
   chunk that actually proves and closes them.
 
-- [ ] **54.3** Route + wrapper wiring, e2e brigade tests, `.env.example`, posture-doc note · S · closes A2, A3, A4, A5, A6, A7, A8 · needs 54.2
+- [ ] **54.3** Route + wrapper wiring, e2e brigade tests, `.env.example`, posture-doc note · S · closes A2, A3, A4, A5, A6, A7, A8 · needs —
 
   `src/lib/supabase/server.ts`: `CastVoteArgs` gains an optional
   `ipHash` field, threaded through `castVote()` as `p_ip_hash`.
