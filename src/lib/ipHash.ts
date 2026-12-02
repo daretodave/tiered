@@ -1,15 +1,33 @@
 import { createHash } from 'node:crypto'
 
 /**
+ * `next start` with no reverse proxy in front of it (local dev, the e2e
+ * harness) synthesizes `x-forwarded-for` from the raw socket address when
+ * nothing upstream set it — every request then reports the same loopback
+ * address, which would collapse every distinct guest into one IP-brigade
+ * bucket. A loopback address is never a real, distinct client in any
+ * deployment that has an actual proxy (Vercel's edge) in front of it, so
+ * it's treated the same as a missing header: degrade to "no IP-level
+ * check," never a false shared bucket.
+ */
+function isLoopback(ip: string): boolean {
+  return ip === '::1' || /^127\./.test(ip) || /^::ffff:127\./i.test(ip)
+}
+
+/**
  * Extracts the client IP from the `x-forwarded-for` header: the first
  * comma-separated entry, trimmed. Returns `null` when the header is absent
- * (local dev, a client that strips the header) rather than throwing.
+ * (a client that strips the header) or resolves to a loopback address
+ * (local dev, the e2e harness — no real proxy terminated the request)
+ * rather than throwing.
  */
 export function extractClientIp(headers: Headers): string | null {
   const forwardedFor = headers.get('x-forwarded-for')
   if (forwardedFor === null) return null
   const [first] = forwardedFor.split(',')
-  return (first ?? '').trim()
+  const ip = (first ?? '').trim()
+  if (ip === '' || isLoopback(ip)) return null
+  return ip
 }
 
 /**

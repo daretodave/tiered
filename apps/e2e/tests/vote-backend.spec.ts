@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { cookieCacheStatus, loadAuthedStorageState } from '../src/auth'
 
 // Phase 11 — votes are durable in Supabase. The webServer chain
 // runs `supabase db reset --no-seed` before this spec runs, so
@@ -174,4 +175,150 @@ test('/api/vote rejects malformed bodies with 400', async ({ page, context }) =>
     return { status: res.status }
   })
   expect(result.status).toBe(400)
+})
+
+// 54.3 — IP-level brigade backstop (spec 54-vote-ip-rate-limit.md,
+// A2/A3/A4). Clearing cookies + a cheap GET round-trip mints a fresh
+// anon session via the middleware (POST can't mint-and-use in the
+// same request — the handler reads the *incoming* cookie header, and
+// the mint only lands on the *response*). A custom `x-forwarded-for`
+// isn't a forbidden fetch header name, so the client can drive it
+// directly per spec's Design note.
+
+async function mintAnonSession(page: import('@playwright/test').Page): Promise<void> {
+  await page.evaluate(async () => {
+    await fetch('/api/vote?targetType=season&targetId=ip-brigade-warmup', {
+      credentials: 'include',
+    })
+  })
+}
+
+async function castVoteBatch(
+  page: import('@playwright/test').Page,
+  items: Array<{ targetType: 'season' | 'comment'; targetId: string; value: -1 | 0 | 1 }>,
+  ip: string,
+): Promise<Array<{ status: number; body: unknown }>> {
+  return await page.evaluate(
+    async ({ items, ip }) => {
+      const out: Array<{ status: number; body: unknown }> = []
+      for (const item of items) {
+        const res = await fetch('/api/vote', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'x-forwarded-for': ip },
+          body: JSON.stringify(item),
+          credentials: 'include',
+        })
+        const text = await res.text()
+        let parsed: unknown
+        try {
+          parsed = JSON.parse(text)
+        } catch {
+          parsed = text
+        }
+        out.push({ status: res.status, body: parsed })
+      }
+      return out
+    },
+    { items, ip },
+  )
+}
+
+test.describe('IP-level vote brigade backstop (54.3 — A2, A3)', () => {
+  const IP_A2 = '203.0.113.11'
+  const IP_A3_ONE = '203.0.113.21'
+  const IP_A3_TWO = '203.0.113.22'
+
+  test('A2 — 101st anon vote from a new session sharing one IP is rejected', async ({
+    page,
+    context,
+  }) => {
+    test.setTimeout(120_000)
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+
+    // 10 distinct anon sessions × 10 votes each = 100 votes recorded
+    // against IP_A2 — every individual session stays at 10, far under
+    // the pre-existing 100/session cap, so only the new per-IP check
+    // can be in play here.
+    for (let s = 0; s < 10; s++) {
+      await context.clearCookies()
+      await mintAnonSession(page)
+      const items = Array.from({ length: 10 }, (_, v) => ({
+        targetType: 'season' as const,
+        targetId: `ip-brigade:a2:${s}:${v}`,
+        value: 1 as const,
+      }))
+      const results = await castVoteBatch(page, items, IP_A2)
+      for (const [i, r] of results.entries()) {
+        expect(r.status, `session ${s} vote ${i}: ${JSON.stringify(r.body)}`).toBe(200)
+      }
+    }
+
+    // An 11th, brand-new session's first vote against the same IP is
+    // the 101st in the rolling 24h window. This session itself has
+    // cast 0 votes, so the existing per-session cap cannot be what
+    // rejects it — only the IP-level check can.
+    await context.clearCookies()
+    await mintAnonSession(page)
+    const overflow = await castVoteBatch(
+      page,
+      [{ targetType: 'season', targetId: 'ip-brigade:a2:overflow', value: 1 }],
+      IP_A2,
+    )
+    expect(overflow[0]?.status, JSON.stringify(overflow[0]?.body)).toBe(429)
+    expect((overflow[0]?.body as { error?: string } | undefined)?.error).toBe('rate_limited')
+  })
+
+  test('A3 — the same volume split across distinct IPs, none over 100, is not rejected', async ({
+    page,
+    context,
+  }) => {
+    test.setTimeout(60_000)
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+
+    for (const [idx, ip] of [IP_A3_ONE, IP_A3_TWO].entries()) {
+      await context.clearCookies()
+      await mintAnonSession(page)
+      const items = Array.from({ length: 10 }, (_, v) => ({
+        targetType: 'season' as const,
+        targetId: `ip-brigade:a3:${idx}:${v}`,
+        value: 1 as const,
+      }))
+      const results = await castVoteBatch(page, items, ip)
+      for (const [i, r] of results.entries()) {
+        expect(r.status, `ip ${idx} vote ${i}: ${JSON.stringify(r.body)}`).toBe(200)
+      }
+    }
+  })
+})
+
+test.describe('IP-level vote brigade backstop — authed exemption (54.3 — A4)', () => {
+  const state = loadAuthedStorageState()
+  const status = cookieCacheStatus()
+  test.skip(
+    !state,
+    `e2e cookie cache ${status}; run \`node scripts/mint-e2e-cookie.mjs\` to refresh`,
+  )
+  test.use({ storageState: state ?? undefined })
+
+  test('A4 — an authed session voting past 100 from one shared IP is not rejected', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000)
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+
+    // 105 votes, all over the same IP, all from the one authed
+    // session — comfortably past the anon-only 100/IP cap. Only the
+    // existing 1000/24h per-session cap could apply to an authed
+    // session, and this is nowhere near it; the IP check must never
+    // fire for v_sub is not null, cap or no cap.
+    const items = Array.from({ length: 105 }, (_, v) => ({
+      targetType: 'season' as const,
+      targetId: `ip-brigade:a4:${v}`,
+      value: 1 as const,
+    }))
+    const results = await castVoteBatch(page, items, '203.0.113.31')
+    for (const [i, r] of results.entries()) {
+      expect(r.status, `vote ${i}: ${JSON.stringify(r.body)}`).toBe(200)
+    }
+  })
 })

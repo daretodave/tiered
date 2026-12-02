@@ -368,7 +368,7 @@ describe('castVote', () => {
 
   // --- new edge coverage ---
 
-  it('forwards the cast_vote RPC args verbatim', async () => {
+  it('forwards the cast_vote RPC args verbatim, p_ip_hash null when omitted', async () => {
     rpcMock.mockResolvedValueOnce({
       data: [{ value: 0, weight: 1, count: 0, raw_count: 0, persisted: true }],
       error: null,
@@ -385,6 +385,30 @@ describe('castVote', () => {
       p_target_type: 'comment',
       p_target_id: 'cmt-1',
       p_value: 0,
+      p_ip_hash: null,
+    })
+  })
+
+  // 54.3 — the IP-level brigade backstop's route-side wiring.
+  it('forwards ipHash as p_ip_hash when supplied (54.3)', async () => {
+    rpcMock.mockResolvedValueOnce({
+      data: [{ value: 1, weight: 0.1, count: 0.1, raw_count: 1, voter_count: 1, persisted: true }],
+      error: null,
+    })
+    const { castVote } = await import('../server')
+    await castVote({
+      sessionId: 'sess-ip',
+      targetType: 'season',
+      targetId: 'survivor:1',
+      value: 1,
+      ipHash: 'deadbeef',
+    })
+    expect(rpcMock).toHaveBeenCalledWith('cast_vote', {
+      p_session_id: 'sess-ip',
+      p_target_type: 'season',
+      p_target_id: 'survivor:1',
+      p_value: 1,
+      p_ip_hash: 'deadbeef',
     })
   })
 

@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { auth0 } from '@/lib/auth0'
 import { ANON_COOKIE_NAME, isValidAnonId } from '@/lib/anonSession'
+import { extractClientIp, hashIp } from '@/lib/ipHash'
 import {
   castVote,
   claimAnonSession,
@@ -124,12 +125,22 @@ export async function POST(request: Request) {
     )
   }
 
+  // 54.3 — the IP-level brigade backstop. A missing IP (local dev,
+  // a client that strips the header) or a missing secret degrades
+  // the hash's unlinkability, never the vote: `ipHash` is simply
+  // omitted and the RPC skips its per-IP check for this call.
+  const clientIp = extractClientIp(request.headers)
+  const ipHash = clientIp
+    ? hashIp(clientIp, process.env['IP_HASH_SECRET'] ?? '')
+    : undefined
+
   try {
     const result = await castVote({
       sessionId: resolved.sessionId,
       targetType: parsed.targetType,
       targetId: parsed.targetId,
       value: parsed.value,
+      ipHash,
     })
     // Critique pass-34 MED: the client-facing number is the
     // distinct voter count (matches the ShiftCard's framing), not

@@ -39,6 +39,11 @@ export type CastVoteArgs = {
   targetType: 'season' | 'comment'
   targetId: string
   value: -1 | 0 | 1
+  // The IP-level brigade backstop (54.2's cast_vote() 5th param).
+  // Undefined when the caller couldn't resolve a client IP — the
+  // RPC treats a null p_ip_hash as "skip the per-IP check," never
+  // a hard failure.
+  ipHash?: string
 }
 
 export type CastVoteResult = {
@@ -66,6 +71,7 @@ export async function castVote(args: CastVoteArgs): Promise<CastVoteResult> {
     p_target_type: args.targetType,
     p_target_id: args.targetId,
     p_value: args.value,
+    p_ip_hash: args.ipHash ?? null,
   })
   if (error) {
     const e = new Error(error.message) as Error & { code?: string; hint?: string }

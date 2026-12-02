@@ -22,6 +22,34 @@ describe('extractClientIp', () => {
     const headers = new Headers()
     expect(extractClientIp(headers)).toBeNull()
   })
+
+  // next start with no reverse proxy synthesizes x-forwarded-for from the
+  // raw socket address (54.3 e2e regression: every request shared one
+  // loopback bucket) — these must degrade to null, same as a missing header.
+  it('returns null for IPv4 loopback (127.0.0.1)', () => {
+    const headers = new Headers({ 'x-forwarded-for': '127.0.0.1' })
+    expect(extractClientIp(headers)).toBeNull()
+  })
+
+  it('returns null for any 127.0.0.0/8 loopback address', () => {
+    const headers = new Headers({ 'x-forwarded-for': '127.0.0.5' })
+    expect(extractClientIp(headers)).toBeNull()
+  })
+
+  it('returns null for IPv6 loopback (::1)', () => {
+    const headers = new Headers({ 'x-forwarded-for': '::1' })
+    expect(extractClientIp(headers)).toBeNull()
+  })
+
+  it('returns null for the IPv4-mapped IPv6 loopback form (::ffff:127.0.0.1)', () => {
+    const headers = new Headers({ 'x-forwarded-for': '::ffff:127.0.0.1' })
+    expect(extractClientIp(headers)).toBeNull()
+  })
+
+  it('still resolves a real IP that happens to be first ahead of a loopback entry', () => {
+    const headers = new Headers({ 'x-forwarded-for': '203.0.113.5, 127.0.0.1' })
+    expect(extractClientIp(headers)).toBe('203.0.113.5')
+  })
 })
 
 describe('monthlySalt', () => {
