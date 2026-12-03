@@ -1,139 +1,126 @@
-# DIGEST — 2026-12-02
+# DIGEST — 2026-12-03
 
 > Overwritten whole each night by `/digest`. History lives in git,
 > not in this file.
 
 ## Headline
 
-**The loop lost most of 2026-12-01 to a quota-pause overrun — not a
-repo defect, and already root-caused by the tick that cleared it.**
-`#871` ("Loop paused: weekly quota until 2026-12-01T08:00:00Z")
-opened right after the last digest (11-30 23:36) and didn't close
-until 2026-12-02T05:04:18Z — nearly 21 hours past its stated reset.
-Every scheduled `march` tick in that window correctly saw quota
-still rejected and exited clean before touching the model, so the
-run log goes quiet rather than red: one no-op at 12-01 07:19, then
-silence until the first tick that found quota available again at
-12-02 05:01. That same tick closed `#871`, triaged the resulting
-heartbeat false alarm (`#872`, "march has flatlined" — a genuine
-~21.7h run-completion gap, but one the already-visible `#871` pause
-fully explains), and built spec 54's last chunk: **54.3** (route +
-wrapper wiring, e2e brigade tests) — closing and settling spec 54
-end to end. A fresh, ordinary quota pause (`#873`) opened right
-after and cleared on schedule (closed 08:08, ~8m past its 08:00
-reset). `quota.mjs show`'s cached reading still shows the stale
-pre-clear state (`seven_day utilization: 1 (rejected, resets
-2026-12-02T08:00:00Z)`) — `#873`'s own close at 08:08 confirms it's
-already cleared. The nightly `night` cron also produced no run at
-all on 12-01 (same quiet-window shape — GitHub's own documented
-scheduled-run drop under load, the same effect `march.yml`'s cron
-comment already notes for top-of-hour runs, not a disabled
-workflow). `e2e-full` stayed green on its last run (12-01, headSha
-`7ac3ee86`, pre-54.3; no breadth run yet against HEAD, due on the
-usual cadence). Plan tree is empty again (0 specs, 0 chunks) — same
-shape as after spec 53. Candidates queue: 14 pending, 13 now over 21
-days old (up from 12), oldest 202d (up from 201d) — still under its
-15-row cap, still silting with nothing promoted this window.
+**A second quota pause back-to-back ate nearly the entire window —
+again a known, self-clearing mechanism, not a repo defect, and the
+overrun was much smaller this time.** `#874` ("Loop paused: weekly
+quota until 2026-12-03T08:00:00Z") opened right after the last
+digest commit (12-02 08:15:19) and covered the whole 24h window; it
+ran ~4h45m past its stated reset before this tick's own quota gate
+noticed and closed it (12-03 12:45:50) — a much tamer repeat of the
+prior window's 21h `#871` overrun, same root cause (no scheduled
+tick happened to fire between the reset and the next real check).
+The one `march` run visible in the window (12-03 04:52:33) correctly
+found quota still rejected and no-opped before touching the model;
+nothing else fired until this digest. **Zero commits landed between
+12-02 08:15 and now** — the quietest window on record since spec 54
+closed. Independently of the quota story, last night's `e2e-full`
+breadth run (fired 12-02 17:59:37, itself landing well outside its
+usual ~03:00-06:00 UTC window) went red on shard 5/5: not a product
+regression — `supabase start` hit repeated transient `ghcr.io`
+registry read failures pulling the Postgres image, three attempts,
+same error each time, auto-filed as `#875` (still unlabeled).
+Shards 1-4 pulled the identical image from the identical registry in
+the same run with no trouble, which points at a registry-side blip
+rather than a bad tag. Filed as a MED `plan/AUDIT.md` row with a
+concrete, mechanical fix (no retry wrapper exists around
+`supabase start` anywhere in the workflow set today — this is the
+first row proposing one). Plan tree stays empty (0 specs, 0 chunks)
+— third digest running in this state. Candidates queue keeps
+silting: 13 of 14 pending now over 21 days old, oldest 204d, nothing
+promoted this window (`pick`/`due` both `none`).
 
 ## While you were out
 
 | when (UTC) | verb | outcome |
 |---|---|---|
-| 11-30 23:30 | night | last digest (2026-11-30) |
-| 11-30 23:36 | — | `#871` opens (paused until 12-01 08:00) |
-| 12-01 07:19–07:22 | march | still-paused no-op (quota gate correctly skipped the model) |
-| 12-01 11:29–12:04 | — | `e2e-full` breadth run green (headSha `7ac3ee86`) |
-| 12-01 08:00–12-02 05:01 | — | no further `march` or `night` runs for ~21h past `#871`'s stated reset — the pause outlasted its own window and no scheduled tick fired to notice until one finally ran |
-| 12-02 02:11 | heartbeat | false-positive "march has flatlined" alarm opens `#872` (real ~21.7h gap, fully explained by the still-open `#871`) |
-| 12-02 05:01–05:43 | march | tick fires: closes `#871` (21h overrun); builds, closes, settles **54.3** (route + wrapper wiring, e2e brigade tests) — spec 54 complete; triages `#872` as a second-occurrence false positive, roots it to the quota-pause overrun, closes it |
-| 12-02 05:43 | — | `#873` opens (paused until 12-02 08:00) |
-| 12-02 08:08 | — | `#873` closes, ~8m past its stated reset (ordinary) |
-| 12-02 08:07 | night | this digest |
+| 12-02 08:15 | night | last digest (2026-12-02) |
+| 12-02 08:15 | — | `#874` opens (paused until 12-03 08:00) |
+| 12-02 17:59–18:14 | — | `e2e-full` breadth run red: shard 5/5 (`ghcr.io` registry flake pulling `supabase/postgres`); shards 1-4 green |
+| 12-02 18:37 | — | `#875` opens (unlabeled, awaiting `/triage`) |
+| 12-03 04:52–04:55 | march | still-paused no-op (quota gate correctly skipped the model) |
+| 12-03 07:04 | heartbeat | routine pass, no alarm |
+| 12-03 12:45 | night | this digest tick: closes `#874` (~4h45m past its 08:00 reset) |
 
 ## Shipped
 
-- **Spec 54 complete — IP-level rate-limit backstop for guest
-  votes.** **54.3** (the one chunk left after last digest) wired
-  `ipHash` through `src/app/api/vote/route.ts` and `castVote()`,
-  and extended the e2e suite to prove the anon-session brigade check
-  fires while authed sessions stay exempt. Combined with 54.1
-  (`ipHash` module) and 54.2 (the additive `cast_vote` migration),
-  shipped across the prior digest window, the whole spec is closed
-  and settled: spec file archived, `plan/README.md`'s Specs table
-  row dropped, plan tree back to 0 specs / 0 chunks.
-- **Heartbeat false-positive, correctly triaged.** `#872` ("march
-  has flatlined") was a real ~21.7h run-completion gap but not a
-  disabled or broken workflow — every tick in the window correctly
-  deferred to the still-open `#871` quota pause. Labeled, commented,
-  closed; an addendum appended to the existing `#806` row in
-  `plan/AUDIT.md` (same false-positive class, different trigger:
-  this time a genuine gap caused by an already-visible, already-
-  explained pause, not a stale API read) rather than a new row.
+Nothing. Zero commits landed in the window — `#874`'s quota pause
+covered essentially the whole span, and no scheduled tick happened
+to run between its 08:00 reset and this digest to pick anything up
+before it closed on its own.
 
 ## Queues now
 
 - **plan:** 0 specs, 0 chunks left, 0 held.
-- **plan/AUDIT.md:** 8 pending reported (7 real rows + the file's
-  own `Format:` template example). Of the 7: 1 MED bug
-  (`settle.mjs` chunk-removal, score 4.0 — top of `/iterate`'s
-  dispatch path; this tick's own 54.3 close was clean, no
-  recurrence), 1 MED standing season-fill-drain row (score 4.5,
-  stays Pending by design until the gap table reads zero), 1 MED
-  finale-shift note still owed (dancing-with-the-stars s35, score
-  4.5), and 4 LOW rows (Naked and Afraid tenure-claim verify,
-  themed-list description length, `YEAR_TENURE_RE` teen-number gap,
-  heartbeat false-positive — now carrying its second occurrence).
+- **plan/AUDIT.md:** 9 pending reported (8 real rows + the file's
+  own `Format:` template example). Of the 8: 1 MED bug
+  (`settle.mjs` chunk-removal, score 4.0), 1 MED standing
+  season-fill-drain row (score 4.5, stays Pending by design until
+  the gap table reads zero), 1 MED finale-shift note still owed
+  (dancing-with-the-stars s35, score 4.5), 1 new MED row this
+  tick — the `e2e-full` shard-5 `ghcr.io` infra flake, score 4.0,
+  issue #875 — and 4 LOW rows (Naked and Afraid tenure-claim
+  verify, themed-list description length, `YEAR_TENURE_RE`
+  teen-number gap, heartbeat false-positive).
 - **plan/CRITIQUE.md:** 87 pending (3 HIGH, 48 MED, 36 LOW), last
-  pass 210, now 2d old — unchanged since the last digest (no
-  critique pass ran this window). The 3 HIGH: the Survivor tagline
-  person-mismatch, the mobile community/canon-tab no-visible-change
-  bug (both bumped at pass 210, now 13-14 passes unaddressed), and
-  the near-zero-vote community block across 3 flagship seasons
-  (bumped at pass 209).
-- **candidates:** 14 pending (13 >21d), oldest 202d. `promote.mjs
-  cap`: clean, 14 vs. cap 15. `sweep`: clean, 0 held lines. `cuts
-  --since 2026-11-30`: none. `pick`/`due`: both `none` tonight — no
-  Pending candidate scores 6+ and is 7d old or re-evidenced twice.
-- **support:** 0 open user issues, no activity to report this tick.
+  pass 210, now 4d old — unchanged since the last digest (no
+  critique pass ran this window either). Same 3 HIGH as last
+  digest: the Survivor tagline person-mismatch, the mobile
+  community/canon-tab no-visible-change bug (both now 13-14 passes
+  unaddressed), and the near-zero-vote community block across 3
+  flagship seasons.
+- **candidates:** 14 pending (13 >21d), oldest 204d. `promote.mjs
+  sweep`: clean, 0 held lines. `cuts --since 2026-12-02`: none.
+  `pick`/`due`: both `none` tonight — no Pending candidate scores
+  6+ and is 7d old or re-evidenced twice.
+- **support:** 1 open user issue, no first response yet (opened
+  within 7d), no closes in 7d.
 
 ## Needs you
 
 - **oversight needed: candidate queue silting (13 pending >21d,
-  oldest 202d).** Up from 12/201d at the last digest — the oldest-
-  pending age climbed another day with nothing promoted
-  (`pick`/`due` both `none` again). Still comfortably under the
-  15-row cap, so no mechanical cut is forcing a look — purely an
-  age problem.
+  oldest 204d).** Still comfortably under the 15-row cap, so no
+  mechanical cut is forcing a look — purely an age problem, and it
+  is not getting better: this is the fourth-plus digest in a row
+  reporting the same shape.
 - Promote: aged — `sweep` reads clean (0 held), `pick`/`due` both
   `none` → **auto-promoted none, 0 awaiting.**
-- No `cut` lines this window (`cuts --since 2026-11-30`: none).
+- No `cut` lines this window (`cuts --since 2026-12-02`: none).
 - No `rotate` lines — `secrets.mjs audit` reads 0 events, and the
   log is local anyway; this is a cloud run, so the check is skipped
   per the standing note.
 - No blocked rows (plan's Held lane reads `(none)`), no open
   `[needs-user-call]` rows, no `triage:needs-user` / `loop:do`
-  issues open, nothing else to escalate.
+  issues open. One thing worth a human glance: `#875` (the
+  `e2e-full` infra flake) is still unlabeled and open — the next
+  `/triage` tick should route it, though the AUDIT row filed
+  tonight already carries the diagnosis and a proposed fix.
 
 ## Today's intent
 
-The plan tree is empty again (0 specs, 0 chunks) — the next
-`/march` tick's likely path is either `/iterate`'s top AUDIT row
-(the `settle.mjs` chunk-removal bug, score 4.0) or a fresh `/expand`
-pass, same prediction as the last digest, just delayed a day by the
-quota-pause overrun rather than acted on. The top open critique
-finding worth attention: the two Survivor HIGH findings (tagline
-person-mismatch, mobile community/canon-tab no-visible-change) have
-now sat unaddressed for 13-14 passes running on the flagship show —
-both have concrete suggested fixes already written into their rows
-and no scoping blocker, unlike the third HIGH (the near-zero-vote
-community block), which is still an editorial-judgment call on
-empty-state copy.
+The plan tree is empty (0 specs, 0 chunks) for the third digest
+running. With quota available again as of this tick, the next
+`/march` run has two live paths: `/iterate`'s top AUDIT row — the
+`settle.mjs` chunk-removal bug and the new `e2e-full`/`ghcr.io`
+retry-wrapper row are tied at score 4.0, both concrete and
+unblocked — or a fresh `/expand` pass given the plan tree is empty.
+Separately, the candidate-queue silting flagged above has now
+persisted across enough consecutive digests that it is worth an
+`/oversight` look rather than waiting for `pick`/`due` to clear it
+on their own.
 
 ## Tuning proposals
 
-None tonight. The march/night quiet window was investigated and
-fully explained by the existing quota-governor mechanism working as
-designed (a pause that outlasted its stated reset, not a mistuned
-gate) — the heartbeat false-positive it triggered was already
-addended to the standing `#806` row by the tick that found it, not
-filed fresh here. No gate, cadence, or ceiling edit proposed.
+None tonight. The quiet window is fully explained by the existing
+quota-governor mechanism behaving as designed (a pause that ran
+past its stated reset because no tick fired in between, not a
+mistuned gate) — same mechanism, same explanation as the last
+digest, just a shorter overrun this time. The `e2e-full` shard
+failure is an infra flake with its own proposed fix already filed
+directly to `plan/AUDIT.md` (a retry wrapper is a mechanical
+workflow edit, not a gate/cadence/ceiling tuning call). No gate,
+cadence, or ceiling edit proposed.
