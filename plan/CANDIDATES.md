@@ -3,7 +3,7 @@
 > Posture: **bold** (per `plan/bearings.md`).
 > Last pass: 2026-10-27 at commit 212a55dd
 > Pass count: 76
-> Last field research: 2026-11-27
+> Last field research: 2026-12-04
 
 ## Pending
 
@@ -1238,6 +1238,33 @@ or similar makes the sign-up trust signal real.
 **Estimated phases:** 1.
 **Conflicts:** depends on S1 (custom domain) for a credible
 sender identity; can ship before but trust signal will be weak.
+
+### [ ] [score 6.0] Spoiler coverage declares a level per piece, not just a blanket rule
+- proposed: 2026-12-04 (research)
+- source signals: field (2026-12-04): Entertainment sites increasingly label each piece of coverage with its own spoiler level (safe, moderate, major) and a standard header naming the show, season, episode and region, rather than relying…
+- rationale: The site's spoiler discipline is already a hard rule, but it is binary and implicit; a per-surface declared level could make the boundary legible to a reader moving between a canon page and a fresh recap.
+- proposed scope: Worth investigating whether community-vote and recap surfaces would benefit from an explicit, visible spoiler-level label rather than relying on structural omission alone.
+- estimated chunks: unknown until specced
+- conflicts: none known.
+- generator: research · filed 2026-12-04
+
+### [ ] [score 6.0] Low-vote items need confidence-based ranking, not raw tallies
+- proposed: 2026-12-04 (research)
+- source signals: field (2026-12-04): Community ranking systems that surface items with very few votes alongside heavily-voted ones risk the thin-sample items reading as dead rather than new; a described fix ranks or flags submissions by…
+- rationale: A just-aired season's community panel can sit at near-zero votes next to a decade-old season's thousands, reading as an abandoned feature rather than a fresh one; weighting by confidence or flagging freshness explicitly could reframe a low count as expected instead of broken.
+- proposed scope: Worth specifying for any ranking or vote-count surface shown on a just-aired season page.
+- estimated chunks: unknown until specced
+- conflicts: none known.
+- generator: research · filed 2026-12-04
+
+### [ ] [score 6.0] Rankings earn trust by stating criteria up front
+- proposed: 2026-12-04 (research)
+- source signals: field (2026-12-04): Pieces that rank or canonize creative works increasingly earn credibility by stating their ranking criteria explicitly before the list itself, rather than presenting an ordered list as self-evident,…
+- rationale: The site's canon pages already carry a per-rank rationale, but the show-level or list-level criteria themselves aren't always stated up front; this pattern suggests making the measuring stick visible before the list, not just explaining individual slots after it.
+- proposed scope: Consider whether canon and themed-list pages should open with a short stated-criteria line, not just per-entry rationale.
+- estimated chunks: unknown until specced
+- conflicts: none known.
+- generator: research · filed 2026-12-04
 
 ## Considered (awaiting promotion)
 
