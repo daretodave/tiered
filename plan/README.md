@@ -31,14 +31,14 @@ Read order on session start:
 **Asap** (built before the table, in this order, once their
 needs are done):
 
-- 55.1 (#875)
+- (none yet)
 
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
 `- **<NN.k>** · <reason> · since: <date> · until: <date or
 condition> · max_age: 14d`, an optional `· fallback: release`):
 
-- (none)
+- **55.1** · built and gated in-session (`.github/workflows/e2e-full.yml`), but the cloud loop's GitHub App token refuses to push any change under `.github/workflows/` ("refusing to allow a GitHub App to create or update workflow `.github/workflows/e2e-full.yml` without `workflows` permission") — needs either the App's `workflows: write` permission granted, or a local/owner session with broader git credentials to land it · since: 2026-12-04 · until: owner lands manually or grants the permission · max_age: 14d · fallback: release
 
 ## Specs
 
