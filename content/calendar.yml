@@ -120,3 +120,23 @@ finales:
     season: 6
     finale_date: 2027-03-18
     status: scheduled
+  - show: survivor
+    season: 51
+    finale_date: 2026-12-16
+    status: scheduled
+  - show: the-challenge
+    season: 42
+    finale_date: 2026-10-28
+    status: aired
+  - show: below-deck-down-under
+    season: 4
+    finale_date: 2026-06-01
+    status: aired
+  - show: alone-australia
+    season: 4
+    finale_date: 2026-09-09
+    status: aired
+  - show: bake-off
+    season: 17
+    finale_date: 2026-11-24
+    status: aired

@@ -11,7 +11,7 @@
 
 | clock | cadence | last run | state |
 |---|---|---|---|
-| season-sweep | 7 days | 2026-11-26 | next due 2026-12-03 |
+| season-sweep | 7 days | 2026-12-04 | next due 2026-12-11 |
 | show-add | 14 days from drain-completed | n/a | LOCKED until the gap table reads zero |
 
 **Show-add arming rule.** A new show may be added only when the
@@ -23,6 +23,89 @@ drain-completed date — the next 14-day window measures from
 that.
 
 ## Season gap table
+
+**Twenty-first full weekly sweep, 2026-12-04 tick (cloud march; 8 days since
+the clock's own last-stamped 2026-11-26 — 6 `scout` batches, ≤12 shows each,
+covered all 68 catalogued shows, cross-grepped against the filesystem —
+clean, every frontmatter `seasons:` count equals its filed-season-file
+count, zero mismatches across all 68 shows).**
+
+**No new gap-table rows.** Every renewal/finale signal surfaced by this
+pass's scout batches resolves to an already-starred row, a well-known
+reconfirmed non-gap, or a signal too weak to action — see below. Gap table
+unchanged at 31 shows / 33 gap-slots (the 2026-11-27 rhoslc drain's count,
+verified against a direct recount of the physical table below).
+
+**Five status hygiene corrections (same commit), each on a confirmed dated
+source.** `alone-australia` — Season 4 finale aired 2026-09-09 (Variety AU,
+SBS), Season 5 not targeted until 2027 (already starred `4/5 | 1*`);
+corrected `status: airing` → `hiatus`. `rhoc` — Season 20's two-part reunion
+aired 2026-11-05/11-12 (Bravo Daily Dish), no Season 21 news; corrected
+`status: airing` → `hiatus`. `the-challenge` — Season 42 ("Cutthroat")
+finale aired 2026-10-28, winner Team Orange (Paramount+), no Season 43 cast
+or date found; corrected `status: airing` → `hiatus`. `below-deck-down-
+under` — Season 4 finale aired 2026-06-01, Season 5 renewed but undated
+(Bravo Daily Dish, already starred `4/5 | 1*`); corrected `status: airing`
+→ `hiatus`. `survivor` — **reversing the 2026-11-26 sweep's status
+correction**: that tick flipped this show to `hiatus` reasoning Season 51
+had "visibly concluded," but Season 51 premiered 2026-09-23 and is
+confirmed mid-run with its finale dated 2026-12-16 (The Tab, citing
+CBS/Paramount+'s own press materials — Jeff Probst after-show, $1M prize);
+the show is genuinely airing today. Corrected `status: hiatus` → `airing`.
+This show is `featured: true` (the home-hero anchor) and feeds
+`computeYearsOnAir` (`src/lib/show-format.ts`), so the airing/hiatus branch
+there now matches reality again.
+
+**Five calendar.yml additions**, each a dated finale this pass sourced that
+wasn't yet tracked (drives the phase-39 finale-detection gate):
+`survivor` season 51, finale 2026-12-16 (`status: scheduled`);
+`the-challenge` season 42, finale 2026-10-28 (`status: aired`);
+`below-deck-down-under` season 4, finale 2026-06-01 (`status: aired`);
+`alone-australia` season 4, finale 2026-09-09 (`status: aired`);
+`bake-off` season 17, finale 2026-11-24 (`status: aired`).
+
+**Reconfirmed non-gaps, not reopened (same resolved patterns as prior
+sweeps).** `chopped`'s recurring "Season 63/64" third-party indexing
+artifact resurfaced again (TheTVDB, Rotten Tomatoes) — the show's own
+"List of Chopped episodes" numbering (the scheme our season files follow)
+remains genuinely complete at 62 aired seasons; not reopened.
+`survivor-australia`'s Wikipedia/TheTVDB absolute numbering (their "season
+14" = our season 12 under Network 10's own convention) reconfirmed — the
+newly-reported "Rivals" season (2027-01-11) is the already-starred `12/13 |
+1*` row's next season, no new row needed. `jersey-shore` — "Family Vacation"
+coverage (a farewell final season, numbered 8 or 9 depending on outlet)
+surfaced again; still out of scope for the original `jersey-shore` slug
+(2009-2012, genuinely complete at 6 seasons) per every prior sweep's
+resolution. `bachelorette` Season 22 remains pulled-from-air limbo (ABC
+pulled it 2026-03-19 over a resurfaced domestic-violence video, no
+reschedule or cancellation since); status stays `airing` pending an
+official ABC call, unchanged from every sweep since the first flag.
+`americas-next-top-model` Cycle 25 — Tyra Banks's Netflix-docuseries tease
+("my work is not done") reconfirmed as a tease only, no formal renewal;
+`ended` stays correct. `too-hot-to-handle` Season 7 — no primary source
+either confirms or formally closes the door; `ended` stays as-is pending
+clearer evidence either way.
+
+**Enrichment only, no table-shape change.** `selling-sunset` — Season 10
+(carried at `9/10 | 1*`) still has only secondary/translated-outlet sourcing
+for a 2026-12-04 (today's) release date; no direct Netflix/Tudum
+confirmation found this pass either, so the star stays as a refinement, not
+promoted to a firm aired date. `rhonj` — Season 15's premiere firmed to
+2027-01-19 (Bravo), still correctly `hiatus` today (already starred `14/15 |
+1*`, unchanged). `bachelor` — Season 30's host (Sam Hartman) and showrunner
+(Scott Teti) are now named alongside the already-known 2027-03-21 premiere
+(already starred `29/30 | 1*`, unchanged). `dragrace-uk` — BBC's move of the
+whole franchise to WOW Presents Plus after Series 8 is now corroborated by
+a second outlet; still forward-looking only, no table action.
+
+**Two weak-sourced stars reconfirmed weak, not removed (same open items as
+prior sweeps).** `ink-master` — the existing `17/18 | 1*` star still rests
+on secondary trackers only. `love-island-uk` — the existing `13/14 | 1*`
+star likewise found no primary confirmation this pass beyond "expected next
+summer" chatter.
+
+**Cross-grep: clean.** Every one of the 68 shows' frontmatter `seasons:`
+count still matches its filed-season-file count exactly — no mismatches.
 
 **Twentieth full weekly sweep, 2026-11-26 tick (cloud march; 8 days since the
 clock's own last-stamped 2026-11-18 — 6 `scout` batches, ≤12 shows each,
@@ -4253,3 +4336,4 @@ No calendar or gap-table action.
 | 2026-11-23 | Rule 2 drain, not a sweep (the-circle — fully filed, gap-slot removed; tie-broken against rhoslc on fuller existing sourcing, since tier/est_year both tied) | 31 shows / 33 gap-slots (physical count, verified by direct table count this tick) |
 | 2026-11-26 | 1 (twentieth full sweep; bake-off Series 18 renewal, first-time confirmation [1 slot]; eight status hygiene corrections airing→hiatus on confirmed-past finale/reunion dates — dancing-with-the-stars, bake-off, americas-got-talent, project-runway, rhoa, alone, big-brother, summer-house; five further deferred status corrections same class — bachelor, bachelor-in-paradise, american-idol, american-ninja-warrior, traitors; three more via a calendar.yml cross-check — survivor, below-deck-mediterranean, 90-day-fiance; two calendar.yml additions — the-circle S8 finale, traitors (US) next-season finale/premiere; two weak-sourced stars reconfirmed weak, not removed — ink-master, love-island-uk; rhoslc stayed the sole unstarred, actionable row, picked up the next tick) | 32 shows / 34 gap-slots |
 | 2026-11-27 | Rule 2 drain, not a sweep (rhoslc — fully filed, gap-slot removed) | 31 shows / 33 gap-slots |
+| 2026-12-04 | 0 new (twenty-first full sweep; every scout signal resolved to an already-starred row, a reconfirmed non-gap, or too weak to action — no new rows; 5 status hygiene corrections airing→hiatus on confirmed-past finale/reunion dates — alone-australia, rhoc, the-challenge, below-deck-down-under — plus 1 reversal hiatus→airing — survivor, correcting the 2026-11-26 sweep's erroneous flip now that Survivor 51's finale is confirmed 2026-12-16 and the season is genuinely mid-run; 5 calendar.yml additions — survivor S51, the-challenge S42, below-deck-down-under S4, alone-australia S4, bake-off S17 finale dates; chopped S63/S64, survivor-australia numbering, jersey-shore Family Vacation scope, bachelorette S22, and americas-next-top-model Cycle 25 all reconfirmed as known non-gaps, not reopened) | 31 shows / 33 gap-slots |

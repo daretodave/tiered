@@ -6,7 +6,7 @@ palette:
   ink:   "#FDEBD4"
   primary: "#E86A1A"
 seasons: 20
-status: airing
+status: hiatus
 blurb: "20 seasons. The original — every Housewives franchise traces its roots here."
 tagline: "The show that invented the Housewives format — {yearsWord} years of Orange County sun, gated-community social pressure, and the casting instinct that launched Bravo's most durable franchise."
 card_tagline: "Orange County's original social world — Bravo's franchise anchor and the gated-community setting that launched every Housewives chapter that followed."

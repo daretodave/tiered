@@ -6,7 +6,7 @@ palette:
   ink: "#EFE6CC"
   primary: "#F2A516"
 seasons: 42
-status: airing
+status: hiatus
 blurb: "42 seasons. Reality alumni, full contact."
 tagline: "Reality veterans hurling themselves off cliffs, into water, and at each other, in service of a final that punishes the legs and the lungs. The longest-running competition on MTV, and the genre's true combat league."
 card_tagline: "Four decades of reality TV's toughest returnees throwing themselves at obstacles, oceans, and each other — MTV's longest-running proving ground."
