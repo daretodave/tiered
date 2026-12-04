@@ -31,7 +31,7 @@ Read order on session start:
 **Asap** (built before the table, in this order, once their
 needs are done):
 
-- (none yet)
+- 55.1 (#875)
 
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
@@ -44,3 +44,4 @@ condition> · max_age: 14d`, an optional `· fallback: release`):
 
 | # | Initiative | Spec | Status | Progress |
 |---|---|---|---|---|
+| 55 | CI robustness | [55-e2e-full-supabase-retry.md](55-e2e-full-supabase-retry.md) | In progress | 0/1 chunks |
