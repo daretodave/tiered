@@ -1,7 +1,7 @@
 ---
 show: dancing-with-the-stars
 editor: tiered.tv editor
-last_revised: 2026-06-20
+last_revised: 2026-12-06
 meth_who_h: "Who ranks it"
 meth_who_p: "tiered.tv's editor. The ranking covers the full run — from the double-cycle Tom Bergeron era through the simulcast seasons. DWTS rewards a viewer who weighs celebrity arc alongside choreographic ambition, and who can separate a season's format contributions from its individual-performance spectacle. One read, held honestly."
 meth_how_h: "How I weigh it"
@@ -279,11 +279,11 @@ Season thirty brought back the studio audience after the COVID-altered run of th
 
 ## 35. Fall 2026
 
-tag: A record-tying cast size — sixteen couples, arriving with no finale to judge it against yet.
-slot_argument: Season thirty-five earns a provisional thirty-second for a record cast and an Olympic/Paralympic casting first. This canon ranks on arc and voting tension, which a still-airing season can't supply yet. The slot holds until it closes.
+tag: Settled, not provisional — real voting tension, offset by a rocky premiere.
+slot_argument: A real judges-vs-vote fight, backed at the finale by a perfect score and a booed judge — but a divisive premiere, a double elimination, a voting outage, and a fairness debate hold it at thirty-second, confirmed not reshuffled.
 community_rank_hint: rank=32 delta=0 sentiment=hold
 
-Season thirty-five fields sixteen celebrity-professional pairs, tying seasons nine and thirty-one for the largest cast the format has assembled. The distinction is real: this is the first season to pair a reigning Olympic champion with a reigning Paralympic champion, and a pro dancer competed while pregnant, a series first. None of that is nothing. But this canon ranks on celebrity arc, choreographic ambition, and judging-voting tension — categories a season still two months from its finale hasn't produced evidence for yet. The provisional thirty-second slot credits the premise without pretending to know how the arc resolves. Expect this position to move once the season closes.
+Thirty-second holds, confirmed rather than provisional, now that the season has actually played out. The judges-versus-audience-vote tension that ran all year is exactly the kind of drama this canon's rubric credits — prominent enough that outside entertainers weighed in publicly — and the finale backed it up with a perfect score and a judge booed live on air. That's real evidence the pre-finale entry couldn't cite. But a divisive two-night premiere, an early double elimination that split the audience, a voting outage, and an unresolved debate over celebrities with prior dance backgrounds competing against true novices keep this below Fall 2021's clean post-pandemic recovery and The Streaming Move's structural weight.
 
 ## 29. The Tyra Debut
 
