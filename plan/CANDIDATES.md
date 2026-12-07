@@ -3,7 +3,7 @@
 > Posture: **bold** (per `plan/bearings.md`).
 > Last pass: 2026-10-27 at commit 212a55dd
 > Pass count: 76
-> Last field research: 2026-12-04
+> Last field research: 2026-12-07
 
 ## Pending
 
@@ -1247,6 +1247,8 @@ sender identity; can ship before but trust signal will be weak.
 - estimated chunks: unknown until specced
 - conflicts: none known.
 - generator: research · filed 2026-12-04
+- re-evidence:
+  - 2026-12-07 · field · +0 · Fan-community guidance recommends a standard header on each piece of coverage naming the show, season, episode, region and a spoiler level (safe, moderate, major), rather than one blanket site-wide w…
 
 ### [ ] [score 6.0] Low-vote items need confidence-based ranking, not raw tallies
 - proposed: 2026-12-04 (research)
@@ -1256,6 +1258,8 @@ sender identity; can ship before but trust signal will be weak.
 - estimated chunks: unknown until specced
 - conflicts: none known.
 - generator: research · filed 2026-12-04
+- re-evidence:
+  - 2026-12-07 · field · +0 · Crowd-ranking sites display vote counts and the share of positive votes alongside each ranked item, which frames a heavily-voted item as more credible than a thinly-voted one rather than treating bot…
 
 ### [ ] [score 6.0] Rankings earn trust by stating criteria up front
 - proposed: 2026-12-04 (research)
@@ -1265,6 +1269,8 @@ sender identity; can ship before but trust signal will be weak.
 - estimated chunks: unknown until specced
 - conflicts: none known.
 - generator: research · filed 2026-12-04
+- re-evidence:
+  - 2026-12-07 · field · +0 · Commentary on ranking culture argues that a list earns a reader's trust by stating its ranking criteria openly before presenting the ordered list itself, rather than letting the order stand unexplain…
 
 ## Considered (awaiting promotion)
 
