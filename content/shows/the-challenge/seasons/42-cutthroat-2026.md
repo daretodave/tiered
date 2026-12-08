@@ -6,9 +6,9 @@ title: Cutthroat
 host: TJ Lavin
 premiere_date: 2026-08-05
 location: Bangkok and Chonburi, Thailand
-eyebrow: "Airing now · The three-team format returns"
-lede: "The franchise revives the three-team Cutthroat format sixteen years after it first ran, and moves house to do it: Paramount+ now streams the season, with only the premiere also airing on MTV. Twenty-four players are drafted into three teams in Thailand."
-pull: "A revival of a format the canon already rates, on a new platform, with a cross-franchise cast. The premise is strong; the season still has to earn the slot."
+eyebrow: "Aired fall 2026 · The three-team format revived"
+lede: "The franchise revived the three-team Cutthroat format sixteen years after it first ran, moving to Paramount+ to do it. But the season's loudest story happened off the board: a mid-season code-of-conduct incident led to three players' removal, overshadowing the game itself."
+pull: "The revival held the format's shape faithfully. The headline, when it came, had nothing to do with a single point total."
 format_summary: "Three drafted teams · the Arena"
 format_caption: "team dailies feed nominations, then a single elimination round"
 cast_size: 24
@@ -24,13 +24,14 @@ watch_list:
   - episode_label: "Casting · outside the franchise"
     body: "The field draws on Survivor, Big Brother, The Amazing Race, Love Island USA, Cheer and more, alongside Real World and Are You the One? names. Watch how the outsiders read a team format built on owing people favors."
 shape_h2: "Three teams, one Arena."
-take_h2: "A revival on new ground."
+take_h2: "The format held; the headlines went elsewhere."
 ---
 
-Season forty-two brings back Cutthroat, the three-team format the
-franchise first ran in 2010. Twenty-four players, split evenly
-between men and women, are drafted onto three teams in Thailand,
-with team dailies feeding a nomination process and one elimination
-round, the Arena. It is the first flagship season released on
-Paramount+ rather than MTV, one episode a week after a two-episode
-opener. TJ Lavin hosts, and the prize is a share of $500,000.
+Season forty-two brought back Cutthroat, the three-team format the
+franchise first ran in 2010, faithfully — a straight draft, team
+dailies feeding nominations, one elimination round a week, no swap
+twist. Twenty-four players, split evenly between men and women,
+were drafted onto three teams in Thailand. It was the first
+flagship season on Paramount+ rather than MTV, hosted by TJ Lavin.
+But a mid-season code-of-conduct incident led to three players'
+removal, and that disruption, not the standings, defined the run.

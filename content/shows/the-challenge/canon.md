@@ -1,7 +1,7 @@
 ---
 show: the-challenge
 editor: tiered.tv editor
-last_revised: 2026-10-26
+last_revised: 2026-12-08
 meth_who_h: "Who ranks it"
 meth_who_p: tiered.tv's editor. I've watched The Challenge since MTV's first RV pulled out in 1998, and I've replayed every founding-era season that lands on this list. The ranking is one editor's read first, calibrated against what reasonable franchise fans agree on after a long argument. Not the only ranking — the one I'd defend in a group chat.
 meth_how_h: "How I weigh it"
@@ -629,20 +629,23 @@ canon ranks it new and rising as the format keeps evolving.
 
 ## 42. Cutthroat
 
-tag: The three-team format revived on a new platform — ranked provisionally on premise while the season airs.
-slot_argument: One slot below Vets & New Threats, since reviving a format is a smaller swing than a season-long points system; above Spies, Lies & Allies on the format it brings back. Provisional.
+tag: The three-team format revived faithfully — the season's loudest story ran off the game board, not on it.
+slot_argument: Confirmed at thirty-fifth, not reshuffled — the revival held the original's shape, but a mid-season code-of-conduct disqualification became the bigger story than any point total, and that's context, not a format argument either way.
 community_rank_hint: rank=35 delta=0 sentiment=hold
 
-Cutthroat sits thirty-fifth as a provisional read on premise
-alone. The original three-team season is one of the canon's
-better-regarded format experiments, and this revival keeps its
-core: a draft builds the teams, team dailies drive nominations,
-and a single elimination round settles each week. The cast mixes
-long-time franchise names with players from Survivor, Big Brother,
-The Amazing Race and Love Island USA, and the move to Paramount+
-gives the season a fresh production home in Thailand. None of that
-is proof yet. The slot holds until the final airs, then the season
-earns its real position.
+Cutthroat holds at thirty-fifth, confirmed rather than provisional.
+The revival delivered on its format promise — a straight draft onto
+three teams, team dailies driving nominations, one elimination
+round a week, no swap twist — carrying over cleanly from the 2010
+original. The cast mixed long-time franchise names with players
+from Survivor, Big Brother, The Amazing Race and Love Island USA,
+and the move to Paramount+ gave the season a fresh production home
+without changing the format's bones. But the season's defining
+storyline played out off the game board: a mid-season
+code-of-conduct incident led to three players' removal,
+overshadowing the standings. That disruption doesn't move the slot
+either way on this canon's format-and-structure rubric — it's
+context, not competition.
 
 ## 37. Spies, Lies & Allies
 
