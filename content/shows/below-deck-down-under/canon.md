@@ -1,7 +1,7 @@
 ---
 show: below-deck-down-under
 editor: tiered.tv editor
-last_revised: 2026-07-13
+last_revised: 2026-12-08
 meth_who_h: "Who ranks it"
 meth_who_p: "tiered.tv's editor. All four seasons of Below Deck Down Under watched — the founding Australian run, the Seychelles' new-yacht expansion, and Canouan's Caribbean stretch — Captain Jason Chambers a constant throughout. The ranking weighs location quality, crew register, and how sharply the charter context shaped the season's pressure. Never outcomes, never who left. One read, held with conviction."
 meth_how_h: "How I weigh it"
@@ -24,11 +24,11 @@ era_bands:
 
 ## 4. Season 4 — Canouan
 
-tag: The Caribbean run — veteran crew, a franchise-first charter crossover, the branch's tensest season yet.
-slot_argument: Season four earns the top slot on crew register — decades of combined Below Deck experience joining Captain Jason's deck — and a genuine structural first, a full celebrity charter crossover.
+tag: Confirmed at the top — the Caribbean run's veteran crew and crossover charter held for the full season.
+slot_argument: Season four holds the top slot, confirmed now the full run has aired — the veteran crew register and franchise-first charter crossover carried through all eighteen episodes, with nothing late closing the gap from Season 1.
 community_rank_hint: rank=1 delta=0 sentiment=hold
 
-Set against the other three, the case for the top slot is about maturity, not ambition alone. The Whitsundays earned the runner-up spot on origin friction, but a debut cast still finding the format can't out-argue a deck that already knows itself. Western Australia's isolation was a genuine test, yet its crew chemistry never closed the gap Season 1 opened. Seychelles raised the physical scale first, then spent the season paying for a near-total crew turnover the register hadn't banked. Canouan inherits that scale without the turnover — the chemistry is settled, not settling — and adds a structural first none of the other three have. That combination is why it tops the list.
+The top slot holds, confirmed rather than provisional, now that the full eighteen-episode run has played out. The Whitsundays earned the runner-up spot on origin friction, but a debut cast still finding the format can't out-argue a deck that already knows itself. Western Australia's isolation was a genuine test, yet its crew chemistry never closed the gap Season 1 opened. Seychelles raised the physical scale first, then spent the season paying for a near-total crew turnover the register hadn't banked. Canouan inherits that scale without the turnover, and the chemistry held settled across the whole run, not just the opener. The structural first — a full charter crossover — plays out clean. That combination keeps it on top.
 
 ## 1. Season 1 — Whitsundays
 
