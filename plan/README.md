@@ -39,9 +39,11 @@ line goes; each line is a lock that times out:
 condition> · max_age: 14d`, an optional `· fallback: release`):
 
 - **55.1** · built and gated in-session (`.github/workflows/e2e-full.yml`), but the cloud loop's GitHub App token refuses to push any change under `.github/workflows/` ("refusing to allow a GitHub App to create or update workflow `.github/workflows/e2e-full.yml` without `workflows` permission") — needs either the App's `workflows: write` permission granted, or a local/owner session with broader git credentials to land it · since: 2026-12-04 · until: owner lands manually or grants the permission · max_age: 14d · fallback: release
+- 56 · auto-promoted, veto until 2026-12-12 (#883) · max_age: 1d · fallback: release
 
 ## Specs
 
 | # | Initiative | Spec | Status | Progress |
 |---|---|---|---|---|
 | 55 | CI robustness | [55-e2e-full-supabase-retry.md](55-e2e-full-supabase-retry.md) | In progress | 0/1 chunks |
+| 56 | Community ranking | [56-confidence-weighted-community-rank.md](56-confidence-weighted-community-rank.md) | Not chunked yet | 0/0 chunks |

@@ -117,6 +117,6 @@ here so landing it doesn't require re-diagnosing:
 
 ## Chunks
 
-Measure: 1 open · 0 closed · next A1
+Measure: 1 open · 0 closed · next A2
 
 - [ ] **55.1** Retry wrapper for e2e-full's `supabase start` step (#875) · S · closes A1 · needs — · **Held** (see above)

@@ -1239,30 +1239,6 @@ or similar makes the sign-up trust signal real.
 **Conflicts:** depends on S1 (custom domain) for a credible
 sender identity; can ship before but trust signal will be weak.
 
-### [ ] [score 6.0] Spoiler coverage declares a level per piece, not just a blanket rule
-- proposed: 2026-12-04 (research)
-- source signals: field (2026-12-04): Entertainment sites increasingly label each piece of coverage with its own spoiler level (safe, moderate, major) and a standard header naming the show, season, episode and region, rather than relying…
-- rationale: The site's spoiler discipline is already a hard rule, but it is binary and implicit; a per-surface declared level could make the boundary legible to a reader moving between a canon page and a fresh recap.
-- proposed scope: Worth investigating whether community-vote and recap surfaces would benefit from an explicit, visible spoiler-level label rather than relying on structural omission alone.
-- estimated chunks: unknown until specced
-- conflicts: none known.
-- generator: research · filed 2026-12-04
-- re-evidence:
-  - 2026-12-07 · field · +0 · Fan-community guidance recommends a standard header on each piece of coverage naming the show, season, episode, region and a spoiler level (safe, moderate, major), rather than one blanket site-wide w…
-  - 2026-12-10 · field · +0 · Recap coverage increasingly opens each piece with its own spoiler warning, withholds a key name from the headline until the reveal, and offers a lighter skimmable summary ahead of the full spoiler-be…
-
-### [ ] [score 6.0] Low-vote items need confidence-based ranking, not raw tallies
-- proposed: 2026-12-04 (research)
-- source signals: field (2026-12-04): Community ranking systems that surface items with very few votes alongside heavily-voted ones risk the thin-sample items reading as dead rather than new; a described fix ranks or flags submissions by…
-- rationale: A just-aired season's community panel can sit at near-zero votes next to a decade-old season's thousands, reading as an abandoned feature rather than a fresh one; weighting by confidence or flagging freshness explicitly could reframe a low count as expected instead of broken.
-- proposed scope: Worth specifying for any ranking or vote-count surface shown on a just-aired season page.
-- estimated chunks: unknown until specced
-- conflicts: none known.
-- generator: research · filed 2026-12-04
-- re-evidence:
-  - 2026-12-07 · field · +0 · Crowd-ranking sites display vote counts and the share of positive votes alongside each ranked item, which frames a heavily-voted item as more credible than a thinly-voted one rather than treating bot…
-  - 2026-12-10 · field · +0 · Ranking and voting system write-ups describe weighting or flagging thinly-voted submissions differently from heavily-voted ones, and favor a score that accounts for sample size and age over a raw tal…
-
 ### [ ] [score 6.0] Rankings earn trust by stating criteria up front
 - proposed: 2026-12-04 (research)
 - source signals: field (2026-12-04): Pieces that rank or canonize creative works increasingly earn credibility by stating their ranking criteria explicitly before the list itself, rather than presenting an ordered list as self-evident,…
@@ -2392,6 +2368,11 @@ do not re-score it independently — track #06.
 <!-- Same format with **Promoted in:** <oversight commit hash>
      and **Build-plan row:** <link to row in plan/README.md> -->
 
+### [promoted 2026-12-11 → spec 56] [score 6.0] Low-vote items need confidence-based ranking, not raw tallies
+- promoted: 2026-12-11, auto (expand pass depth-promotion), veto #883
+
+**Build-plan row:** Spec 56 — Confidence-weighted ordering for the live community rank (`plan/README.md`)
+
 ### [promoted 2026-11-28 → spec 54] [score 6.0] Open community voting features are vulnerable to coordinated vote-spam without a validation layer
 - promoted: 2026-11-28, auto (expand pass depth-promotion), veto #866
 
@@ -2586,6 +2567,11 @@ content authoring gap from shipping. Independent and complementary.
 
 <!-- Same format with **Rejected at:** <oversight commit hash>
      and **Reason:** <why> -->
+
+### [ ] [score 6.0] Spoiler coverage declares a level per piece, not just a blanket rule
+- reason: Reality-checked during the 2026-12-11 march Step 0 aged promotion, before writing it as a spec (`node scripts/plan/promote.mjs due` picked it at score 6). Dropped per `skills/expand.md` Step 3 self-assess item 2 ("does it conflict with `spec.md` non-goals? If yes, drop unless the user has explicitly broadened scope"). `spec.md` Standing decisions is explicit and absolute: "'No spoilers' means: no winners, no eliminations, no plot beats, no deaths, no twists, no finale outcomes, no relationship outcomes" — no graduated levels, no exceptions — and Hard rule 1 reads "Spoilers are a P0 incident. Any merged spoiler is a same-day patch + a postmortem." The proposal's own premise (a declared "moderate"/"major" spoiler level per piece of coverage) only makes sense for a site that sometimes carries spoiler content; tiered.tv structurally never does, on any surface, including community-vote and recap pages — there is no "fresh recap" page here that would ever need a level above "safe." The one place a tagged-spoiler system is contemplated at all is scripted-TV coverage, explicitly called out in `spec.md`'s non-goals as deferred future scope, not today's reality-TV ranking surfaces. Building per-piece spoiler-level infrastructure now would mean deliberately authoring content above the "safe" level somewhere — the opposite of the standing rule. The underlying signal (entertainment/recap sites elsewhere use graduated spoiler headers) is real, but it describes a different product shape than tiered.tv's; re-evidencing it twice more wouldn't change that. Re-propose only if the user explicitly broadens the no-spoilers scope (e.g. when scripted TV with a tagged-spoiler system actually ships).
+- proposed: 2026-12-04 (research)
+- generator: research · filed 2026-12-04
 
 ### 18. Signed-in header handle affordance — profile link + sign-out popover
 **Reason:** Reality-checked during the 2026-11-02 march Step 0 depth
