@@ -11,7 +11,7 @@
 
 | clock | cadence | last run | state |
 |---|---|---|---|
-| season-sweep | 7 days | 2026-12-04 | next due 2026-12-11 |
+| season-sweep | 7 days | 2026-12-11 | next due 2026-12-18 |
 | show-add | 14 days from drain-completed | n/a | LOCKED until the gap table reads zero |
 
 **Show-add arming rule.** A new show may be added only when the
@@ -23,6 +23,144 @@ drain-completed date — the next 14-day window measures from
 that.
 
 ## Season gap table
+
+**Twenty-second full weekly sweep, 2026-12-11 tick (cloud march; 7 days since
+the clock's own last-stamped 2026-12-04 — 6 `scout` batches, ≤12 shows each,
+covered all 68 catalogued shows, cross-grepped against the filesystem —
+clean, every frontmatter `seasons:` count equals its filed-season-file count,
+zero mismatches across all 68 shows).**
+
+**Two genuine new gaps found.** `amazing-race` — CBS renewed for Season 40
+at the Season 39 finale (aired 2026-12-09), per TVLine citing Variety; no
+premiere date yet. Added as `amazing-race | 39/40 | 1*`. `the-voice` —
+NBC officially announced Season 31, rebranded "The Voice: Celebrity" (Keke
+Palmer hosting; Joe Jonas, Queen Latifah, Riley Green coaching; Carson Daly
+moving to producer), announced 2026-08-04; premiere "2027," no date yet.
+Added as `the-voice | 30/31 | 1*`.
+
+**One gap-slot count corrected upward — numbering ambiguity resolved.**
+`traitors` (US) — three prior sweeps have carried this row at `5/6 | 1*`
+while flagging an unresolved numbering conflict (Peacock's own materials
+call the upcoming season "Season 5," TVLine calls it "Season 6"). This
+pass surfaces the resolving fact: Peacock renewed the show for three
+*additional* seasons beyond the one premiering 2027-01-14, confirmed
+"through Season 8" (TheWrap, TVLine, and Peacock's own blog all converge,
+announced 2026-09-16, following the show's 7-Emmy sweep). Arithmetic only
+works if the premiering season is 6 (5 declared + 3 more = 8, so the next
+one is 6, not 5) — this corroborates TVLine's numbering over Peacock's own
+promotional copy. Updated `traitors | 5/6 | 1*` → `traitors | 5/8 | 3*`
+(gap +2). Alan Cumming confirmed returning host for all three.
+
+**One stale gap-slot removed — renewal claim superseded.** `rhom` — the
+existing `7/8 | 1*` star rested on an older, unsourced report (TV Deets)
+claiming a Season 8 renewal with January filming. More recent and better-
+sourced 2026 reporting (Variety, Us Weekly via Ground News, JustJared
+2026-03-18) confirms Bravo instead put the show on indefinite pause after
+Season 7, citing cast tension and ratings — no Season 8 moving forward.
+Row removed; `status: hiatus` (already correct in frontmatter) stands.
+
+**Selling Sunset Season 10 has now aired — Rule 2 priority flag.**
+`selling-sunset` (carried at `9/10 | 1*` since the 2026-11-04-era sweeps)
+dropped on Netflix 2026-12-04 (10 episodes), per JustJared (2026-04-29
+renewal announcement) and Netflix Tudum. The row stays starred — the
+frontmatter `seasons:` bump and canon ranking happen at Rule 2 drain time,
+not here — but it is no longer merely confirmed-but-unaired; it is the
+single most actionable row in the table (season already watchable,
+smallest gap). `content/calendar.yml` gets a `selling-sunset` season 10
+entry, `status: aired`, `finale_date: 2026-12-04` (Netflix same-day drop,
+so premiere date and finale date are identical), to route it through the
+phase-39 gate alongside the ordinary Rule 2 pick.
+
+**Reconfirmed non-gaps, not reopened (same resolved patterns as prior
+sweeps).** `chopped`'s recurring "Season 63/64" indexing artifact
+resurfaced again (third-party trackers) — genuinely complete at 62 aired
+seasons under this show's own numbering; not reopened. `survivor-
+australia`'s absolute-numbering convention (Wikipedia/TheTVDB "season 14"
+= our season 12) reconfirmed — the newly-reported "Rivals" edition
+(Network 10, premiering 2027-01-11, host David Genat) is simply the
+already-starred `12/13 | 1*` row's next season, no new row needed.
+`jersey-shore` — "Family Vacation" farewell-season coverage surfaced
+again; still out of scope for the original 2009-2012 `jersey-shore` slug,
+genuinely complete at 6 seasons. `bachelorette` Season 22 remains
+pulled-from-air limbo (ABC pulled it 2026-03-19 over a resurfaced
+domestic-violence video involving lead Taylor Frankie Paul; no
+reschedule or cancellation since) — status stays `airing` pending an
+official ABC call. `americas-next-top-model` Cycle 25 — Tyra Banks's
+Netflix-docuseries tease reconfirmed as a tease only, no formal renewal;
+`ended` stays correct. `too-hot-to-handle` Season 7 — no primary source
+either confirms or formally closes the door; `ended` stays as-is. `the-
+apprentice` — Amazon's own Head of Unscripted stated (2026-05-01) a
+possible reboot is "not in active development"; does not meet the
+confirmed-renewal bar. `below-deck-sailing-yacht` — an NBCUniversal exec
+is on record (2025-11-11, via THR) saying the show "is not happening at
+the moment"; worth noting the franchise entry looks stalled, not merely
+`hiatus`, but no formal cancellation has been issued — status left
+unchanged pending one.
+
+**Enrichment only, no table-shape change.** `dragrace` — Season 19
+premiere confirmed 2027-01-08 (MTV press release), already starred
+`18/19 | 1*`. `hells-kitchen` — Season 26 confirmed as part of a
+two-season order with Season 25 (2026-05-11), already starred
+`25/26 | 1*`. `love-island-uk` — Series 14 applications now open for
+summer 2027 per Heart.co.uk, but still no ITV press release located;
+already starred `13/14 | 1*`, treated as the same weak-but-plausible
+signal as before, not promoted. `love-island-us` — Season 9 renewal
+(Peacock, Ariana Madix returning, 2026-08-26) already starred
+`8/9 | 1*`. `married-at-first-sight-australia` — Season 14 confirmed
+for 2027 with a new relationship expert (Marryam Chehelnabi); already
+starred `13/14 | 1*`. `masked-singer` — Season 15 renewal (Fox,
+2026-05, production company change) already starred `14/15 | 1*`.
+`masterchef-australia` — Season 19 confirmed for 2027 with returning
+judges; already starred `18/19 | 1*`. `masterchef` (US) — Season 17
+confirmed via the same two-season pickup that already seated Season 16;
+already starred `16/17 | 1*`. `dragrace-allstars` — Paramount+'s own
+site states an All Stars Season 12 renewal (undated); already starred
+`11/12 | 1*`. `below-deck-down-under` — a single secondary source
+(Sky/Hayu) states Season 5 was "confirmed" May 2026; already starred
+`4/5 | 1*`, treated as the same single-source signal as before.
+`below-deck-mediterranean` — Season 12 confirmed via a Summer House
+S11 crossover announcement, no date yet; already starred
+`11/12 | 1*`. `big-brother` — Season 28 aired (matches declared);
+CBS's on-air double renewal of Seasons 29 and 30 (2026-10-01 finale)
+already starred `28/30 | 2*`. `summer-house` — Season 11 renewal
+(2026-05-11, Bravo upfronts) already starred `10/11 | 1*`.
+`vanderpump-rules` — a TMZ-reported "early renewal" (2026-02-21) for
+Season 13, no official Bravo press release located; already starred
+`12/13 | 1*`, same low-medium-confidence signal as before. `survivor` —
+Season 52 premiere confirmed 2027-02-24, first two-hour-episode format;
+already starred `51/52 | 1*`. `rhonj` — Season 15's premiere date is
+unchanged from the prior pass (2027-01-19). `bachelor` — Season 30's
+lead (Sam Hartman) now named alongside the already-known 2027-03-21
+premiere; already starred `29/30 | 1*`. `traitors-uk` — BBC confirmed a
+new three-year deal with Studio Lambert Scotland (Series 5 through 8,
+annually 2027-2030); Series 5 itself (filmed summer 2026, applications
+closed 2026-05-31) is the only one individually production-confirmed so
+far, so the star stays at `4/5 | 1*` — the multi-year deal is a forward
+commitment, not yet a per-season renewal the way the US Traitors'
+"through Season 8" framing explicitly was; revisit if a Series 6
+casting call surfaces on its own. `dragrace-uk` — BBC's move of the
+franchise to WOW Presents Plus after Series 8 and a confirmed "All
+Stars UK" spinoff are now corroborated by a second outlet; still
+forward-looking only, no table action. `rhobh` — Season 16 filming is
+underway (Tracy Tutor joining cast) but Bravo's own May 2026 renewal
+slate notably omitted RHOBH; already starred `15/16 | 1*`, no official
+press release located yet.
+
+**One weak signal, not actioned (new this pass).** `rhoa` — Season 18 is
+in active production (cast largely locked, reunion already filmed per
+JustJared/TMZ, 2026-08-03) but no formal Bravo renewal press release or
+premiere date was found. Same evidentiary class as `ink-master` /
+`love-island-uk` — production activity alone doesn't clear this table's
+confirmed-renewal bar. Not added.
+
+**Two weak-sourced stars reconfirmed weak, not removed (same open items
+as prior sweeps).** `ink-master` — the existing `17/18 | 1*` star still
+rests on secondary trackers only. `alone-australia` — the existing
+`4/5 | 1*` star rests on an SBS casting-call page for "Season 5" (undated)
+rather than a formal renewal statement; no change.
+
+**Cross-grep: clean.** Every one of the 68 shows' frontmatter `seasons:`
+count still matches its filed-season-file count exactly — no mismatches.
 
 **Twenty-first full weekly sweep, 2026-12-04 tick (cloud march; 8 days since
 the clock's own last-stamped 2026-11-26 — 6 `scout` batches, ≤12 shows each,
@@ -2472,7 +2610,6 @@ new-show creation is locked to the biweekly show-add clock.
 | masked-singer | 14/15 | 1* |
 | below-deck-down-under | 4/5 | 1* |
 | bachelor-in-paradise | 10/11 | 1* |
-| rhom | 7/8 | 1* |
 | vanderpump-rules | 12/13 | 1* |
 | ink-master | 17/18 | 1* |
 | love-island-us | 8/9 | 1* |
@@ -2488,12 +2625,14 @@ new-show creation is locked to the biweekly show-add clock.
 | married-at-first-sight | 20/21 | 1* |
 | love-island-uk | 13/14 | 1* |
 | rhobh | 15/16 | 1* |
-| traitors | 5/6 | 1* |
+| traitors | 5/8 | 3* |
 | survivor | 51/52 | 1* |
 | below-deck-mediterranean | 11/12 | 1* |
 | big-brother | 28/30 | 2* |
 | alone-australia | 4/5 | 1* |
 | bake-off | 17/18 | 1* |
+| amazing-race | 39/40 | 1* |
+| the-voice | 30/31 | 1* |
 
 **Table correction, 2026-08-28 tick (cloud march):** `married-at-
 first-sight`'s row (carried at `19/20, 1*` since the 2026-08-23
@@ -4337,3 +4476,4 @@ No calendar or gap-table action.
 | 2026-11-26 | 1 (twentieth full sweep; bake-off Series 18 renewal, first-time confirmation [1 slot]; eight status hygiene corrections airing→hiatus on confirmed-past finale/reunion dates — dancing-with-the-stars, bake-off, americas-got-talent, project-runway, rhoa, alone, big-brother, summer-house; five further deferred status corrections same class — bachelor, bachelor-in-paradise, american-idol, american-ninja-warrior, traitors; three more via a calendar.yml cross-check — survivor, below-deck-mediterranean, 90-day-fiance; two calendar.yml additions — the-circle S8 finale, traitors (US) next-season finale/premiere; two weak-sourced stars reconfirmed weak, not removed — ink-master, love-island-uk; rhoslc stayed the sole unstarred, actionable row, picked up the next tick) | 32 shows / 34 gap-slots |
 | 2026-11-27 | Rule 2 drain, not a sweep (rhoslc — fully filed, gap-slot removed) | 31 shows / 33 gap-slots |
 | 2026-12-04 | 0 new (twenty-first full sweep; every scout signal resolved to an already-starred row, a reconfirmed non-gap, or too weak to action — no new rows; 5 status hygiene corrections airing→hiatus on confirmed-past finale/reunion dates — alone-australia, rhoc, the-challenge, below-deck-down-under — plus 1 reversal hiatus→airing — survivor, correcting the 2026-11-26 sweep's erroneous flip now that Survivor 51's finale is confirmed 2026-12-16 and the season is genuinely mid-run; 5 calendar.yml additions — survivor S51, the-challenge S42, below-deck-down-under S4, alone-australia S4, bake-off S17 finale dates; chopped S63/S64, survivor-australia numbering, jersey-shore Family Vacation scope, bachelorette S22, and americas-next-top-model Cycle 25 all reconfirmed as known non-gaps, not reopened) | 31 shows / 33 gap-slots |
+| 2026-12-11 | 2 (twenty-second full sweep; amazing-race S40 + the-voice S31 "Celebrity," both first-time confirmations [1 slot each]; traitors [US] gap-slot count corrected 1*→3* — Peacock's "renewed through Season 8" framing resolves the long-flagged Season 5/6 numbering ambiguity in TVLine's favor; rhom's stale 7/8 star removed — a newer, better-sourced pause report supersedes the earlier unsourced renewal claim; selling-sunset S10 flagged as now-aired [Rule 2 priority] with a new calendar.yml entry; chopped S63/S64, survivor-australia numbering, jersey-shore scope, bachelorette S22 limbo, americas-next-top-model, too-hot-to-handle, and below-deck-sailing-yacht all reconfirmed as known non-gaps, not reopened; one new weak signal flagged not actioned — rhoa S18 production-but-no-press-release) | 32 shows / 36 gap-slots |

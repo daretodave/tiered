@@ -140,3 +140,7 @@ finales:
     season: 17
     finale_date: 2026-11-24
     status: aired
+  - show: selling-sunset
+    season: 10
+    finale_date: 2026-12-04
+    status: aired
