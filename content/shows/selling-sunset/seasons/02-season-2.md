@@ -2,7 +2,7 @@
 show: selling-sunset
 number: 2
 title: "Season 2"
-canonical_position: 4
+canonical_position: 5
 premiere_date: "2020-05-22"
 ep_count: 8
 location: "West Hollywood and Los Angeles, California"

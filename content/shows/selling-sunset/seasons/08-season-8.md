@@ -2,7 +2,7 @@
 show: selling-sunset
 number: 8
 title: "Season 8"
-canonical_position: 9
+canonical_position: 10
 premiere_date: "2024-09-06"
 ep_count: 11
 location: "West Hollywood and Los Angeles, California"

@@ -2,7 +2,7 @@
 show: selling-sunset
 number: 9
 title: "Season 9"
-canonical_position: 5
+canonical_position: 6
 premiere_date: "2025-10-29"
 ep_count: 10
 location: "West Hollywood and Los Angeles, California"

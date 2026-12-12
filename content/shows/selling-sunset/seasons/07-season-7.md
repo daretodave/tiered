@@ -2,7 +2,7 @@
 show: selling-sunset
 number: 7
 title: "Season 7"
-canonical_position: 7
+canonical_position: 8
 premiere_date: "2023-11-03"
 ep_count: 11
 location: "West Hollywood and Los Angeles, California"
