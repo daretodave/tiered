@@ -2616,7 +2616,6 @@ new-show creation is locked to the biweekly show-add clock.
 | married-at-first-sight-australia | 13/14 | 1* |
 | masterchef | 16/17 | 1* |
 | masterchef-australia | 18/19 | 1* |
-| selling-sunset | 9/10 | 1* |
 | summer-house | 10/11 | 1* |
 | traitors-uk | 4/5 | 1* |
 | top-chef | 23/24 | 1* |
@@ -4477,3 +4476,4 @@ No calendar or gap-table action.
 | 2026-11-27 | Rule 2 drain, not a sweep (rhoslc — fully filed, gap-slot removed) | 31 shows / 33 gap-slots |
 | 2026-12-04 | 0 new (twenty-first full sweep; every scout signal resolved to an already-starred row, a reconfirmed non-gap, or too weak to action — no new rows; 5 status hygiene corrections airing→hiatus on confirmed-past finale/reunion dates — alone-australia, rhoc, the-challenge, below-deck-down-under — plus 1 reversal hiatus→airing — survivor, correcting the 2026-11-26 sweep's erroneous flip now that Survivor 51's finale is confirmed 2026-12-16 and the season is genuinely mid-run; 5 calendar.yml additions — survivor S51, the-challenge S42, below-deck-down-under S4, alone-australia S4, bake-off S17 finale dates; chopped S63/S64, survivor-australia numbering, jersey-shore Family Vacation scope, bachelorette S22, and americas-next-top-model Cycle 25 all reconfirmed as known non-gaps, not reopened) | 31 shows / 33 gap-slots |
 | 2026-12-11 | 2 (twenty-second full sweep; amazing-race S40 + the-voice S31 "Celebrity," both first-time confirmations [1 slot each]; traitors [US] gap-slot count corrected 1*→3* — Peacock's "renewed through Season 8" framing resolves the long-flagged Season 5/6 numbering ambiguity in TVLine's favor; rhom's stale 7/8 star removed — a newer, better-sourced pause report supersedes the earlier unsourced renewal claim; selling-sunset S10 flagged as now-aired [Rule 2 priority] with a new calendar.yml entry; chopped S63/S64, survivor-australia numbering, jersey-shore scope, bachelorette S22 limbo, americas-next-top-model, too-hot-to-handle, and below-deck-sailing-yacht all reconfirmed as known non-gaps, not reopened; one new weak signal flagged not actioned — rhoa S18 production-but-no-press-release) | 32 shows / 36 gap-slots |
+| 2026-12-12 | Rule 2 drain, not a sweep (selling-sunset — fully filed, gap-slot removed; picked as this sweep's sole now-aired, most-actionable row — Season 10's roster reset, researched via scout, filed at canon rank 4, ranks 4-9 shifted down one each, era_bands gained a new `reset-era [2026, 2026]` band) | 31 shows / 35 gap-slots |
