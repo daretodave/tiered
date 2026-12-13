@@ -178,4 +178,4 @@ not a blocking question)
 
 Measure: 5 open · 0 closed · next A6
 
-Not chunked yet.
+- [ ] **56.1** Confidence-shrunk `compute_weighted_rank` (additive migration replacing the function body only; same signature/columns) + colocated test proving the 2-vote-vs-50-vote reordering and the large-`vote_count` stability case · M · closes A1, A2, A3, A4, A5 · needs —
