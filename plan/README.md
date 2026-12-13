@@ -45,4 +45,3 @@ condition> · max_age: 14d`, an optional `· fallback: release`):
 | # | Initiative | Spec | Status | Progress |
 |---|---|---|---|---|
 | 55 | CI robustness | [55-e2e-full-supabase-retry.md](55-e2e-full-supabase-retry.md) | In progress | 0/1 chunks |
-| 56 | Community ranking | [56-confidence-weighted-community-rank.md](56-confidence-weighted-community-rank.md) | In progress | 0/1 chunks |
