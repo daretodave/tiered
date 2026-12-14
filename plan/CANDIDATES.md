@@ -1239,18 +1239,6 @@ or similar makes the sign-up trust signal real.
 **Conflicts:** depends on S1 (custom domain) for a credible
 sender identity; can ship before but trust signal will be weak.
 
-### [ ] [score 6.0] Rankings earn trust by stating criteria up front
-- proposed: 2026-12-04 (research)
-- source signals: field (2026-12-04): Pieces that rank or canonize creative works increasingly earn credibility by stating their ranking criteria explicitly before the list itself, rather than presenting an ordered list as self-evident,…
-- rationale: The site's canon pages already carry a per-rank rationale, but the show-level or list-level criteria themselves aren't always stated up front; this pattern suggests making the measuring stick visible before the list, not just explaining individual slots after it.
-- proposed scope: Consider whether canon and themed-list pages should open with a short stated-criteria line, not just per-entry rationale.
-- estimated chunks: unknown until specced
-- conflicts: none known.
-- generator: research · filed 2026-12-04
-- re-evidence:
-  - 2026-12-07 · field · +0 · Commentary on ranking culture argues that a list earns a reader's trust by stating its ranking criteria openly before presenting the ordered list itself, rather than letting the order stand unexplain…
-  - 2026-12-10 · field · +0 · Commentary on ranking culture argues a list earns a reader's trust by naming its ranking criteria openly before the ordered list itself, and contrasts an unranked chronological set with a ranked ladd…
-
 ## Considered (awaiting promotion)
 
 <!-- Format:
@@ -2567,6 +2555,11 @@ content authoring gap from shipping. Independent and complementary.
 
 <!-- Same format with **Rejected at:** <oversight commit hash>
      and **Reason:** <why> -->
+
+### [ ] [score 6.0] Rankings earn trust by stating criteria up front
+- reason: Reality-checked during the 2026-12-14 march Step 0 depth promotion, before writing it as a spec (`node scripts/plan/promote.mjs due` picked it at score 6, fewer than `promote_queue_depth: 2` specs open). The proposed scope ("canon and themed-list pages should open with a short stated-criteria line, not just per-entry rationale") is already shipped on both surfaces the candidate names. Canon pages: `src/components/canon/CanonMethodology.tsx` renders a three-cell WHO/HOW/WHEN block (`canon.meth_who_p` / `meth_how_p` / `meth_when_p`, authored per show in `content/shows/<slug>/canon.md`) and `ShowRanking.tsx` places it (line 130) before the era toolbar and every `CanonTierBand` — the stated methodology renders up front, ahead of the ranked list, on every show's canon tab. Themed-list pages: every `content/themes/<slug>.md`'s `tagline` carries a bolded clause stating the list's explicit ranking criterion (e.g. been-here-before.md: "<b>This ranks the repeat trips by how much the return actually earned its own identity...</b>"), and `ListDetailHero.tsx` renders that tagline in the page's header, before `ListEntryStack` renders a single entry. Checked three theme files at random; all follow the same bolded-criterion-in-tagline convention. The field-research signal is a generic pattern observation, not evidence of an internal gap — re-evidencing it twice more (2026-12-07, 2026-12-10) didn't surface anything site-specific either. Writing a spec now would mean inventing a Design and Acceptance for a line the product already renders on every canon and themed-list page. Re-propose only if a specific page is found missing its stated-criteria block.
+- proposed: 2026-12-04 (research)
+- generator: research · filed 2026-12-04
 
 ### [ ] [score 6.0] Spoiler coverage declares a level per piece, not just a blanket rule
 - reason: Reality-checked during the 2026-12-11 march Step 0 aged promotion, before writing it as a spec (`node scripts/plan/promote.mjs due` picked it at score 6). Dropped per `skills/expand.md` Step 3 self-assess item 2 ("does it conflict with `spec.md` non-goals? If yes, drop unless the user has explicitly broadened scope"). `spec.md` Standing decisions is explicit and absolute: "'No spoilers' means: no winners, no eliminations, no plot beats, no deaths, no twists, no finale outcomes, no relationship outcomes" — no graduated levels, no exceptions — and Hard rule 1 reads "Spoilers are a P0 incident. Any merged spoiler is a same-day patch + a postmortem." The proposal's own premise (a declared "moderate"/"major" spoiler level per piece of coverage) only makes sense for a site that sometimes carries spoiler content; tiered.tv structurally never does, on any surface, including community-vote and recap pages — there is no "fresh recap" page here that would ever need a level above "safe." The one place a tagged-spoiler system is contemplated at all is scripted-TV coverage, explicitly called out in `spec.md`'s non-goals as deferred future scope, not today's reality-TV ranking surfaces. Building per-piece spoiler-level infrastructure now would mean deliberately authoring content above the "safe" level somewhere — the opposite of the standing rule. The underlying signal (entertainment/recap sites elsewhere use graduated spoiler headers) is real, but it describes a different product shape than tiered.tv's; re-evidencing it twice more wouldn't change that. Re-propose only if the user explicitly broadens the no-spoilers scope (e.g. when scripted TV with a tagged-spoiler system actually ships).
