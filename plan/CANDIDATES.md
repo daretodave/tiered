@@ -3,7 +3,7 @@
 > Posture: **bold** (per `plan/bearings.md`).
 > Last pass: 2026-10-27 at commit 212a55dd
 > Pass count: 76
-> Last field research: 2026-12-10
+> Last field research: 2026-12-16
 
 ## Pending
 
@@ -1238,6 +1238,15 @@ or similar makes the sign-up trust signal real.
 **Estimated phases:** 1.
 **Conflicts:** depends on S1 (custom domain) for a credible
 sender identity; can ship before but trust signal will be weak.
+
+### [ ] [score 6.0] Narrow vote margins need their own display rule
+- proposed: 2026-12-16 (research)
+- source signals: field (2026-12-16): Community ranking tools are actively unsettled on how to present a razor-thin vote margin: whether a one-vote lead should read as a close result or just a plain rank, since either choice can mislead…
+- rationale: A recurring open question on ranking platforms generally, worth a deliberate display rule for vote-pair and leaderboard margins rather than an implicit default.
+- proposed scope: Vote-pair and leaderboard UI when the margin between two ranked entries is small.
+- estimated chunks: unknown until specced
+- conflicts: none known.
+- generator: research · filed 2026-12-16
 
 ## Considered (awaiting promotion)
 
