@@ -1,7 +1,7 @@
 ---
 show: bake-off
 editor: tiered.tv editor
-last_revised: 2026-10-31
+last_revised: 2026-12-16
 meth_who_h: "Who ranks it"
 meth_who_p: One tiered.tv editor who has watched every series of Bake Off, from the touring pilot through the Channel 4 years, calibrated against what long-running fans tend to agree on. The read is opinionated but defensible — we treat the BBC and Channel 4 stretches as one continuous body of work, and we weigh each series on its own terms.
 meth_how_h: "How I weigh it"
@@ -96,13 +96,13 @@ community_rank_hint: rank=9 delta=0 sentiment=hold
 
 The final series with Sandi Toksvig at the tent flap, and a quiet end-of-era piece of television. Toksvig and Noel Fielding work their last run as a presenter pair, Prue Leith and Paul Hollywood anchor a bench that reads fully settled, and the casting class arrives confident in what Bake Off is by this point. The technical challenges land with the bench's by-now-familiar discipline, the showstoppers push craft without showing off, and the broadcast trusts the room. Worth the watch for a study in a settled-era series doing exactly what the format asks of it, and for the texture of a lineup quietly closing a chapter.
 
-## 14. The Hammond Arrival
+## 17. The Lawson Arrival
 
-tag: The Channel 4 chemistry reset — Alison Hammond joins, national themes are gone.
-slot_argument: The strongest of the recent Channel 4 tail years. A presenter change the format absorbed faster than most, paired with a quiet rebuild of how a themed week gets framed.
+tag: The bench's first new voice in a decade — and the strongest judging reset the Channel 4 era has produced.
+slot_argument: Lawson's debut didn't just avoid disrupting the format — it reset the show's critical standing outright. The broadsheet reviews and critical score outpace the Hammond-era reset's reception, which is why this slot sits above it.
 community_rank_hint: rank=10 delta=0 sentiment=hold
 
-The chemistry reset the Channel 4 era needed. Alison Hammond joined Noel Fielding at the tent flap after Matt Lucas departed, and the series ran as the first after the producers scrapped nationally-themed weeks, swapping in general and party-cake categories instead. The tent-flap warmth lands earlier than most lineup changes manage, Prue Leith and Paul Hollywood anchor a disciplined bench, and the casting class reads strong end to end. This is the recent tail year with the clearest argument for itself — a presenter handover the format took cleanly and a structural rethink that steadied the show's footing. Worth the watch for the era finding stable ground again.
+This slot swaps with The Hammond Arrival for a simple reason: both seasons are single-seat chemistry resets, and the newer one landed harder. Nigella Lawson's debut drew a broader run of five-star notices and a stronger critical score than Hammond's arrival ever pulled, with press coverage crediting the change for pulling the show out of a recent dip rather than just maintaining it. Hollywood's side of the bench stayed exactly as strict as ever, Fielding and Hammond were four years settled at the tent flap, and the one new seat did all the heavy lifting. A cleaner, louder success than the reset it now outranks.
 
 ## 13. The Welford Return
 
@@ -128,13 +128,13 @@ community_rank_hint: rank=13 delta=0 sentiment=hold
 
 The series where the new pairing stops being new. Alison Hammond and Noel Fielding worked a confident second run, with Prue Leith and Paul Hollywood on the bench and a themed roster — a 1970s Week among them — continuing the post-national format. The casting class reads competent rather than memorable, the bench holds its by-now-familiar discipline, and the run confirms the rebuilt format works without straining to prove it. This is a settled piece of television more than one the canon argues over: useful for tracking where the current era sits, less rewarding as a rewatch than the runs that asked harder questions of the tent.
 
-## 17. The Lawson Arrival
+## 14. The Hammond Arrival
 
-tag: The bench's first new voice in a decade — Nigella Lawson replaces Prue Leith, hosts unchanged.
-slot_argument: A genuine lineup change earns more than another steady Hammond-era year, but stays below the proven Hammond Arrival reset until the series closes and the new pairing can be judged on tape, not premise.
+tag: The chemistry reset the Channel 4 era needed — and the template Lawson's debut later topped.
+slot_argument: A genuine success in its own right, and the fair comparison point for Lawson's debut. The format absorbed Hammond's arrival cleanly, but Lawson's reception ran broader and louder — enough to swap the two slots.
 community_rank_hint: rank=14 delta=0 sentiment=hold
 
-The bench's first new voice in a decade. Nigella Lawson joins Paul Hollywood at the judge's table, replacing Prue Leith after her entire Channel 4 run, while Noel Fielding and Alison Hammond return at the tent flap for a fourth year together. The last time this bench changed hands, the whole format moved at once and the chemistry took a full series to read as settled; here, only one seat turns over, with everything else already familiar. That makes this run a cleaner test of how much a single new judge can shift the tent's chemistry on its own — provisional until the series closes, but a genuine change earns more than another uneventful year does.
+A genuine success when it aired, and the fair yardstick for judging the Lawson-era reset that now outranks it. Hammond's arrival asked one question — could the tent-flap chemistry survive a presenter change — and answered it before the season's themed-week rebuild even settled in. Lawson's debut asked the harder version of the same question, with the bench's stricter half watching, and the broadsheet reception it drew ran wider and louder than this season's own reviews managed at the time. Both resets worked. The newer one simply worked more completely, which is the whole case for the swap.
 
 ## 16. The Hammond Continues
 

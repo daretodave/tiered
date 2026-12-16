@@ -2,7 +2,7 @@
 show: bake-off
 number: 14
 title: The Hammond Arrival
-canonical_position: 10
+canonical_position: 14
 premiere_date: 2023-09-26
 ep_count: 10
 location: Welford Park, Berkshire

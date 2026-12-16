@@ -2,16 +2,16 @@
 show: bake-off
 number: 17
 title: The Lawson Arrival
-canonical_position: 14
+canonical_position: 10
 premiere_date: 2026-09-22
 ep_count: 10
 location: Welford Park, Berkshire
 host: Noel Fielding and Alison Hammond
-eyebrow: "Airing autumn 2026 · Nigella Lawson joins the bench, replacing Prue Leith"
-take_h2: "A new voice at an old bench."
-lede: "Nigella Lawson joins Paul Hollywood at the judge's table, replacing Prue Leith after a decade on the bench — the first change to the judging pair since Channel 4 first paired Leith and Hollywood. Noel Fielding and Alison Hammond return at the tent flap for a fourth run together."
-pull: "The bench gets its first new voice in a decade, and that single swap carries more structural weight on paper than another steady Hammond-era year — before a single showstopper has aired."
-shape_h2: "An established rhythm, one new judge."
+eyebrow: "Aired autumn 2026 · Nigella Lawson's debut season, widely praised"
+take_h2: "A new voice that landed clean."
+lede: "Nigella Lawson joined Paul Hollywood at the judge's table this year, replacing Prue Leith after a decade on the bench. Critics called the pairing an immediate success, and Noel Fielding and Alison Hammond returned at the tent flap for a fourth run together."
+pull: "The bench's first new voice in a decade landed as cleanly as any reset the format has tried — critics called it the strongest run in years, and the audience showed up for it."
+shape_h2: "An established rhythm, a judge who fit."
 format_summary: "Lawson replaces Leith as judge; hosts unchanged"
 format_caption: "First judging change since the Channel 4 reset"
 filming_caption: "Welford Park's eleventh year, a fifth straight since the 2022 bubble return"
@@ -31,4 +31,4 @@ watch_list:
     body: "The finale runs a half-hour longer than the regular episodes — the first final this judging pair works together."
 ---
 
-A single new judge is a bigger structural swing than it looks on paper: last time this bench changed hands, Channel 4 moved the whole format at once, and the chemistry needed a full series to settle. This time only one seat turns over, with the hosts and the other judge already settled into a fourth year together. Whether that makes Lawson's arrival land faster than Hollywood and Leith's own debut is what this run is airing to answer.
+The bench's first new voice in a decade landed clean. Nigella Lawson's debut drew five-star reviews across multiple broadsheets and a strong critical score, praised as a calmer, warmer presence than her predecessor without losing any of the judging rigor. An in-tent audience-vote week split fan opinion, but the broader verdict holds: a single-seat swap that revived the show's standing after a run of quieter notices.
