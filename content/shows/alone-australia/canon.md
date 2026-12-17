@@ -1,7 +1,7 @@
 ---
 show: alone-australia
 editor: tiered.tv editor
-last_revised: 2026-09-13
+last_revised: 2026-12-17
 meth_who_h: "Who ranks it"
 meth_who_p: "tiered.tv's editor. Four seasons in, the Australian version of Alone has enough shape to rank with confidence. The order weighs what each season added to the format in its new context — location, production texture, and whether the run proved the franchise could travel further — never outcomes or elimination order."
 meth_how_h: "How I weigh it"
@@ -25,10 +25,10 @@ era_bands:
 ## 4. Season 4 — Sápmi, Finland
 
 tag: The Arctic leap — Sápmi took the format somewhere colder and harder than anything before it.
-slot_argument: The show's first Arctic season, filmed in Finnish Sápmi, is the biggest location risk the Australian version has taken yet — colder, harder terrain than Fiordland's rainforest or either Tasmanian run, over a tight ten-episode order.
+slot_argument: The show's first Arctic season, filmed in Finnish Sápmi, is the biggest location risk the Australian version has taken yet — colder, harder terrain than Fiordland's rainforest or either Tasmanian run, held across the full ten-episode order.
 community_rank_hint: rank=1 delta=0 sentiment=hold
 
-The top slot goes to the season that raised the format's ceiling again. Season 4 traded rainforest and moorland for Arctic Finland's Sápmi region — a genuinely different survival environment, with cold-weather skills and terrain that neither Tasmania nor Fiordland asked of a cast. Ten episodes ties Fiordland for the tightest order of the four seasons, and the pace shows it: less table-setting, more sustained pressure from early on. It's the biggest swing the Australian version has taken since the Fiordland leap, and it clears the bar Fiordland set. Until a future season raises the stakes again, Sápmi holds the top of this canon.
+The top slot holds now that the full run is on record. Season 4 traded rainforest and moorland for Arctic Finland's Sápmi region — a genuinely different survival environment, with cold-weather skills and terrain that neither Tasmania nor Fiordland asked of a cast. Ten episodes ties Fiordland for the tightest order of the four seasons, and the pace held up across the whole run: less table-setting, more sustained pressure from early on. It's the biggest swing the Australian version has taken since the Fiordland leap, and the completed season clears the bar Fiordland set rather than just promising to. Sápmi holds the top of this canon on the strength of the whole run, not just its premise.
 
 ## 2. Season 2 — Fiordland
 
