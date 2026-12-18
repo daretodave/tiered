@@ -11,7 +11,7 @@
 
 | clock | cadence | last run | state |
 |---|---|---|---|
-| season-sweep | 7 days | 2026-12-11 | next due 2026-12-18 |
+| season-sweep | 7 days | 2026-12-18 | next due 2026-12-25 |
 | show-add | 14 days from drain-completed | n/a | LOCKED until the gap table reads zero |
 
 **Show-add arming rule.** A new show may be added only when the
@@ -23,6 +23,53 @@ drain-completed date — the next 14-day window measures from
 that.
 
 ## Season gap table
+
+**Twenty-third full weekly sweep, 2026-12-18 tick (cloud march; 7 days since
+the clock's own last-stamped 2026-12-11 — 6 `scout` batches, ≤12 shows each,
+covered all 68 catalogued shows, cross-grepped against the filesystem —
+clean, every frontmatter `seasons:` count equals its filed-season-file count,
+zero mismatches across all 68 shows).**
+
+**No new gap-table rows. Gap table unchanged at 30 shows / 34 gap-slots.**
+Every renewal/premiere signal this pass's scout batches surfaced resolves to
+an already-starred row or a well-known reconfirmed non-gap — no new show
+cleared the confirmed-renewal bar this week.
+
+**Enrichment only, no table-shape change.** `masked-singer` — Season 15 now
+has a dated premiere (2027-01-06, Fox, first season under new producer
+Eureka Productions, reported via a 2026-12-16 costume-reveal piece);
+already starred `14/15 | 1*`. `traitors-uk` — Series 5 now has a dated
+premiere (2027-01-01, BBC One/iPlayer, Claudia Winkleman returning,
+reported 2026-12-11); already starred `4/5 | 1*`. `the-voice` — Season 31
+("The Voice: Celebrity") now has a dated premiere (2027-02-01, NBC/Peacock,
+18-person celebrity cast revealed ~2026-12-14); already starred
+`30/31 | 1*`. `survivor` — Season 52's CBS two-hour-premiere date
+(2027-02-24) and Fiji filming location reconfirmed by a second batch of
+sources; already starred `51/52 | 1*`. `summer-house` — Season 11's May
+2026 NBCUniversal-upfronts renewal reconfirmed, still no premiere date;
+already starred `10/11 | 1*`. `survivor-australia` — the "Rivals" edition
+premiere (2027-01-11, Network 10, host David Genat) reconfirmed unchanged
+from last sweep; already the next season on the starred `12/13 | 1*` row.
+`rhonj` — Season 15's 2027-01-19 premiere (pushed from an originally
+announced 2026-12-03 date) reconfirmed via Bravo's own 2026-11-16 post;
+no table action, season hasn't aired.
+
+**Reconfirmed non-gaps, not reopened (same resolved patterns as prior
+sweeps).** `rhom` — Bravo's indefinite pause after Season 7 reconfirmed,
+no Season 8 movement; `status: hiatus` stands, no star re-added.
+`so-you-think-you-can-dance` — Fox's May 2026 non-renewal reconfirmed, only
+a fan petition exists; `ended` stands. `the-apprentice` — Amazon's "not in
+active development" stance (2026-05-01) reconfirmed; no revival star added.
+`below-deck-sailing-yacht` — still no active plans per Bravo's unscripted
+chief; status left unchanged.
+
+**One scheduling note, not a gap-table item.** `the-circle` Season 8's
+finale airs today (2026-12-18, Hulu) per `content/calendar.yml`'s existing
+`status: scheduled` row — the phase-39 finale gate will pick it up once the
+date is in the past (today doesn't qualify yet); no action this tick.
+
+**Cross-grep: clean.** Every one of the 68 shows' frontmatter `seasons:`
+count still matches its filed-season-file count exactly — no mismatches.
 
 **Twenty-second full weekly sweep, 2026-12-11 tick (cloud march; 7 days since
 the clock's own last-stamped 2026-12-04 — 6 `scout` batches, ≤12 shows each,
