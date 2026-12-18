@@ -1,7 +1,7 @@
 ---
 show: selling-sunset
 editor: "tiered.tv editor"
-last_revised: 2026-12-12
+last_revised: 2026-12-18
 meth_who_h: "Who ranks it"
 meth_who_p: "tiered.tv's editor. Selling Sunset's catalog is ten seasons deep; all ten are ranked, weighed for format confidence, ensemble chemistry, and how well each season balances nine-figure listings against real office dynamics. This isn't presented as objective. It's one honest read, open to revision as more seasons land."
 meth_how_h: "How I weigh it"
@@ -62,10 +62,10 @@ Season 5 adds Chelsea Lazkani to an already large roster, but the real news is s
 ## 10. Season 10
 
 tag: The season that resets more of the roster than any before it — and brings two names back.
-slot_argument: Ranks below Season 4 and Season 5, whose format expansions carry more structural weight. Ranks above Season 2's additive growth — this reset is wholesale, and bringing back two departed agents is a first the format hasn't tried before.
+slot_argument: Ranks below Season 4 and Season 5, whose format expansions carry more structural weight. Ranks above Season 2's additive growth — the reset played out wholesale, and the two returning agents are still a format first.
 community_rank_hint: { rank: 4, delta: 0, sentiment: hold }
 
-Season 10 earns its slot on scale and a genuine first. Season 6's three departures were the previous high-water mark for turnover; Season 10's reported exits reach further into the roster, and two agents who left the brokerage years ago are now back in the ensemble — ground no earlier season has covered. Four new agents fill out the roster, but it's the legacy returns that make this feel like new territory rather than another reshuffle. The missing reunion costs it real ground, the same gap that pulled Season 8 down, which keeps Season 10 below the three seasons that built the format outright.
+Season 10 earns its slot on scale and a genuine first, and the finished run backs up that premise. Season 6's three departures were the previous high-water mark for turnover; Season 10's reported exits reach further into the roster, and two agents who left the brokerage years ago are back in the ensemble — ground no earlier season has covered. Four new agents fill out the roster, and the early read favors the legacy returns doing the heaviest lifting over the newcomers settling in. The missing reunion still costs it real ground, the same gap that pulled Season 8 down, which keeps Season 10 below the three seasons that built the format outright.
 
 ## 2. Season 2
 
