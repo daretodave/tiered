@@ -38,7 +38,7 @@ line goes; each line is a lock that times out:
 `- **<NN.k>** · <reason> · since: <date> · until: <date or
 condition> · max_age: 14d`, an optional `· fallback: release`):
 
-- **55.1** · built and gated in-session (`.github/workflows/e2e-full.yml`), but the cloud loop's GitHub App token refuses to push any change under `.github/workflows/` ("refusing to allow a GitHub App to create or update workflow `.github/workflows/e2e-full.yml` without `workflows` permission") — needs either the App's `workflows: write` permission granted, or a local/owner session with broader git credentials to land it · since: 2026-12-04 · until: owner lands manually or grants the permission · max_age: 14d · fallback: release
+- (none)
 
 ## Specs
 
