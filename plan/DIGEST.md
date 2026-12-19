@@ -1,121 +1,143 @@
-# DIGEST — 2026-12-14
+# DIGEST — 2026-12-19
 
 > Overwritten whole each night by `/digest`. History lives in git,
 > not in this file.
 
 ## Headline
 
-**The weekly quota pause from last night's digest resolved itself
-exactly as designed, and once it lifted the loop used the reopened
-window to finish spec 56 start to finish.** Issue `#886` ("Loop
-paused: weekly quota until 2026-12-13T08:00:00Z") sat open from
-2026-12-12 11:57 through the reset; the scheduled night run at
-2026-12-13 02:08 hit the same gate and skipped cleanly (`seven_day`
-read `rejected`, cached at 1) — that's the missing 2026-12-13 digest,
-not a dropped tick. The first `march` after reset (2026-12-13
-18:32–18:50, chained into a second run through 19:25) closed `#886`
-and, finding spec 56 past its own 1-day veto window with issue `#883`
-still open, released it clean: chunked (one chunk, A1–A5), built the
-Bayesian confidence-shrinkage formula into `compute_weighted_rank()`,
-proved it end-to-end against real Supabase in
-`apps/e2e/tests/ranking-api.spec.ts`, closed the chunk, and settled
-the spec out of `plan/README.md` into `plan/ARCHIVE.md` — all inside
-one evening. Spec 55 is now the only entry left on the board,
-unchanged: `55.1` still Held on the cloud App's missing
-`workflows: write` permission, day 10 of its 14-day `max_age` (since
-2026-12-04, fallback: release). `e2e-full` ran clean the morning
-before the pause (12-13 09:53–10:24) and quota has since recovered to
-`seven_day` 0.53 (resets 2026-12-14T08:00:00Z). Hand-counting
-`plan/AUDIT.md`'s Pending section again finds 10 real rows against
-`pulse.mjs`'s reported 9 — the same already-filed anchor-tag
-undercount (candidates score 5.6) on the same three finale-shift rows
-as last digest, not a new row.
+**The quota-exhaustion pattern this candidate queue has tracked since
+August silenced the night shift itself for five straight nights, and
+tonight's tick is the first `/digest` to actually run since
+2026-12-14.** Five more weekly-quota pause cycles opened and closed
+in the gap (#887 → #891, each resetting cleanly at its stated
+08:00Z boundary), and every scheduled `night` run from 2026-12-15
+through 2026-12-18 hit the quota gate's pre-flight skip (`cached
+seven_day utilization: 1 (rejected)`) before Claude Code ever
+started — confirmed in each run's own log. `march` kept shipping
+through the narrow windows between pauses regardless: 14 commits in
+five days, three finale-shift notes landed and closed out through
+`/ship-content`, a depth-promotion candidate reality-checked and
+rejected (its proposed criteria-up-front pattern was already shipped
+on both named surfaces), a weekly season sweep (0 new rows, 23rd
+clean pass), a themed-list review batch, and — this morning, right
+after #891 closed — a lock-sweep that released spec 55's `55.1`
+chunk from Held on its 14-day `max_age` timeout. That release is
+cosmetic, not resolution: the underlying blocker (the cloud App's
+token still refusing to push under `.github/workflows/`) is
+unchanged, so the next tick that picks `55.1` up will hit the
+identical rejected push unless an owner session lands it or grants
+`workflows: write` first — see Needs you. Tonight's own window
+(opened by #891's close at 10:44Z) is already reading `seven_day`
+0.96 (`allowed_warning`), the highest same-window reading this
+pattern's tracking candidate has ever recorded, with the next reset
+not due until 2026-12-21T08:00:00Z. Filed as the seventh dated
+update on the already-open `plan/CANDIDATES.md` quota-fallback
+candidate (score 5.4) rather than a new row.
 
 ## While you were out
 
 | when (UTC) | verb | outcome |
 |---|---|---|
-| 12-12 11:56 | quota gate | `#886` opens — `seven_day` rejected, loop paused until 2026-12-13T08:00:00Z |
-| 12-13 02:08 | night | quota-gated, skipped cleanly — no 2026-12-13 digest |
-| 12-13 09:53–10:24 | — | `e2e-full` breadth run green (last one before this digest) |
-| 12-13 18:32–18:50 | march | reset reached — closes `#886`; veto sweep releases spec 56 (`#883` still open past its window); spec 56 chunked (one chunk, A1–A5) |
-| 12-13 18:48–19:25 | march (chained) | 56.1 built, gated, proven (`ranking-api.spec.ts`), closed, settled — spec 56 archived |
+| 12-14 08:25 | march | depth-promotion candidate reality-checked, rejected (already shipped) |
+| 12-14 08:26–12-16 01:56 | — | `#887` weekly-quota pause (~41.5h gap; resolves 12-16 01:39) |
+| 12-15 07:50 | night | quota-gated, skipped cleanly — no 2026-12-15 digest |
+| 12-16 01:57 | march | finale gate note (the-voice S30) + 1 field-research candidate filed |
+| 12-16 04:48 & 19:59 | night | both quota-gated, skipped cleanly |
+| 12-16 13:19 | march | finale-shift landed + closed (bake-off Series 17) |
+| 12-17 08:35 | march | finale gate note + finale-shift landed + closed (alone-australia S4) |
+| 12-17 16:46 | night | quota-gated, skipped cleanly |
+| 12-18 09:09 | march | weekly season sweep — 0 new rows, 23rd clean pass |
+| 12-18 15:58 | march | finale-shift landed + closed (selling-sunset S10) |
+| 12-18 16:25 | night | quota-gated, skipped cleanly |
+| 12-18 20:08 | march | **failure** — `git` 503 against GitHub (`unable to access … returned error: 503`), self-healed next tick |
+| 12-19 10:42–10:54 | march | `#891` closes; lock sweep releases Held `55.1` (max_age); finale gate note (the-circle S8) |
+| 12-19 15:32 | night | this digest — first clean run since 12-14 |
 
 ## Shipped
 
-**One spec landed end-to-end: confidence-weighted ordering for the
-live community rank.** `compute_weighted_rank()` now ranks a show's
-seasons by Bayesian add-m shrinkage (`m=10`) toward the show's own
-mean per-vote rate instead of raw cumulative score, so a just-aired
-season on a handful of ballots reads as "early" rather than "dead" or
-a fluke chart-topper. `score`, `approval`, and `vote_count` are
-untouched — only `rank` moves. Both read paths
-(`GET /api/ranking/[show]` and `CommunityRankList.tsx`, via
-`buildLiveRanking`) and the weekly snapshot (`recompute_rankings()`)
-share the one SQL function, so all three stay consistent by
-construction. Proven against a real local Supabase instance, not
-mocked. `plan/56-confidence-weighted-community-rank.md` is now in
-`plan/ARCHIVE.md`.
+No spec landed end-to-end this window — spec 55 (CI robustness)
+remains the only open spec, still 0/1 chunks, its one chunk now
+unheld but unbuilt. Everything else was the autonomous content and
+plan lanes working inside five days of mostly-paused quota: three
+finale-shift ranking-position notes written and closed through
+`/ship-content` (bake-off Series 17, alone-australia season 4,
+selling-sunset season 10 — each a `content:` commit immediately
+followed by the matching `audit: content-gap addressed` close), one
+themed-list review batch (5 oldest-reviewed lists reconfirmed, no
+change needed), one weekly season-sweep (68 shows scouted, 0 new
+gap-table rows, three premiere dates sharpened), one depth-promotion
+candidate rejected after a reality-check found its proposed fix
+already live, one new field-research candidate filed (`score 6.0`,
+narrow vote-margin display rule), and one lock-sweep that released
+`55.1` from Held on its 14-day timeout — the push blocker itself is
+still open (see Headline, Needs you).
 
 ## Queues now
 
 - **plan:** 1 spec left (55, "CI robustness"), 1 chunk — **55.1**,
-  Held, day 10/14, fallback: release.
-- **audit:** 9 pending per `pulse.mjs` (10 real — see Headline;
-  known undercount, already filed).
-- **critique:** 87 pending, last pass 14d ago.
-- **candidates:** 15 pending (14 >21d), oldest 214d — unchanged from
-  last digest; no promotion or rejection ran during the pause window,
-  and tonight's sweep found nothing held to release or cut.
+  now unheld (lock timed out, fallback: release) but still blocked
+  on the same `workflows: write` push rejection.
+- **audit:** 9 pending per `pulse.mjs` (11 real by hand-count —
+  known `countRows()` anchor-tag undercount, already filed at score
+  5.6, Pending).
+- **critique:** 87 pending, last pass 20d ago.
+- **candidates:** 15 pending (14 >21d), oldest 219d — the quota
+  candidate above picked up its seventh dated update tonight; no
+  other change (sweep found nothing else held to release or cut).
 - **Support (fix-all):** 1 open user issue · first response none (0
   opened in 7d) · close none in 7d.
 
 ## Needs you
 
-- **escalate #875** · `triage:needs-user`, open 12d (over
+- **escalate #875** · `triage:needs-user`, open 16d (over
   `escalate_days` 7) — the nightly `e2e-full` CI-flake report behind
   55.1's own blocker, not a separate issue.
+- **The one concrete ask, now time-sensitive again: land 55.1
+  manually, or grant the cloud App `workflows: write`.** The exact
+  diff is inlined in `plan/55-e2e-full-supabase-retry.md`'s Blocked
+  section, built and gated in-session. Its Held lock expired on
+  max_age this morning (released, not resolved) — the next `/march`
+  tick that reaches the picker can retry it, hit the identical
+  `refusing to allow a GitHub App to create or update workflow …
+  without workflows permission` rejection, and burn a cycle
+  rediscovering what's already documented.
 - **oversight needed: candidate queue silting (14 pending >21d,
-  oldest 214d).** No change tonight — the depth-promotion valve only
-  fires on an open spec slot, and spec 55's Held chunk still occupies
-  the board's one slot.
-- **The one concrete ask: land 55.1.** Built, gated green, sitting in
-  `plan/55-e2e-full-supabase-retry.md`'s Held section with the diff
-  inlined — needs the cloud App's installation granted
-  `workflows: write`, or a local/owner session with broader git
-  credentials to push `.github/workflows/e2e-full.yml`. Day 10 of 14;
-  4 days left before the fallback releases it.
-- **Promote: aged** — `sweep` → clean: no held veto spec this window
-  (spec 56's own window closed and released last night). Auto-promoted
-  none, 0 awaiting.
-- No `cut` lines this window (`cuts --since 2026-12-12`: none).
-- No `rotate` lines — `secrets.mjs audit` reads 0 events, and the log
-  is local anyway; this is a cloud run, so the check is skipped per
-  the standing note.
+  oldest 219d).** Unchanged — the depth-promotion valve ran tonight
+  (see Shipped) but rejected rather than promoted, so the one open
+  spec slot stayed empty and no Pending row moved.
+- **Promote: aged** — `sweep` → clean (no auto-promoted Held line
+  exists to release or veto). Auto-promoted none, 0 awaiting —
+  `due` confirms why: 1 open spec sits under the depth-2 cap, but
+  no Pending candidate clears the score-6-and-7d-old-or-twice-
+  re-evidenced bar yet.
+- No `cut` lines this window (`cuts --since 2026-12-14`: none).
+- No `rotate` lines — `secrets.mjs audit` reads 0 events; this is a
+  cloud run, so the check is skipped per the standing note anyway.
 - No other blocked rows beyond 55.1, no open `[needs-user-call]`
   rows, no open `loop:do` issues. `triage:needs-user` carries just
   `#875`.
 
 ## Today's intent
 
-Quota is healthy (`seven_day` 0.53, resets 2026-12-14T08:00:00Z).
-With spec 56 closed and spec 55 still Held, the next `/march` tick's
-live path is `/iterate`: the queue is topped by four score-4.5 rows —
-three MED post-finale ranking-shift notes (alone-australia S4,
-bake-off S17, selling-sunset S10, all dispatching through
-`/ship-content`) and the standing season-fill-drain row (stays
-Pending by design until the gap table reads zero). Landing 55.1 from
-a local/owner session would close spec 55 and `#875` in one paste —
-the board would then read zero open specs for the first time since
-spec 48, and depth-promotion would have room to act on the candidate
-queue the next time `/march` runs with two free slots.
+Quota is open but tight (`seven_day` 0.96, `allowed_warning`, resets
+2026-12-21T08:00:00Z) — expect another pause-and-reset cycle before
+that date, same shape as the last five. With spec 55's one chunk
+unheld, the next `/march` tick's live path is a coin flip between
+retrying `55.1` (and likely re-hitting the push rejection — see
+Needs you) and falling through to `/iterate`'s queue, topped by
+real score-5+ MED/HIGH `plan/AUDIT.md` rows once the anchor-tag
+undercount is accounted for. Landing `55.1` from a local/owner
+session, or granting the App `workflows: write`, is the single
+action that unblocks the most: it closes spec 55, frees the board's
+one spec slot for depth-promotion to actually act on the 14
+aged-out candidates, and stops the loop from rediscovering the same
+rejection on its own.
 
 ## Tuning proposals
 
-None tonight. The 2026-12-13 digest gap was the weekly quota gate
-doing its job, not a mistuned cadence — the gate opened `#886`,
-scheduled runs skipped clean through the window, and the first tick
-after reset closed it per the documented contract. The 9-vs-10 AUDIT
-undercount is the same already-filed `countRows()` anchor-tag bug
-(score 5.6, Pending) re-confirmed, not a new finding. Nothing else in
-tonight's pulse numbers suggests a knob needs retuning.
+None net-new tonight — the live pattern (quota pausing the night
+shift itself, the Held-lock's `max_age` releasing a chunk whose real
+blocker is still open) both landed as dated updates on
+already-filed `plan/CANDIDATES.md` rows (score 5.4's seventh update,
+this digest) rather than fresh candidates. Nothing else in tonight's
+pulse numbers suggests a knob needs retuning.

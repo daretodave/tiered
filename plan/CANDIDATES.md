@@ -414,6 +414,38 @@ levers (pay-per-token fallback, or a cadence/ceiling change) remain
 the only ones that would make a healthy reading the norm instead of
 a lucky week; this is the sixth update (2026-09-21, 2026-10-24,
 2026-11-13, 2026-11-16, 2026-11-27).
+**Update (digest 2026-12-19):** the 2026-11-30 "healthiest reading"
+did not hold either — five more cycles followed in the five days
+since the last digest (#887 opened 2026-12-14T08:26Z through #891
+closed 2026-12-19T10:44Z), one pause-and-reset essentially every
+calendar day, each resetting cleanly at its stated 08:00Z boundary.
+This time `night`/`/digest` itself was silenced for all five nights
+running: every scheduled run from 2026-12-15 through 2026-12-18 hit
+the quota gate's pre-flight skip (`cached seven_day utilization: 1
+(rejected)`, confirmed in each run's own log) before Claude Code
+started, so `plan/DIGEST.md` sat frozen on its 2026-12-14 snapshot
+for five days — the same "reporting mechanism silenced by the exact
+failure mode it tracks" pattern the 2026-11-27 update first noted,
+recurring at smaller scale (5 nights vs. that update's 10). `march`
+itself kept shipping through the narrow windows (19 commits in the
+five days: two finale-shift notes landed + addressed, a lock-sweep
+release, two season sweeps, a rejected depth-promotion call) —
+throughput compressed, not zeroed, consistent with every prior
+update. Tonight's window (opened by #891's 2026-12-19T10:44Z close)
+is the one that finally let this digest run — but `quota.mjs show`
+reads `seven_day utilization: 0.96` (`allowed_warning`) even inside
+this "open" window, the highest same-window reading any update on
+this candidate has recorded; the reset isn't due until
+2026-12-21T08:00:00Z, two days out. `pulse.mjs --motion` reads 4
+shipped this week against a 6.75 baseline (floor 3.38) — `ok` by the
+floor, but only 50% of baseline, the same compression signature as
+every stalled week this candidate has logged, just short of the
+floor this time. No score change — this is the seventh update
+(2026-09-21, 2026-10-24, 2026-11-13, 2026-11-16, 2026-11-27,
+2026-11-30) and the pattern is now five-plus months of evidence
+pointing at the same two unapplied levers; the governor keeps
+converting crashes into clean pauses correctly, it just cannot
+manufacture quota that was never funded for this burn rate.
 
 ### [ ] [score 5.5] content-gaps gate (Step 3b.5) needs a bug-priority carve-out
 - kind: guard
