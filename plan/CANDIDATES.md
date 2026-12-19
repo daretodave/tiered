@@ -3,7 +3,7 @@
 > Posture: **bold** (per `plan/bearings.md`).
 > Last pass: 2026-10-27 at commit 212a55dd
 > Pass count: 76
-> Last field research: 2026-12-16
+> Last field research: 2026-12-19
 
 ## Pending
 
@@ -1279,6 +1279,26 @@ sender identity; can ship before but trust signal will be weak.
 - estimated chunks: unknown until specced
 - conflicts: none known.
 - generator: research · filed 2026-12-16
+- re-evidence:
+  - 2026-12-19 · field · +0 · Crowd-sourced ranking tools show vote splits clustering near even, up to high-40s percent on each side, and users read that as noise rather than a decided order, reinforcing that near-even margins ne…
+
+### [ ] [score 6.0] Spoiler windows anchored only to original air date break for staggered releases
+- proposed: 2026-12-19 (research)
+- source signals: field (2026-12-19): Reader discussion around airing shows argues spoiler policies keyed only to a home-market air date break down once weekly drops, full-season drops and region-locked release windows exist, since reade…
+- rationale: Relevant to a site that serves airing-season spoiler protection across audiences who may be behind due to release-window or regional differences, not just a single home air date.
+- proposed scope: Spoiler-gating logic for airing seasons, extended beyond a single home air date to account for staggered or regional release timing.
+- estimated chunks: unknown until specced
+- conflicts: none known.
+- generator: research · filed 2026-12-19
+
+### [ ] [score 6.0] Visible running vote tallies bias later voters toward the early leader
+- proposed: 2026-12-19 (research)
+- source signals: field (2026-12-19): Design commentary on crowd voting features warns that showing live running totals while voting is still open anchors later voters toward whichever option already leads, and recommends holding totals…
+- rationale: A candidate pattern for any vote-pair or ranking feature that shows live counts before a window closes, worth weighing against the transparency benefit of showing totals in real time.
+- proposed scope: Vote-pair and community-ranking UI during an open voting window, before results are finalized.
+- estimated chunks: unknown until specced
+- conflicts: none known.
+- generator: research · filed 2026-12-19
 
 ## Considered (awaiting promotion)
 
