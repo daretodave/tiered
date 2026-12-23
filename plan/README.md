@@ -38,10 +38,11 @@ line goes; each line is a lock that times out:
 `- **<NN.k>** · <reason> · since: <date> · until: <date or
 condition> · max_age: 14d`, an optional `· fallback: release`):
 
-- (none)
+- 57 · auto-promoted, veto until 2026-12-24 (#896) · max_age: 1d · fallback: release
 
 ## Specs
 
 | # | Initiative | Spec | Status | Progress |
 |---|---|---|---|---|
 | 55 | CI robustness | [55-e2e-full-supabase-retry.md](55-e2e-full-supabase-retry.md) | In progress | 0/1 chunks |
+| 57 | Narrow vote margins | [57-narrow-vote-margins.md](57-narrow-vote-margins.md) | Not chunked | — |

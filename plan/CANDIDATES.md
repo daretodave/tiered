@@ -1271,17 +1271,6 @@ or similar makes the sign-up trust signal real.
 **Conflicts:** depends on S1 (custom domain) for a credible
 sender identity; can ship before but trust signal will be weak.
 
-### [ ] [score 6.0] Narrow vote margins need their own display rule
-- proposed: 2026-12-16 (research)
-- source signals: field (2026-12-16): Community ranking tools are actively unsettled on how to present a razor-thin vote margin: whether a one-vote lead should read as a close result or just a plain rank, since either choice can mislead…
-- rationale: A recurring open question on ranking platforms generally, worth a deliberate display rule for vote-pair and leaderboard margins rather than an implicit default.
-- proposed scope: Vote-pair and leaderboard UI when the margin between two ranked entries is small.
-- estimated chunks: unknown until specced
-- conflicts: none known.
-- generator: research · filed 2026-12-16
-- re-evidence:
-  - 2026-12-19 · field · +0 · Crowd-sourced ranking tools show vote splits clustering near even, up to high-40s percent on each side, and users read that as noise rather than a decided order, reinforcing that near-even margins ne…
-
 ### [ ] [score 6.0] Spoiler windows anchored only to original air date break for staggered releases
 - proposed: 2026-12-19 (research)
 - source signals: field (2026-12-19): Reader discussion around airing shows argues spoiler policies keyed only to a home-market air date break down once weekly drops, full-season drops and region-locked release windows exist, since reade…
@@ -2416,6 +2405,11 @@ do not re-score it independently — track #06.
 
 <!-- Same format with **Promoted in:** <oversight commit hash>
      and **Build-plan row:** <link to row in plan/README.md> -->
+
+### [promoted 2026-12-23 → spec 57] [score 6.0] Narrow vote margins need their own display rule
+- promoted: 2026-12-23, auto (expand pass depth-promotion), veto #896
+
+**Build-plan row:** Spec 57 — A display rule for narrow vote margins (`plan/README.md`)
 
 ### [promoted 2026-12-11 → spec 56] [score 6.0] Low-vote items need confidence-based ranking, not raw tallies
 - promoted: 2026-12-11, auto (expand pass depth-promotion), veto #883
