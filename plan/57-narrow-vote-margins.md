@@ -103,13 +103,6 @@ a chunk-time call, not invented here.
 
 ## Acceptance
 
-- **A1** A community-rank row whose approval % sits within the
-  specced threshold of the row directly above it (both rows
-  carrying real vote data) renders a visible, textual near-tie
-  indicator that a reader can see without hovering.
-- **A2** Rows outside the threshold, and rows without decisive vote
-  data, render exactly as they do today (no regression to the
-  existing bar/pct/trend layout).
 - **A3** The vote-pair result surfaces an equivalent near-tie
   signal, in its own terms (A1's threshold is a percentage-point
   gap; A3's is a `raw_count`-vs-voter-count rule — see Design),
@@ -129,9 +122,7 @@ a chunk-time call, not invented here.
 
 ## Chunks
 
-Measure: 3 open · 0 closed · next A4
+Measure: 1 open · 2 closed · next A4
 
-- [ ] **57.1** Near-tie label for adjacent `CommunityRankList` rows
-  · M · closes A1, A2 · needs —
 - [ ] **57.2** Near-tie qualifier for the `VotePair` result · S ·
   closes A3 · needs —
