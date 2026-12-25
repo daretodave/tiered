@@ -627,13 +627,17 @@ export default async function SeasonPage({
   // mount fetch resolved. read_vote's aggregate is session-
   // independent (see the RPC's own contract comment), so a null
   // sessionId still returns the true voter_count for SSR.
-  const initialVoteCount = await readVote({
+  // Spec 57.2: the near-tie judgment needs the same SSR seed
+  // `initialVoteCount` already gets (critique pass-106) — without
+  // it, a season already past the near-tie threshold would show no
+  // label until the client mount fetch resolves.
+  const initialVoteResult = await readVote({
     sessionId: null,
     targetType: 'season',
     targetId: seasonTargetId,
-  })
-    .then((r) => r.voterCount)
-    .catch(() => 0)
+  }).catch(() => ({ value: 0, count: 0, rawCount: 0, voterCount: 0 }))
+  const initialVoteCount = initialVoteResult.voterCount
+  const initialVoteRawCount = initialVoteResult.rawCount
   const { prev, next } = adjacentByCanon(show, seasons, season)
   const { rows: appearsIn, hasCrossRef: appearsInHasCrossRef } = appearsInRowsFor(
     show,
@@ -714,6 +718,7 @@ export default async function SeasonPage({
               voteSlot={
                 <VotePair
                   initialCount={initialVoteCount}
+                  initialRawCount={initialVoteRawCount}
                   targetType="season"
                   targetId={seasonTargetId}
                   subject={`${show.name} ${season.title}`}

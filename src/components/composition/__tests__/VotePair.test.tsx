@@ -24,6 +24,7 @@ type VoteBody = {
   ok: boolean
   value: number
   count: number
+  rawCount?: number
   signedIn?: boolean
 }
 
@@ -621,6 +622,55 @@ describe('<VotePair>', () => {
       expect(screen.getByTestId('vote-up').getAttribute('aria-label')).toBe(
         'Remove your up vote on Jersey Shore Season 1',
       )
+    })
+  })
+
+  // Spec 57.2: a near-tie qualifier beside the voter-count display,
+  // judged on rawCount (the unweighted net) vs. count (distinct
+  // voters) — never rendered as a number itself (Contracts).
+  describe('near-tie qualifier (spec 57.2)', () => {
+    it('shows no label before the mount read-back resolves, even with a near-tie initial seed', () => {
+      render(
+        <VotePair
+          initialCount={10}
+          initialRawCount={1}
+          targetType="season"
+          targetId="survivor:20"
+        />,
+      )
+      expect(screen.queryByTestId('vote-neartie')).toBeNull()
+    })
+
+    it('shows "near tie" once hydrated when the net is within the ratio of the voter count', async () => {
+      getBody = { ok: true, value: 0, count: 10, rawCount: 1 }
+      render(<VotePair initialCount={0} targetType="season" targetId="survivor:20" />)
+      await flushAsync()
+      expect(screen.getByTestId('vote-neartie').textContent).toBe('near tie')
+    })
+
+    it('shows no label when the split is lopsided, however many voters', async () => {
+      getBody = { ok: true, value: 0, count: 10, rawCount: 8 }
+      render(<VotePair initialCount={0} targetType="season" targetId="survivor:20" />)
+      await flushAsync()
+      expect(screen.queryByTestId('vote-neartie')).toBeNull()
+    })
+
+    it('shows no label when the voter count is below the floor, even dead even', async () => {
+      getBody = { ok: true, value: 0, count: 2, rawCount: 0 }
+      render(<VotePair initialCount={0} targetType="season" targetId="survivor:20" />)
+      await flushAsync()
+      expect(screen.queryByTestId('vote-neartie')).toBeNull()
+    })
+
+    it('updates the near-tie label after a reconcile moves the net back toward even', async () => {
+      getBody = { ok: true, value: 0, count: 10, rawCount: 8 }
+      postBody = { ok: true, value: -1, count: 11, rawCount: 1 }
+      render(<VotePair initialCount={0} targetType="season" targetId="survivor:20" />)
+      await flushAsync()
+      expect(screen.queryByTestId('vote-neartie')).toBeNull()
+      fireEvent.click(screen.getByTestId('vote-down'))
+      await flushAsync()
+      expect(screen.getByTestId('vote-neartie').textContent).toBe('near tie')
     })
   })
 })

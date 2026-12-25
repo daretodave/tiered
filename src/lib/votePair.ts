@@ -27,6 +27,12 @@ export type VotePairState = {
   phase: VotePhase
   value: VoteValue
   count: number
+  // The unweighted up-minus-down net (`raw_count` from the RPC/API
+  // contract — SUM(value) over every voter on the target). Never
+  // rendered as a number (spec 57, Contracts: the pass-34 voter-
+  // count display convention stays); read only by `isNearTie` to
+  // judge how close the split is.
+  rawCount: number
   lockedUntil: number | null
   flash: VoteSentiment
   // True once the viewer has clicked. Gates `hydrate`: a vote
@@ -37,14 +43,41 @@ export type VotePairState = {
 
 export const LOCK_MS = 800
 
+// Spec 57.2: below this many distinct voters the signal is too
+// thin to call either way — same shape as `MOVER_VOTE_FLOOR`
+// (`src/lib/community/live.ts`), which hides a trend pill below
+// 5 ballots rather than show a noisy one. Kept as its own constant
+// (not a shared import) since `votePair.ts` is a generic primitive
+// used for both season and comment votes and has no dependency on
+// the community/canon module.
+export const NEAR_TIE_VOTER_FLOOR = 5
+
+// Spec 57.2: at or past the floor, the up/down split is a near tie
+// when the net lean is within 20% of the voter count either way —
+// `|rawCount| / count` is exactly `p(up) - p(down)` for a two-way
+// split, so 0.2 means tighter than a 60/40 split. Deliberately a
+// looser bound than `CommunityRankList`'s 2 percentage points
+// (spec 57.1): that threshold compares two different seasons'
+// independent approval shares, while this one compares the two
+// sides of the same binary vote, and a 60/40 split is already a
+// clear lean for a two-outcome question.
+export const NEAR_TIE_RATIO = 0.2
+
+export function isNearTie(count: number, rawCount: number): boolean {
+  if (count < NEAR_TIE_VOTER_FLOOR) return false
+  return Math.abs(rawCount) / count <= NEAR_TIE_RATIO
+}
+
 export function initialState(args: {
   initialCount: number
+  initialRawCount?: number
   initialValue?: VoteValue
 }): VotePairState {
   return {
     phase: 'idle',
     value: args.initialValue ?? 0,
     count: args.initialCount,
+    rawCount: args.initialRawCount ?? 0,
     lockedUntil: null,
     flash: null,
     userActed: false,
@@ -54,8 +87,8 @@ export function initialState(args: {
 type Action =
   | { type: 'click'; direction: 'up' | 'down'; now: number }
   | { type: 'tick'; now: number }
-  | { type: 'hydrate'; value: VoteValue; count: number }
-  | { type: 'reconcile'; value: VoteValue; count: number }
+  | { type: 'hydrate'; value: VoteValue; count: number; rawCount: number }
+  | { type: 'reconcile'; value: VoteValue; count: number; rawCount: number }
 
 function isLocked(s: VotePairState, now: number): boolean {
   return s.phase === 'locked' && (s.lockedUntil ?? 0) > now
@@ -73,16 +106,36 @@ export function reduce(s: VotePairState, action: Action): VotePairState {
     // Stale-fetch guard: once the viewer has voted, the mount
     // snapshot is behind the optimistic state — drop it.
     if (s.userActed) return s
-    if (s.value === action.value && s.count === action.count) return s
-    return { ...s, value: action.value, count: action.count }
+    if (
+      s.value === action.value &&
+      s.count === action.count &&
+      s.rawCount === action.rawCount
+    )
+      return s
+    return {
+      ...s,
+      value: action.value,
+      count: action.count,
+      rawCount: action.rawCount,
+    }
   }
 
   if (action.type === 'reconcile') {
     // Server truth wins after a write. Leave phase/lock/flash
     // alone so the in-flight flash + lock window still play out;
     // the subsequent `tick` clears them.
-    if (s.value === action.value && s.count === action.count) return s
-    return { ...s, value: action.value, count: action.count }
+    if (
+      s.value === action.value &&
+      s.count === action.count &&
+      s.rawCount === action.rawCount
+    )
+      return s
+    return {
+      ...s,
+      value: action.value,
+      count: action.count,
+      rawCount: action.rawCount,
+    }
   }
 
   if (isLocked(s, action.now)) return s
@@ -96,10 +149,15 @@ export function reduce(s: VotePairState, action: Action): VotePairState {
   const wasVoter = s.value !== 0 ? 1 : 0
   const isVoter = newValue !== 0 ? 1 : 0
   const newCount = Math.max(0, s.count + (isVoter - wasVoter))
+  // raw_count is SUM(value) over every voter: this voter's own
+  // contribution moves from the old value to the new one, so the
+  // sum shifts by exactly that difference regardless of presence.
+  const newRawCount = s.rawCount + (newValue - s.value)
   return {
     phase: 'locked',
     value: newValue,
     count: newCount,
+    rawCount: newRawCount,
     lockedUntil: action.now + LOCK_MS,
     flash: action.direction,
     userActed: true,

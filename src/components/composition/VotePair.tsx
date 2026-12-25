@@ -3,6 +3,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import {
   initialState,
+  isNearTie,
   nextValue,
   reduce,
   type VotePairState,
@@ -26,6 +27,11 @@ function formatVoterCount(count: number): string {
 
 type VotePairProps = {
   initialCount?: number
+  // Spec 57.2: seeds the near-tie judgment the same way
+  // `initialCount` seeds the voter-count display (critique
+  // pass-106) — without it, a season already past the near-tie
+  // threshold would show no label until the mount fetch resolves.
+  initialRawCount?: number
   targetType: 'season' | 'comment'
   targetId: string
   label?: string
@@ -56,8 +62,8 @@ type VotePairProps = {
 type Action =
   | { type: 'click'; direction: 'up' | 'down'; now: number }
   | { type: 'tick'; now: number }
-  | { type: 'hydrate'; value: VoteValue; count: number }
-  | { type: 'reconcile'; value: VoteValue; count: number }
+  | { type: 'hydrate'; value: VoteValue; count: number; rawCount: number }
+  | { type: 'reconcile'; value: VoteValue; count: number; rawCount: number }
 
 function reducer(state: VotePairState, action: Action): VotePairState {
   return reduce(state, action)
@@ -83,6 +89,7 @@ function reducer(state: VotePairState, action: Action): VotePairState {
  */
 export function VotePair({
   initialCount = 0,
+  initialRawCount = 0,
   targetType,
   targetId,
   label = 'votes so far',
@@ -91,7 +98,11 @@ export function VotePair({
   subject,
   initialSignedIn,
 }: VotePairProps) {
-  const [state, dispatch] = useReducer(reducer, { initialCount }, initialState)
+  const [state, dispatch] = useReducer(
+    reducer,
+    { initialCount, initialRawCount },
+    initialState,
+  )
   const reduced = useRef(false)
   // Until the mount read-back resolves (or the viewer acts), the
   // number is a placeholder, not the true net. `hydrated` gates a
@@ -130,7 +141,13 @@ export function VotePair({
       .then(
         (
           json:
-            | { ok?: boolean; value?: unknown; count?: unknown; signedIn?: unknown }
+            | {
+                ok?: boolean
+                value?: unknown
+                count?: unknown
+                rawCount?: unknown
+                signedIn?: unknown
+              }
             | null,
         ) => {
           if (cancelled || !json || json.ok !== true) return
@@ -138,6 +155,7 @@ export function VotePair({
             type: 'hydrate',
             value: asVoteValue(json.value),
             count: Number(json.count) || 0,
+            rawCount: Number(json.rawCount) || 0,
           })
           setHydrated(true)
           setSignedIn(json.signedIn === true)
@@ -167,14 +185,19 @@ export function VotePair({
       body: JSON.stringify({ targetType, targetId, value: sent }),
     })
       .then((res) => (res.ok ? res.json() : null))
-      .then((json: { ok?: boolean; value?: unknown; count?: unknown } | null) => {
-        if (!json || json.ok !== true) return
-        dispatch({
-          type: 'reconcile',
-          value: asVoteValue(json.value),
-          count: Number(json.count) || 0,
-        })
-      })
+      .then(
+        (
+          json: { ok?: boolean; value?: unknown; count?: unknown; rawCount?: unknown } | null,
+        ) => {
+          if (!json || json.ok !== true) return
+          dispatch({
+            type: 'reconcile',
+            value: asVoteValue(json.value),
+            count: Number(json.count) || 0,
+            rawCount: Number(json.rawCount) || 0,
+          })
+        },
+      )
       .catch(() => {
         /* Optimistic-only path — the flash already ran. */
       })
@@ -231,6 +254,13 @@ export function VotePair({
   // zero-state swap — the aria-labels describe the vote *action*
   // ("Vote on votes so far"), not the current tally's wording.
   const ariaSubject = subject ?? label
+
+  // Spec 57.2: near-tie qualifier, gated on `hydrated` the same way
+  // the count itself is — before the mount read-back resolves,
+  // `rawCount` is only the (possibly stale) `initialRawCount` seed,
+  // not confirmed server truth, so no label shows rather than show
+  // one that might flip a beat later.
+  const nearTie = hydrated && isNearTie(state.count, state.rawCount)
 
   // State pill copy (#160): surfaces for every signed-in member
   // and *describes the current state* of their vote (haven't
@@ -329,6 +359,11 @@ export function VotePair({
           {formatVoterCount(state.count)}
         </span>
         <span className="vote-label">{displayLabel}</span>
+        {nearTie ? (
+          <span className="vote-neartie" data-testid="vote-neartie">
+            near tie
+          </span>
+        ) : null}
       </div>
       <button
         type="button"

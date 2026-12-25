@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { LOCK_MS, initialState, isDisabled, nextValue, reduce } from '../votePair'
+import {
+  LOCK_MS,
+  NEAR_TIE_RATIO,
+  NEAR_TIE_VOTER_FLOOR,
+  initialState,
+  isDisabled,
+  isNearTie,
+  nextValue,
+  reduce,
+} from '../votePair'
 
 describe('votePair.initialState', () => {
   it('starts idle with the given count and value 0 by default', () => {
@@ -17,10 +26,16 @@ describe('votePair.initialState', () => {
       phase: 'idle',
       value: -1,
       count: 3,
+      rawCount: 0,
       lockedUntil: null,
       flash: null,
       userActed: false,
     })
+  })
+
+  it('honors an explicit initialRawCount', () => {
+    const s = initialState({ initialCount: 5, initialRawCount: 3 })
+    expect(s.rawCount).toBe(3)
   })
 })
 
@@ -132,9 +147,11 @@ describe('votePair.reduce — hydrate (mount read-back)', () => {
       type: 'hydrate',
       value: 1,
       count: 7,
+      rawCount: 7,
     })
     expect(s.value).toBe(1)
     expect(s.count).toBe(7)
+    expect(s.rawCount).toBe(7)
     expect(s.userActed).toBe(false)
   })
 
@@ -145,13 +162,13 @@ describe('votePair.reduce — hydrate (mount read-back)', () => {
       now: 100,
     })
     expect(clicked.userActed).toBe(true)
-    const after = reduce(clicked, { type: 'hydrate', value: -1, count: 99 })
+    const after = reduce(clicked, { type: 'hydrate', value: -1, count: 99, rawCount: -99 })
     expect(after).toBe(clicked)
   })
 
   it('returns the same state reference when the snapshot matches', () => {
-    const s = initialState({ initialCount: 5, initialValue: 1 })
-    expect(reduce(s, { type: 'hydrate', value: 1, count: 5 })).toBe(s)
+    const s = initialState({ initialCount: 5, initialValue: 1, initialRawCount: 5 })
+    expect(reduce(s, { type: 'hydrate', value: 1, count: 5, rawCount: 5 })).toBe(s)
   })
 })
 
@@ -164,9 +181,10 @@ describe('votePair.reduce — reconcile (post-write server truth)', () => {
     })
     // Optimistic voter count was 1; server says the target has
     // 4 distinct voters.
-    const reconciled = reduce(clicked, { type: 'reconcile', value: 1, count: 4 })
+    const reconciled = reduce(clicked, { type: 'reconcile', value: 1, count: 4, rawCount: 2 })
     expect(reconciled.value).toBe(1)
     expect(reconciled.count).toBe(4)
+    expect(reconciled.rawCount).toBe(2)
     expect(reconciled.phase).toBe('locked')
     expect(reconciled.flash).toBe('up')
   })
@@ -263,7 +281,7 @@ describe('votePair.reduce — click (down/swap lock + userActed symmetry)', () =
 describe('votePair.reduce — hydrate (count-only / value-only deltas)', () => {
   it('applies a server snapshot that differs only in count', () => {
     const s = initialState({ initialCount: 5, initialValue: 1 })
-    const after = reduce(s, { type: 'hydrate', value: 1, count: 9 })
+    const after = reduce(s, { type: 'hydrate', value: 1, count: 9, rawCount: 0 })
     expect(after).not.toBe(s)
     expect(after.value).toBe(1)
     expect(after.count).toBe(9)
@@ -276,6 +294,7 @@ describe('votePair.reduce — hydrate (count-only / value-only deltas)', () => {
       type: 'hydrate',
       value: -1,
       count: 3,
+      rawCount: -3,
     })
     expect(after.value).toBe(-1)
     expect(after.count).toBe(3)
@@ -290,18 +309,87 @@ describe('votePair.reduce — reconcile (short-circuit + idle path)', () => {
       direction: 'up',
       now: 100,
     })
-    // clicked is value 1 / count 1 — server agrees exactly.
-    expect(reduce(clicked, { type: 'reconcile', value: 1, count: 1 })).toBe(clicked)
+    // clicked is value 1 / count 1 / rawCount 1 — server agrees exactly.
+    expect(reduce(clicked, { type: 'reconcile', value: 1, count: 1, rawCount: 1 })).toBe(clicked)
   })
 
   it('snaps an idle (no in-flight write) state to server truth without inventing a lock', () => {
     const idle = initialState({ initialCount: 2 })
-    const reconciled = reduce(idle, { type: 'reconcile', value: -1, count: 7 })
+    const reconciled = reduce(idle, { type: 'reconcile', value: -1, count: 7, rawCount: -5 })
     expect(reconciled.value).toBe(-1)
     expect(reconciled.count).toBe(7)
+    expect(reconciled.rawCount).toBe(-5)
     expect(reconciled.phase).toBe('idle')
     expect(reconciled.lockedUntil).toBeNull()
     expect(reconciled.flash).toBeNull()
+  })
+})
+
+describe('votePair.reduce — click updates rawCount optimistically', () => {
+  it('a fresh up click moves rawCount by +1 (new voter, net +1)', () => {
+    const s = reduce(initialState({ initialCount: 0, initialRawCount: 0 }), {
+      type: 'click',
+      direction: 'up',
+      now: 100,
+    })
+    expect(s.rawCount).toBe(1)
+  })
+
+  it('a fresh down click moves rawCount by -1', () => {
+    const s = reduce(initialState({ initialCount: 0, initialRawCount: 0 }), {
+      type: 'click',
+      direction: 'down',
+      now: 100,
+    })
+    expect(s.rawCount).toBe(-1)
+  })
+
+  it('a retract (re-click same direction) moves rawCount back by the vote value', () => {
+    const after = reduce(
+      initialState({ initialCount: 10, initialValue: 1, initialRawCount: 4 }),
+      { type: 'click', direction: 'up', now: 100 },
+    )
+    expect(after.value).toBe(0)
+    expect(after.rawCount).toBe(3)
+  })
+
+  it('a swap (up to down) moves rawCount by -2 (loses the up, gains the down)', () => {
+    const after = reduce(
+      initialState({ initialCount: 10, initialValue: 1, initialRawCount: 4 }),
+      { type: 'click', direction: 'down', now: 100 },
+    )
+    expect(after.value).toBe(-1)
+    expect(after.rawCount).toBe(2)
+  })
+})
+
+describe('votePair.isNearTie', () => {
+  it('is false below NEAR_TIE_VOTER_FLOOR regardless of how even the split is', () => {
+    expect(isNearTie(NEAR_TIE_VOTER_FLOOR - 1, 0)).toBe(false)
+  })
+
+  it('is true at the floor with a dead-even split', () => {
+    expect(isNearTie(NEAR_TIE_VOTER_FLOOR, 0)).toBe(true)
+  })
+
+  it('is true right at the NEAR_TIE_RATIO boundary', () => {
+    const count = 10
+    const rawCount = count * NEAR_TIE_RATIO
+    expect(isNearTie(count, rawCount)).toBe(true)
+  })
+
+  it('is false just past the NEAR_TIE_RATIO boundary', () => {
+    const count = 10
+    const rawCount = count * NEAR_TIE_RATIO + 1
+    expect(isNearTie(count, rawCount)).toBe(false)
+  })
+
+  it('treats a lopsided split (large count, large net) as decisive, not a near tie', () => {
+    expect(isNearTie(300, 280)).toBe(false)
+  })
+
+  it('is symmetric in the sign of rawCount', () => {
+    expect(isNearTie(20, 2)).toBe(isNearTie(20, -2))
   })
 })
 
