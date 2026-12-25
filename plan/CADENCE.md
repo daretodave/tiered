@@ -11,7 +11,7 @@
 
 | clock | cadence | last run | state |
 |---|---|---|---|
-| season-sweep | 7 days | 2026-12-18 | next due 2026-12-25 |
+| season-sweep | 7 days | 2026-12-25 | next due 2027-01-01 |
 | show-add | 14 days from drain-completed | n/a | LOCKED until the gap table reads zero |
 
 **Show-add arming rule.** A new show may be added only when the
@@ -23,6 +23,94 @@ drain-completed date — the next 14-day window measures from
 that.
 
 ## Season gap table
+
+**Twenty-fourth full weekly sweep, 2026-12-25 tick (cloud march; 7 days since
+the clock's own last-stamped 2026-12-18 — 6 `scout` batches, ≤12 shows each,
+covered all 68 catalogued shows, cross-grepped against the filesystem —
+clean, every frontmatter `seasons:` count equals its filed-season-file count,
+zero mismatches across all 68 shows).**
+
+**No new gap-table rows.** Every renewal/premiere signal this pass's scout
+batches surfaced resolves to an already-starred row or a well-known
+reconfirmed non-gap — no new show cleared the confirmed-renewal bar this
+week.
+
+**Table-count correction (narrative only, no row changed).** Last week's
+sweep text read "30 shows / 34 gap-slots," but the literal table below has
+always held 31 rows totalling 35 gap-slots (`american-ninja-warrior` 2*,
+`big-brother` 2*, `traitors` 3*, 28 others at 1* each) — a one-off drift
+between the running narrative count and the table itself, not a content
+error. This pass's own count is taken directly off the table
+programmatically; going forward, treat the table as the only source of
+truth for the running count.
+
+**Enrichment only, no table-shape change.** `american-idol` — Season 25
+now has a dated premiere (2027-02-08, ABC, 25th-anniversary special airs
+2027-02-01) and a confirmed renewal (2026-11-06); already starred
+`24/25 | 1*`. `summer-house` — Season 11's premiere is now dated
+(2027-02-15, Bravo/Peacock, cast and trailer revealed 2026-12-21); already
+starred `10/11 | 1*`. `traitors-uk` — Series 5's 2027-01-01 BBC
+One/iPlayer premiere reconfirmed by a second batch of sources (Claudia
+Winkleman returning); already starred `4/5 | 1*`. `dragrace` — Season 19's
+2027-01-08 MTV premiere reconfirmed with the full cast now unveiled;
+already starred `18/19 | 1*`. `rhonj` — Season 15's 2027-01-19 premiere
+reconfirmed unchanged a third straight sweep; already starred `14/15 | 1*`.
+`bachelor` — Season 30's 2027-03-21 premiere reconfirmed with lead Sam
+Hartman now named; already starred `29/30 | 1*`. `married-at-first-sight-
+australia` — Season 14 now has a dated premiere (2027-02-01, Nine/9Now,
+new relationship expert Marryam Chehelnabi); already starred `13/14 | 1*`.
+`masked-singer` — Season 15's tentative 2027-01-06 Fox premiere
+reconfirmed by trade press (still no official Fox press release);
+already starred `14/15 | 1*`. `traitors` [US] — Season 6's 2027-01-14
+Peacock premiere (two-episode debut, cast revealed) reconfirmed; already
+starred `5/8 | 3*`. `survivor-australia` — the "Rivals" edition's
+2027-01-11 Network 10 premiere reconfirmed unchanged; already the next
+season on the starred `12/13 | 1*` row (absolute-numbering convention
+holds: Wikipedia's "Season 13"/"Season 14" are this catalog's already-
+filed seasons 11/"Australia V The World" and 12/"Redemption" — no gap).
+`below-deck-mediterranean` — a Summer House S11 crossover tease
+reconfirmed Season 12 is coming, still no date; already starred
+`11/12 | 1*`.
+
+**Reconfirmed non-gaps, not reopened (same resolved patterns as prior
+sweeps, plus two new weak/conflicting signals this pass).** `bachelorette`
+Season 22 remains pulled-from-air limbo (ABC pulled it 2026-03-19 over a
+resurfaced domestic-violence video involving lead Taylor Frankie Paul; no
+reschedule or cancellation statement since). `rhom` — one new report
+(Dec 2026) says Bravo renewed for Season 8 but production has
+stalled/paused with no filming or premiere date; this conflicts with the
+2026-02 reporting that closed the prior star (indefinite pause, no Season
+8 moving forward) — too weak and contradictory to action either way; no
+star added, `status: hiatus` stands. `below-deck` — Season 13 is
+currently airing (premiered 2026-10-12, weekly Mondays); no confirmed
+finale date found, only an episode-cadence estimate (early/mid January
+2027) — not calendared, needs a primary-source date first. `southern-
+charm` — Season 12 is currently airing (premiered 2026-11-12); no
+confirmed finale date, estimate only — not calendared. `americas-next-
+top-model`, `below-deck-adventure`, `americas-got-talent`,
+`so-you-think-you-can-dance`, `the-apprentice`, `too-hot-to-handle`,
+`queer-eye`, `jersey-shore`, `alone-frozen`, `alone-the-skills-challenge` —
+all reconfirmed non-gaps (tease-only, no primary source, or confirmed
+series-ended with no revival), same as prior sweeps.
+
+**Two metadata-hygiene notes for the next drain tick, not actioned here
+(out of this sweep's scope — the gap table and calendar, not frontmatter
+correction).** `dragrace-uk` — BBC's exit of the franchise to WOW
+Presents Plus after Series 8 is now corroborated by a second source; the
+show's `network: "BBC Three"` field will need updating once a Series 9
+platform is confirmed. `the-challenge` — Season 42 "Cutthroat" moved the
+show off MTV to a Paramount+-exclusive release; the show's
+`network: "MTV"` field is now stale. Neither changes the gap table — flag
+for whichever drain tick next touches either show.
+
+**The-circle Season 8 finale (aired 2026-12-18) — already handled.** The
+phase-39 finale gate's idempotency check confirmed this tick
+(`finale-gate.mjs` reported "0 due"): the post-finale shift-note row was
+already filed in `plan/AUDIT.md` on 2026-12-19 and remains Pending. No
+new action.
+
+**Cross-grep: clean.** Every one of the 68 shows' frontmatter `seasons:`
+count still matches its filed-season-file count exactly — no mismatches.
 
 **Twenty-third full weekly sweep, 2026-12-18 tick (cloud march; 7 days since
 the clock's own last-stamped 2026-12-11 — 6 `scout` batches, ≤12 shows each,
