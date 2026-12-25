@@ -261,4 +261,68 @@ describe('<CommunityRankList>', () => {
     const base = css.slice(0, css.indexOf('@media'))
     expect(base).toMatch(/\.col-pct-note\s*{[^}]*display:\s*block/)
   })
+
+  // Spec 57.1 (A1/A2): near-tie label on adjacent rows with real
+  // vote data, within the 2-percentage-point threshold.
+  describe('near-tie label', () => {
+    it('marks the lower-ranked row of a narrow pair as a near-tie, not the row above it (A1)', () => {
+      const entries = [
+        row(1, 20, 'Heroes vs. Villains', { approval: 0.51, voteCount: 400 }),
+        row(2, 1, 'Borneo', { approval: 0.49, voteCount: 380 }),
+      ]
+      const { container } = render(
+        <CommunityRankList entries={entries} showSlug="survivor" source="votes" />,
+      )
+      const rows = screen.getAllByTestId('community-rank-row')
+      expect(rows[0]?.querySelector('.cp-clr-neartie')).toBeNull()
+      expect(rows[1]?.querySelector('.cp-clr-neartie')).not.toBeNull()
+      expect(rows[1]?.querySelector('.cp-clr-neartie')).toHaveTextContent(
+        'near tie',
+      )
+      expect(container.querySelectorAll('.cp-clr-neartie')).toHaveLength(1)
+    })
+
+    it('does not flag a pair with a wide approval gap (A2)', () => {
+      const entries = [
+        row(1, 20, 'Heroes vs. Villains', { approval: 0.9, voteCount: 400 }),
+        row(2, 1, 'Borneo', { approval: 0.4, voteCount: 380 }),
+      ]
+      const { container } = render(
+        <CommunityRankList entries={entries} showSlug="survivor" source="votes" />,
+      )
+      expect(container.querySelector('.cp-clr-neartie')).toBeNull()
+    })
+
+    it('never flags a canon-order row without real vote data, even when numerically close to its neighbor (A2)', () => {
+      const entries = [
+        row(1, 20, 'Heroes vs. Villains', { approval: 0.51, voteCount: 0 }),
+        row(2, 1, 'Borneo', { approval: 0.49, voteCount: 0 }),
+      ]
+      const { container } = render(
+        <CommunityRankList entries={entries} showSlug="survivor" source="canon" />,
+      )
+      expect(container.querySelector('.cp-clr-neartie')).toBeNull()
+    })
+
+    it('never flags the first row, since there is no row above it to compare against (A2)', () => {
+      const entries = [
+        row(1, 20, 'Heroes vs. Villains', { approval: 0.5, voteCount: 400 }),
+      ]
+      const { container } = render(
+        <CommunityRankList entries={entries} showSlug="survivor" source="votes" />,
+      )
+      expect(container.querySelector('.cp-clr-neartie')).toBeNull()
+    })
+
+    it('does not flag a pair where only the lower row has real vote data (A2)', () => {
+      const entries = [
+        row(1, 20, 'Heroes vs. Villains', { approval: null, voteCount: 0 }),
+        row(2, 1, 'Borneo', { approval: 0.0, voteCount: 380 }),
+      ]
+      const { container } = render(
+        <CommunityRankList entries={entries} showSlug="survivor" source="votes" />,
+      )
+      expect(container.querySelector('.cp-clr-neartie')).toBeNull()
+    })
+  })
 })

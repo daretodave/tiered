@@ -21,6 +21,33 @@ function hasVoteData(entry: CommunityRankRow): boolean {
   return entry.voteCount > 0 && entry.approval != null
 }
 
+// Spec 57.1: a row within 2 percentage points of the row directly
+// above it (both carrying real vote data) reads as a coin-flip, not
+// a decided order. 2pp sits inside the sampling noise typical of a
+// week's worth of votes on a mid-size season — tight enough that a
+// true blowout never gets flagged, loose enough to catch the 51/49
+// case the spec calls out. Compared on the already-rounded whole-
+// percent values each row displays (not the raw 0..1 fraction) —
+// that's what the reader actually sees on screen, and it sidesteps
+// float noise at the boundary (0.51 - 0.49 !== 0.02 in JS).
+const NEAR_TIE_THRESHOLD_PCT = 2
+
+function pctOf(entry: CommunityRankRow): number {
+  return entry.approval == null ? 0 : Math.round(entry.approval * 100)
+}
+
+// A row is a near-tie only against the row immediately above it in
+// rank order, only when both rows have real vote data, and never
+// for the first row (nothing sits above it to compare against).
+function isNearTie(
+  entry: CommunityRankRow,
+  previous: CommunityRankRow | null,
+): boolean {
+  if (previous == null) return false
+  if (!hasVoteData(entry) || !hasVoteData(previous)) return false
+  return Math.abs(pctOf(entry) - pctOf(previous)) <= NEAR_TIE_THRESHOLD_PCT
+}
+
 export function CommunityRankList({
   entries,
   showSlug,
@@ -67,15 +94,16 @@ export function CommunityRankList({
         <span className="col-r">Votes</span>
       </div>
       <div className="cp-cl-rows" data-testid="community-rank-rows">
-        {entries.map((entry) => {
+        {entries.map((entry, index) => {
           const voted = hasVoteData(entry)
+          const previous = index > 0 ? (entries[index - 1] ?? null) : null
+          const nearTie = isNearTie(entry, previous)
           // A season with zero decisive votes has a defined approval
           // (0%) and vote count (0) — the same honest-zero convention
           // VotePair uses ("0 votes so far"). Only the trend column has
           // no zero-vote analog (no baseline delta is computable), so
           // it alone keeps the em-dash placeholder (critique pass-117/118).
-          const pct =
-            entry.approval == null ? 0 : Math.round(entry.approval * 100)
+          const pct = pctOf(entry)
           return (
             <a
               key={entry.season.number}
@@ -105,6 +133,9 @@ export function CommunityRankList({
                 }
               >
                 {pct}%
+                {nearTie ? (
+                  <span className="cp-clr-neartie">near tie</span>
+                ) : null}
               </div>
               {entry.trend != null &&
               entry.trend !== 0 &&

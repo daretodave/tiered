@@ -933,6 +933,17 @@
   letter-spacing: -0.01em;
   text-align: right;
 }
+/* spec 57: a row within NEAR_TIE_THRESHOLD of the row above it gets
+   a quiet mono label stacked under its own %, same placement idiom
+   as .col-pct-note — no new iconography, text only. */
+.cp-clr-neartie {
+  display: block;
+  margin-top: 3px;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--ink-55);
+}
 .cp-clr-trend {
   display: inline-flex;
   align-items: center;
