@@ -250,18 +250,18 @@ community_rank_hint: rank=28 delta=0 sentiment=hold
 
 Season twenty-nine is the format's boldest subtraction. NBC cut the panel to three for the first time and filled it only with coaches who had already won: John Legend, Adam Levine, and Kelly Clarkson back for the first time since Blake Shelton's farewell. The idea has real appeal, and a Super Steal and the show's first commentator gave the early rounds some novelty. But the run is roughly half a normal order, and with the semifinal and finale prerecorded, the season never gets the live-vote stretch that gives the format its closing pressure. Twenty-eighth slot, ahead of the full-pandemic floor.
 
+## 30. Season 30 — The Thirtieth
+
+tag: A bold format reset that paid off commercially and mostly on craft — ahead of the pandemic floor it edges past.
+slot_argument: A structural overhaul is a bigger swing than most mid-pack seasons attempt, and this one landed on audience reach and one standout panel addition. A split coaching reaction keeps it out of the upper tier. Twenty-ninth slot.
+community_rank_hint: rank=29 delta=0 sentiment=hold
+
+Season thirty clears the placeholder reasoning that once held this slot. A structural overhaul this size is a bigger swing than most mid-run cycles attempt, and it landed where the canon actually rewards it: real reach for the show and a strong addition at the panel. A mixed reaction to the other new seat is the one thing keeping the result out of the format's upper half. The pandemic-constrained cycle it once trailed behind is now the one it leads, on confirmed strength rather than a placeholder's promise.
+
 ## 19. Season 19 — The Bubble
 
 tag: Full COVID production — the format under its most sustained constraint.
-slot_argument: First cycle produced entirely under pandemic protocols. Every format element ran under constraint the show wasn't designed for. The coaching panel was capable; the conditions were not. Twenty-ninth slot, the floor among completed seasons.
-community_rank_hint: rank=29 delta=0 sentiment=hold
-
-Season nineteen carried the full weight of pandemic production from its first episode — blind auditions, battles, and live shows all running under COVID protocols, with the staging, audience, and competitive atmosphere shaped by what wasn't possible. Gwen Stefani, John Legend, Blake Shelton, and Kelly Clarkson made the coaching dynamic work within those limits, and the season is watchable as a result. But the format is built around live performance energy that the production conditions suppressed throughout. A season defined more by its circumstances than its content. Twenty-ninth slot, the floor among completed seasons.
-
-## 30. Season 30 — The Thirtieth
-
-tag: Two debuts, a new Cut Week round, and live shows back — ranked provisionally on premise while the season airs.
-slot_argument: Riley Green and Queen Latifah debut beside Adam Levine and Kelly Clarkson, and the live vote returns. A promising premise that has not played out on air yet. Provisional.
+slot_argument: First cycle produced entirely under pandemic protocols. Every format element ran under constraint the show wasn't designed for. The coaching panel was capable; the conditions were not. Thirtieth slot, the floor among completed seasons.
 community_rank_hint: rank=30 delta=0 sentiment=hold
 
-Season thirty enters the canon at the bottom as a placeholder, not a verdict. On paper the premise is stronger than the slot: four chairs again after last season's three, two first-time coaches from very different corners of music, a Cut Week that sends two artists per team straight to the live shows, and real-time voting back after a fully prerecorded cycle. Those are the conditions the canon usually rewards. None of it has been tested across a full run yet, so the season holds the thirtieth slot until the finale airs and then earns its real position.
+Season nineteen carried the full weight of pandemic production from its first episode — blind auditions, battles, and live shows all running under COVID protocols, with the staging, audience, and competitive atmosphere shaped by what wasn't possible. Gwen Stefani, John Legend, Blake Shelton, and Kelly Clarkson made the coaching dynamic work within those limits, and the season is watchable as a result. But the format is built around live performance energy that the production conditions suppressed throughout. A season defined more by its circumstances than its content. Thirtieth slot, the floor among completed seasons.

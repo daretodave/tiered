@@ -6,7 +6,7 @@ palette:
   ink: "#EEF0F8"
   primary: "#CC1A2E"
 seasons: 30
-status: airing
+status: hiatus
 blurb: "30 seasons. Four chairs. The blind audition that rewired the talent competition."
 tagline: "The blind audition — four coaches, spinning chairs, no sight of the singer — rewired how a talent competition could work. The Voice has run the format for {yearsWord} years, exported to thirty-one countries, and the chairs are still turning."
 card_tagline: "Four coaches, spinning chairs, and a format exported to thirty-one countries — NBC's blind-audition talent show, {yearsWord} years in and still running."
