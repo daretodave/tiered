@@ -93,3 +93,5 @@
 - 2026-12-13 · 56.1 · Live community rank now shrinks low-vote seasons toward the show mean · b0bdf2ed..33188882
 - 2026-12-13 · 56 · spec complete: Confidence-weighted ordering for the live community rank (compute_weighted_rank now ranks by Bayesian add-m shrinkage toward the show's own mean per-vote rate, m=10, instead of raw cumulative score; score/approval/vote_count unchanged; recompute_rankings() picks up the same formula automatically; proven end-to-end against a real local Supabase in apps/e2e/tests/ranking-api.spec.ts) · 33188882
 - 2026-12-25 · 57.1 · Adjacent CommunityRankList rows within 2pp now show a "near tie" label · 297eaffe..297eaffe
+- 2026-12-25 · 57.2 · VotePair now surfaces a "near tie" qualifier beside a close up/down split · 23428a25..23428a25
+- 2026-12-25 · 57 · spec complete: a display rule for narrow vote margins (CommunityRankList rows within 2 percentage points of their neighbor show a "near tie" label; VotePair's up/down result shows the equivalent qualifier when the net sits within 20% of the voter count, gated by a 5-voter floor mirroring MOVER_VOTE_FLOOR; no new iconography in either case, text only) · 23428a25
