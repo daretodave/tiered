@@ -3,7 +3,7 @@
 > Posture: **bold** (per `plan/bearings.md`).
 > Last pass: 2026-10-27 at commit 212a55dd
 > Pass count: 76
-> Last field research: 2026-12-19
+> Last field research: 2026-12-25
 
 ## Pending
 
@@ -1279,6 +1279,8 @@ sender identity; can ship before but trust signal will be weak.
 - estimated chunks: unknown until specced
 - conflicts: none known.
 - generator: research · filed 2026-12-19
+- re-evidence:
+  - 2026-12-25 · field · +0 · Entertainment outlets are moving spoiler-safe coverage away from a single fixed delay toward tiered grace windows (an immediate vague-language note, a short delay before a detailed recap, a longer de…
 
 ### [ ] [score 6.0] Visible running vote tallies bias later voters toward the early leader
 - proposed: 2026-12-19 (research)
