@@ -1271,17 +1271,6 @@ or similar makes the sign-up trust signal real.
 **Conflicts:** depends on S1 (custom domain) for a credible
 sender identity; can ship before but trust signal will be weak.
 
-### [ ] [score 6.0] Spoiler windows anchored only to original air date break for staggered releases
-- proposed: 2026-12-19 (research)
-- source signals: field (2026-12-19): Reader discussion around airing shows argues spoiler policies keyed only to a home-market air date break down once weekly drops, full-season drops and region-locked release windows exist, since reade…
-- rationale: Relevant to a site that serves airing-season spoiler protection across audiences who may be behind due to release-window or regional differences, not just a single home air date.
-- proposed scope: Spoiler-gating logic for airing seasons, extended beyond a single home air date to account for staggered or regional release timing.
-- estimated chunks: unknown until specced
-- conflicts: none known.
-- generator: research · filed 2026-12-19
-- re-evidence:
-  - 2026-12-25 · field · +0 · Entertainment outlets are moving spoiler-safe coverage away from a single fixed delay toward tiered grace windows (an immediate vague-language note, a short delay before a detailed recap, a longer de…
-
 ### [ ] [score 6.0] Visible running vote tallies bias later voters toward the early leader
 - proposed: 2026-12-19 (research)
 - source signals: field (2026-12-19): Design commentary on crowd voting features warns that showing live running totals while voting is still open anchors later voters toward whichever option already leads, and recommends holding totals…
@@ -2407,6 +2396,11 @@ do not re-score it independently — track #06.
 
 <!-- Same format with **Promoted in:** <oversight commit hash>
      and **Build-plan row:** <link to row in plan/README.md> -->
+
+### [promoted 2026-12-26 → spec 58] [score 6.0] Spoiler windows anchored only to original air date break for staggered releases
+- promoted: 2026-12-26, auto (expand pass depth-promotion), veto #901
+
+**Build-plan row:** Spec 58 — An optional spoiler-safe date for staggered-release finales (`plan/README.md`)
 
 ### [promoted 2026-12-23 → spec 57] [score 6.0] Narrow vote margins need their own display rule
 - promoted: 2026-12-23, auto (expand pass depth-promotion), veto #896
