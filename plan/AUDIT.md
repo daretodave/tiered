@@ -140,3 +140,11 @@
 - [ ] [MED] post-finale ranking-shift note owed for Survivor season 51 (finale aired 2026-12-16) — write the spoiler-safe shift note and adjust canonical_position if the editorial rationale warrants it (category: content-gaps, source: self, score: 4.5) <!-- finale-shift:survivor:51 -->
 - [ ] [MED] post-finale ranking-shift note owed for the-circle season 8 (finale aired 2026-12-18) — write the spoiler-safe shift note and adjust canonical_position if the editorial rationale warrants it (category: content-gaps, source: self, score: 4.5) <!-- finale-shift:the-circle:8 -->
 
+### [user-issue #900] [HIGH] Cloud march tick crashed — `supabase start` lost the port race against a leftover container from the same job
+- category: bug
+- impact: 6
+- ease: 7
+- evidence: issue #900 (opened by the march workflow's own token on a crashed tick); run 51922460094, failing step the e2e leg's `supabase start`: `failed to start docker container "supabase_inbucket_tiered" ... failed to bind host port 0.0.0.0:54324/tcp: address already in use`. The log shows "Starting containers..." then "Stopping containers..." about a second apart followed by the bind failure roughly 11s later — a container from earlier in the same job was still holding the Inbucket port when the next `supabase start` ran.
+- next: harden the e2e leg against this race — e.g. `supabase stop --no-backup || true` (or an explicit `docker ps -q --filter name=supabase_ ... | xargs -r docker rm -f`) immediately before every `supabase start`, not only in the post-job drain. Related to the still-open `next:` in the row above filed 2026-12-03 (issue #875, `ghcr.io` pull flakiness in the same `supabase start` step) — both point at the same step needing a retry/cleanup wrapper; a single fix likely closes both. Close #900 and reference #875 with `Refs #900` (and `Refs #875` if the same commit resolves it) in the commit body.
+- generator: cloud-march-crash · filed 2026-12-27
+
