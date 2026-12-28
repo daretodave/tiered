@@ -1,9 +1,10 @@
 # 55 — Retry wrapper for e2e-full's Supabase pre-start
 
 > `supabase start` in the nightly e2e-full crawl fails the whole
-> shard on a transient registry blip; wrap it in a retry loop so
-> CI infrastructure flakiness doesn't read as a product
-> regression.
+> shard on a transient registry blip, or on a leftover container
+> from earlier in the same job holding its port; wrap it in a
+> retry-plus-reset loop so CI infrastructure flakiness doesn't
+> read as a product regression.
 
 ## Why
 
@@ -27,6 +28,18 @@ anywhere in the workflow set today (checked
 `.github/workflows/*.yml`), so this is a net-new but mechanical
 addition.
 
+A second, related failure hit the same step: issue #900 (run
+51922460094, 2026-12-26), `supabase start` failed to bind
+`0.0.0.0:54324/tcp` (Inbucket) because a container from earlier
+in the same job was still holding the port — a leftover-container
+race, not a registry blip. The fix for #875 (retry with
+`supabase stop --no-backup || true` between attempts) doesn't by
+itself cover this: #900's race hits the *first* attempt, before
+any retry logic runs. Diagnosed by `plan/AUDIT.md` (filed
+2026-12-27); plotted into this spec rather than a new one since
+it's the identical step, one wrapper fixes both (Support:
+fix-all, issue author is the march workflow's own token).
+
 ## Design
 
 Wrap the single `supabase start` invocation in a bash loop: up to
@@ -38,6 +51,12 @@ the step's `timeout-minutes` from 5 to 12 so three attempts plus
 backoff have room; each individual `supabase start` call still
 has no inner cap beyond the step-level ceiling, matching today's
 behavior.
+
+Also run `supabase stop --no-backup || true` once **before the
+first** attempt, not only between retries (#900) — a leftover
+container from earlier in the same job can hold the Inbucket
+port before any retry logic ever runs, so the between-attempts
+reset alone doesn't reach it.
 
 **Decisions made upfront (do not ask):**
 - Scope is `e2e-full.yml` only — the issue's own diagnosis and
@@ -63,6 +82,11 @@ behavior.
   short backoff between attempts) instead of failing the shard
   outright on the first transient error, and the step exits
   non-zero only after all attempts are exhausted.
+- **A2** The step resets any leftover container (`supabase stop
+  --no-backup || true`) immediately before the *first* attempt
+  too, so a container still held open by an earlier step in the
+  same job can't block the port before the retry loop ever runs
+  (#900).
 
 ## Open questions
 
@@ -74,7 +98,9 @@ Built, gated (fast leg + `pnpm build` + the full `apps/e2e`
 Playwright suite, 357/357, all green) and ready to commit in this
 cloud tick, but the push was refused: `remote: refusing to allow
 a GitHub App to create or update workflow
-.github/workflows/e2e-full.yml without workflows permission`. The
+.github/workflows/e2e-full.yml without workflows permission`.
+Scope widened 2026-12-28 (#900, A2) to also fix the leftover-
+container port race; the diff below is current for both. The
 cloud loop's GitHub App installation token (and the `.env`
 `GH_TOKEN` PAT — tried as a fallback, also rejected, "Invalid
 username or token") can write anywhere in the repo except
@@ -98,6 +124,10 @@ here so landing it doesn't require re-diagnosing:
 +          # failure pulling the pinned postgres image failed one shard's
 +          # single attempt outright, even though no test regressed. Up to
 +          # 3 attempts, resetting any half-started stack between them.
++          # Also resets before the first attempt (issue #900): a leftover
++          # container from earlier in the same job can hold the Inbucket
++          # port before any retry logic runs.
++          supabase stop --no-backup || true
 +          for attempt in 1 2 3; do
 +            if supabase start; then
 +              exit 0
@@ -117,6 +147,6 @@ here so landing it doesn't require re-diagnosing:
 
 ## Chunks
 
-Measure: 1 open · 0 closed · next A2
+Measure: 2 open · 0 closed · next A3
 
-- [ ] **55.1** Retry wrapper for e2e-full's `supabase start` step (#875) · S · closes A1 · needs — · **Held** (see above)
+- [ ] **55.1** Retry wrapper for e2e-full's `supabase start` step (#875, #900) · S · closes A1, A2 · needs — · **Held** (see above)
