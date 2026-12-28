@@ -45,4 +45,4 @@ condition> · max_age: 14d`, an optional `· fallback: release`):
 | # | Initiative | Spec | Status | Progress |
 |---|---|---|---|---|
 | 55 | CI robustness | [55-e2e-full-supabase-retry.md](55-e2e-full-supabase-retry.md) | In progress | 0/1 chunks |
-| 58 | Spoiler safety | [58-spoiler-window-staggered-release.md](58-spoiler-window-staggered-release.md) | Not chunked | — |
+| 58 | Spoiler safety | [58-spoiler-window-staggered-release.md](58-spoiler-window-staggered-release.md) | In progress | 0/1 chunks |

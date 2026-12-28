@@ -109,4 +109,4 @@ keeps firing off `finale_date` alone.
 
 Measure: 5 open · 0 closed · next A6
 
-Not chunked yet.
+- [ ] **58.1** Optional `spoiler_safe_date` field: schema, `content-check` validation, both finale-gating consumers (`dueFinales()`, `partitionFinales()`), and the calendar.yml doc comment · M · closes A1, A2, A3, A4, A5 · needs —
