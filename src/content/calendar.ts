@@ -30,6 +30,14 @@ export const calendarEntrySchema = z
     show: slug,
     season: z.number().int().positive(),
     finale_date: isoDate,
+    // Optional: the latest date any tracked market/release window
+    // sees the finale, for a show whose finale posts to different
+    // audiences on different days (spec 58). When absent, gating
+    // falls back to `finale_date` alone — byte-for-byte today's
+    // behavior. content-check (not this schema) rejects a
+    // `spoiler_safe_date` earlier than `finale_date`, since that
+    // cross-field comparison needs both values together.
+    spoiler_safe_date: isoDate.optional(),
     status: calendarStatusEnum,
   })
   .strict()
@@ -119,11 +127,13 @@ export type PartitionedFinales = {
   future: CalendarEntry[]
 }
 
-// A finale whose air date is strictly before `today` is past;
-// `finale_date === today` counts as not-yet (the gate should not
-// fire on finale day). `today` is an ISO YYYY-MM-DD string so the
-// comparison is a pure lexicographic string compare — no
-// timezone ambiguity.
+// A finale whose gating date is strictly before `today` is past;
+// `=== today` counts as not-yet (the gate should not fire on
+// finale day). The gating date is `spoiler_safe_date` when present
+// — the latest date any tracked market/release window sees the
+// finale (spec 58) — else `finale_date`. `today` is an ISO
+// YYYY-MM-DD string so the comparison is a pure lexicographic
+// string compare — no timezone ambiguity.
 export function partitionFinales(
   entries: CalendarEntry[],
   today: string,
@@ -131,7 +141,8 @@ export function partitionFinales(
   const past: CalendarEntry[] = []
   const future: CalendarEntry[] = []
   for (const entry of entries) {
-    if (entry.finale_date < today) past.push(entry)
+    const gateDate = entry.spoiler_safe_date ?? entry.finale_date
+    if (gateDate < today) past.push(entry)
     else future.push(entry)
   }
   return { past, future }

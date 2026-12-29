@@ -61,6 +61,20 @@ describe('calendarEntrySchema', () => {
       calendarEntrySchema.safeParse({ ...valid, show: 'Survivor' }).success,
     ).toBe(false)
   })
+
+  it('accepts an optional well-formed spoiler_safe_date', () => {
+    const withSafeDate = { ...valid, spoiler_safe_date: '2025-05-22' }
+    expect(calendarEntrySchema.parse(withSafeDate)).toEqual(withSafeDate)
+  })
+
+  it('rejects a non-ISO spoiler_safe_date', () => {
+    expect(
+      calendarEntrySchema.safeParse({
+        ...valid,
+        spoiler_safe_date: '05/22/2025',
+      }).success,
+    ).toBe(false)
+  })
 })
 
 describe('parseCalendar', () => {
@@ -184,5 +198,34 @@ describe('partitionFinales', () => {
       past: [],
       future: [],
     })
+  })
+
+  it('prefers spoiler_safe_date over finale_date when present', () => {
+    // finale_date is in the past but spoiler_safe_date is still
+    // ahead of today — a later-market reader hasn't seen it yet,
+    // so the entry must stay in `future`.
+    const staggered = calendarEntrySchema.parse({
+      show: 'love-island-uk',
+      season: 1,
+      finale_date: '2026-05-01',
+      spoiler_safe_date: '2026-06-01',
+      status: 'aired',
+    })
+    const { past, future } = partitionFinales([staggered], '2026-05-19')
+    expect(past).toHaveLength(0)
+    expect(future).toEqual([staggered])
+  })
+
+  it('treats a finale as past once spoiler_safe_date is also behind today', () => {
+    const staggered = calendarEntrySchema.parse({
+      show: 'love-island-uk',
+      season: 1,
+      finale_date: '2026-05-01',
+      spoiler_safe_date: '2026-05-10',
+      status: 'aired',
+    })
+    const { past, future } = partitionFinales([staggered], '2026-05-19')
+    expect(past).toEqual([staggered])
+    expect(future).toHaveLength(0)
   })
 })
