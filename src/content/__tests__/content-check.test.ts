@@ -871,6 +871,39 @@ describe('content-check — finale calendar (phase 39)', () => {
     ).toBe(true)
   })
 
+  it('passes a well-formed spoiler_safe_date on or after finale_date', () => {
+    makeShow(tmp, 'alpha')
+    writeCalendar(
+      `finales:
+  - show: alpha
+    season: 3
+    finale_date: 2025-05-21
+    spoiler_safe_date: 2025-05-28
+    status: aired`,
+    )
+    expect(collectCalendarFailures()).toEqual([])
+  })
+
+  it('fails when spoiler_safe_date is earlier than finale_date', () => {
+    makeShow(tmp, 'alpha')
+    writeCalendar(
+      `finales:
+  - show: alpha
+    season: 3
+    finale_date: 2025-05-21
+    spoiler_safe_date: 2025-05-10
+    status: aired`,
+    )
+    const failures = collectCalendarFailures()
+    expect(
+      failures.some((f) =>
+        /spoiler_safe_date \(2025-05-10\) earlier than finale_date \(2025-05-21\)/.test(
+          f.message,
+        ),
+      ),
+    ).toBe(true)
+  })
+
   it('fails (surfacing the Zod error) on a malformed row', () => {
     makeShow(tmp, 'alpha')
     writeCalendar(

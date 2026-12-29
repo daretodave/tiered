@@ -312,6 +312,22 @@ export function collectCalendarFailures(): Failure[] {
       } else {
         seenFinale.add(key)
       }
+
+      // Spec 58: `spoiler_safe_date` names the latest date any
+      // tracked market/release window sees the finale, so it must
+      // never precede the earliest-market `finale_date` — that
+      // would be a "safe" date before the air date, a content
+      // error rather than a staggered release. String compare is
+      // sound for ISO YYYY-MM-DD.
+      if (
+        entry.spoiler_safe_date != null &&
+        entry.spoiler_safe_date < entry.finale_date
+      ) {
+        failures.push({
+          file: 'content/calendar.yml',
+          message: `finale for "${entry.show}" season ${entry.season} has spoiler_safe_date (${entry.spoiler_safe_date}) earlier than finale_date (${entry.finale_date}) — spoiler_safe_date must be on or after the air date`,
+        })
+      }
     }
   } catch (err) {
     if (err instanceof ContentValidationError) {
