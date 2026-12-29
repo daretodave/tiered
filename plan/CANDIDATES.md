@@ -447,6 +447,53 @@ pointing at the same two unapplied levers; the governor keeps
 converting crashes into clean pauses correctly, it just cannot
 manufacture quota that was never funded for this burn rate.
 
+**Update (digest 2026-12-29):** the ten days since the last digest
+stacked two distinct causes, same symptom. Seven more weekly-quota
+cycles hit (#893 opened 2026-12-19T15:38Z through #904 closed
+2026-12-29T10:50Z) — one long healthy gap first (#893 closing
+2026-12-19T19:23Z to #897 opening 2026-12-23T15:57Z, ~92.5h), then
+back to the familiar near-immediate-reset band for the rest of the
+week (#897→#898 ~5min, #899→#902 ~11min, #902→#903 ~10min,
+#903→#904 ~11min; one outlier at #898→#899, ~8.5h). Layered inside
+that first "healthy" 92.5h gap, a second and unrelated cause cost
+~38 of those hours: `march` logged five straight failures
+(2026-12-21T17:51Z through 2026-12-23T07:54Z) and `night` crashed
+twice (2026-12-21, 2026-12-22) on `Claude Code returned an error
+result: Your organization has disabled Claude subscription access
+for Claude Code` — an Anthropic-side org toggle, not a repo defect.
+Already triaged and closed won't-fix as issue #895 (self-resolved;
+confirmed green again from the 2026-12-23T15:44Z `march` tick and
+the 2026-12-23T17:28Z `night` run onward) — filed here only because
+it compounded the same symptom this candidate tracks (cloud-loop
+silence) from a second, independent cause, echoing the 2026-10-24
+update's finding that this gap is structural across failure modes,
+not tied to one error string. Net effect on `night`/`/digest`: 9
+consecutive scheduled runs (2026-12-20 through 2026-12-28) failed to
+land a digest commit — 1 short of the 2026-11-27 update's
+worst-recorded 10-night gap (2026-11-17→2026-11-26) — made up of 1
+hard-ceiling pre-check skip (12-20), 2 org-access crashes (12-21,
+12-22), and 6 quota-pause skips (12-23 through 12-28). `march` kept
+shipping through the narrow windows regardless: 27 commits over the
+ten days, two specs closed end-to-end (57, narrow vote margins —
+57.1 + 57.2; 58, spoiler-safe finale dates — calendar field +
+finale-gate preference + content-check guard), one finale-shift note
+written and closed (the-voice S30), one weekly season sweep (0 new,
+gap 35), one triage issue folded into the already-Held 55.1 scope
+(#900), two depth-promotions and their veto-sweep releases, three
+field-research candidate batches — consistent with every prior
+update's "compresses, does not zero" finding. Two more finale-shift
+notes are now owed and sitting in `plan/AUDIT.md` unpicked (Survivor
+S51, finale 2026-12-16; the-circle S8, finale 2026-12-18). Tonight's
+window (opened by #904's close) has run ~7h with no re-exhaustion,
+reading `seven_day` 0.53 (`allowed`) — healthier at this point in a
+cycle than most recent updates caught. `pulse.mjs --motion`: 4
+shipped this week (2026-W52) against a 5.25 baseline (floor 2.63),
+`ok` but only 50% of baseline — the same compression signature as
+every stalled-adjacent week this candidate has logged. No score
+change — this is the eighth update (2026-09-21, 2026-10-24,
+2026-11-13, 2026-11-16, 2026-11-27, 2026-11-30, 2026-12-19) and nothing
+here changes the fix sketch's two unapplied levers.
+
 ### [ ] [score 5.5] content-gaps gate (Step 3b.5) needs a bug-priority carve-out
 - kind: guard
 - proposed: 2026-07-18, v1 candidate #33 (moved into Pending by the v2 upgrade follow-up, 2026-10-27)
