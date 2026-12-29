@@ -31,7 +31,9 @@ Read order on session start:
 **Asap** (built before the table, in this order, once their
 needs are done):
 
-- (none yet)
+- 55.1 (#900) · still Held (see below) — the push-permission
+  wall, not queue position, blocks this chunk, so lifting it
+  here does not unblock it; SLA tracking surfaces it anyway.
 
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
