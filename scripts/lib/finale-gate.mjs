@@ -53,17 +53,31 @@ export function parseCalendarYaml(raw) {
       f.finale_date instanceof Date
         ? f.finale_date.toISOString().slice(0, 10)
         : String(f.finale_date),
+    // Optional (spec 58) — only coerce/carry it when the row has
+    // one, so an entry without it stays byte-for-byte what it was.
+    ...(f.spoiler_safe_date != null
+      ? {
+          spoiler_safe_date:
+            f.spoiler_safe_date instanceof Date
+              ? f.spoiler_safe_date.toISOString().slice(0, 10)
+              : String(f.spoiler_safe_date),
+        }
+      : {}),
     status: String(f.status),
   }))
 }
 
-// A finale is "due" when its air date is strictly before today
-// AND no row carrying its marker exists anywhere in AUDIT.md.
-// finale_date === today is NOT due (the gate must not fire on
-// finale day). String compare is sound for ISO YYYY-MM-DD.
+// A finale is "due" once its gating date is strictly before today
+// AND no row carrying its marker exists anywhere in AUDIT.md. The
+// gating date is `spoiler_safe_date` when present — the latest
+// date any tracked market/release window sees the finale (spec
+// 58) — else `finale_date`. The gating date === today is NOT due
+// (the gate must not fire on finale day). String compare is sound
+// for ISO YYYY-MM-DD.
 export function dueFinales(entries, today, auditText) {
   return entries.filter((e) => {
-    if (!(e.finale_date < today)) return false
+    const gateDate = e.spoiler_safe_date ?? e.finale_date
+    if (!(gateDate < today)) return false
     return !auditText.includes(auditMarker(e.show, e.season))
   })
 }

@@ -81,6 +81,50 @@ test('dueFinales: finale_date === today is NOT due', () => {
   assert.equal(dueFinales(entries, '2026-05-19', '').length, 0)
 })
 
+test('dueFinales: spoiler_safe_date ahead of today overrides a past finale_date → not due', () => {
+  const entries = [
+    {
+      show: 'love-island-uk',
+      season: 1,
+      finale_date: '2026-05-01',
+      spoiler_safe_date: '2026-06-01',
+      status: 'aired',
+    },
+  ]
+  assert.equal(dueFinales(entries, '2026-05-19', '').length, 0)
+})
+
+test('dueFinales: spoiler_safe_date also past today → due', () => {
+  const entries = [
+    {
+      show: 'love-island-uk',
+      season: 1,
+      finale_date: '2026-05-01',
+      spoiler_safe_date: '2026-05-10',
+      status: 'aired',
+    },
+  ]
+  const due = dueFinales(entries, '2026-05-19', '')
+  assert.equal(due.length, 1)
+  assert.equal(due[0].season, 1)
+})
+
+test('parseCalendarYaml carries spoiler_safe_date when present, omits it when absent', () => {
+  const cal = `finales:
+  - show: love-island-uk
+    season: 1
+    finale_date: 2026-05-01
+    spoiler_safe_date: 2026-06-01
+    status: aired
+  - show: top-chef
+    season: 22
+    finale_date: 2025-06-12
+    status: aired`
+  const entries = parseCalendarYaml(cal)
+  assert.equal(entries[0].spoiler_safe_date, '2026-06-01')
+  assert.equal('spoiler_safe_date' in entries[1], false)
+})
+
 test('renderAuditRow carries category/source/score and the marker', () => {
   const row = renderAuditRow({
     show: 'top-chef',
