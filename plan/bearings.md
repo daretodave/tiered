@@ -589,7 +589,13 @@ miss a season on ANY show in the catalog":
    verified against sources); flag plausibly-affected themed
    lists `review-due` in `plan/LISTS.md`; a publicly-dated
    upcoming finale lands in `content/calendar.yml` so the
-   phase-39 finale gate picks it up later.
+   phase-39 finale gate picks it up later. A staggered-release
+   show (its finale reaches different tracked markets/releases
+   on different dates, e.g. `love-island-uk`/`love-island-us`)
+   also sets that entry's optional `spoiler_safe_date` — the
+   latest date any tracked market sees the finale — so the gate
+   doesn't fire while a later audience is still
+   spoiler-vulnerable (spec 58).
 
 Commit as `sweep: weekly season sweep — <N> new seasons found,
 gap <M>`. A sweep that finds nothing still stamps the clock.
