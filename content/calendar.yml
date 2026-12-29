@@ -16,13 +16,27 @@
 # / outcome data in this file.
 #
 # Shape (validated by content-check):
-#   show:        known show slug (must resolve to content/shows/<slug>.md)
-#   season:      positive integer (the season number)
-#   finale_date: ISO YYYY-MM-DD
-#   status:      'scheduled' (finale upcoming) | 'aired' (finale has aired)
+#   show:               known show slug (must resolve to content/shows/<slug>.md)
+#   season:             positive integer (the season number)
+#   finale_date:        ISO YYYY-MM-DD
+#   spoiler_safe_date:  ISO YYYY-MM-DD, OPTIONAL
+#   status:             'scheduled' (finale upcoming) | 'aired' (finale has aired)
 #
 # `status` is the human/curator partition; the gate keys off
-# `finale_date < today`. No duplicate (show, season) pair.
+# `spoiler_safe_date < today` when `spoiler_safe_date` is present,
+# else `finale_date < today`. No duplicate (show, season) pair.
+#
+# `spoiler_safe_date` (spec 58) is for a show whose finale reaches
+# different tracked markets/releases on different dates — e.g. a
+# nightly-drop format where one audience sees the result same-day
+# and another sees it next-day or after a regional delay. Set it to
+# the latest date ANY tracked market/release window sees the
+# finale, so the gate (and the post-finale ranking-shift note it
+# triggers) never fires while a later audience is still
+# spoiler-vulnerable. It is optional and additive: an entry without
+# it gates off `finale_date` alone, exactly as before. When given,
+# it must be on or after `finale_date` — content-check rejects a
+# "safe" date earlier than the air date.
 #
 # Seeded 2026-05-19 from scout-cited public network / press
 # dates — see plan/README.md.
