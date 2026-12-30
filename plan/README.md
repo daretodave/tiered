@@ -41,9 +41,11 @@ line goes; each line is a lock that times out:
 condition> · max_age: 14d`, an optional `· fallback: release`):
 
 - **55.1** · built and gated in-session (`.github/workflows/e2e-full.yml`) a second time — identical diff to the 2026-12-04 attempt — but the cloud loop's GitHub App token still refuses to push any change under `.github/workflows/` ("refusing to allow a GitHub App to create or update workflow `.github/workflows/e2e-full.yml` without `workflows` permission"); the 2026-12-19 lock-sweep release just gave it one more try, which hit the same wall. Scope widened 2026-12-28 to also close issue #900 (a leftover-container port race in the same step, fixed by the same wrapper) — same blocker, no new one · since: 2026-12-25 · until: owner lands manually or grants the permission · max_age: 14d · fallback: release
+- 59 · auto-promoted, veto until 2026-12-31 (#906) · max_age: 1d · fallback: release
 
 ## Specs
 
 | # | Initiative | Spec | Status | Progress |
 |---|---|---|---|---|
 | 55 | CI robustness | [55-e2e-full-supabase-retry.md](55-e2e-full-supabase-retry.md) | In progress | 0/1 chunks |
+| 59 | Vote UX | [59-vote-pair-blind-until-cast.md](59-vote-pair-blind-until-cast.md) | Not chunked yet | 0/7 |

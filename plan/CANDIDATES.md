@@ -1318,15 +1318,6 @@ or similar makes the sign-up trust signal real.
 **Conflicts:** depends on S1 (custom domain) for a credible
 sender identity; can ship before but trust signal will be weak.
 
-### [ ] [score 6.0] Visible running vote tallies bias later voters toward the early leader
-- proposed: 2026-12-19 (research)
-- source signals: field (2026-12-19): Design commentary on crowd voting features warns that showing live running totals while voting is still open anchors later voters toward whichever option already leads, and recommends holding totals…
-- rationale: A candidate pattern for any vote-pair or ranking feature that shows live counts before a window closes, worth weighing against the transparency benefit of showing totals in real time.
-- proposed scope: Vote-pair and community-ranking UI during an open voting window, before results are finalized.
-- estimated chunks: unknown until specced
-- conflicts: none known.
-- generator: research · filed 2026-12-19
-
 ## Considered (awaiting promotion)
 
 <!-- Format:
@@ -2443,6 +2434,11 @@ do not re-score it independently — track #06.
 
 <!-- Same format with **Promoted in:** <oversight commit hash>
      and **Build-plan row:** <link to row in plan/README.md> -->
+
+### [promoted 2026-12-30 → spec 59] [score 6.0] Visible running vote tallies bias later voters toward the early leader
+- promoted: 2026-12-30, auto (expand pass depth-promotion), veto #906
+
+**Build-plan row:** Spec 59 — Hide the running vote tally until the viewer casts their own vote (`plan/README.md`)
 
 ### [promoted 2026-12-26 → spec 58] [score 6.0] Spoiler windows anchored only to original air date break for staggered releases
 - promoted: 2026-12-26, auto (expand pass depth-promotion), veto #901
