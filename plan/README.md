@@ -34,6 +34,9 @@ needs are done):
 - 55.1 (#900) · still Held (see below) — the push-permission
   wall, not queue position, blocks this chunk, so lifting it
   here does not unblock it; SLA tracking surfaces it anyway.
+- 60.1 (#908) — issue-born via `/triage`: `claim_anon_session`
+  duplicate-row race (#908); no blocker, builds next once 55.1
+  or 59 frees the lane.
 
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
@@ -49,3 +52,4 @@ condition> · max_age: 14d`, an optional `· fallback: release`):
 |---|---|---|---|---|
 | 55 | CI robustness | [55-e2e-full-supabase-retry.md](55-e2e-full-supabase-retry.md) | In progress | 0/1 chunks |
 | 59 | Vote UX | [59-vote-pair-blind-until-cast.md](59-vote-pair-blind-until-cast.md) | Not chunked yet | 0/7 |
+| 60 | Data integrity | [60-claim-anon-session-race.md](60-claim-anon-session-race.md) | In progress | 0/1 chunks |
